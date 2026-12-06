@@ -28,7 +28,7 @@ export const modelIcon = (name) => {
  *   families.nexus              — { eyebrow, title, lines }
  *   families.orbit              — như trên, kèm nested { eyebrow, title, lines } cho Aster
  *   families.vista              — { eyebrow, title, lines }
- *   families.addons             — như trên, kèm nested cho Astra
+ *   families.addons             — { eyebrow, title, lines }
  * Sơ đồ chỉ mô tả vai trò và quan hệ khái niệm; không mô tả triển khai,
  * endpoint hay topology vận hành.
  */

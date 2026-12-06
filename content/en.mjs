@@ -29,7 +29,7 @@ export default {
   seo: {
     title: 'BENOVA — NOVA: Modernize the insurance core',
     description: 'NOVA brings together four solution families: Nexus, Orbit, Vista and Add-ons. Start with one insurance business function, evaluate it within an agreed scope and decide the next step.',
-    keywords: 'BENOVA, NOVA, insurance core modernization, Nexus, Orbit, Vista, Add-ons, Aster, Astra, Binean',
+    keywords: 'BENOVA, NOVA, insurance core modernization, Nexus, Orbit, Vista, Add-ons, Aster, Binean',
     url: siteUrl,
     themeColor,
   },
@@ -110,8 +110,8 @@ export default {
       {
         key: 'A', name: 'Add-ons', role: 'Complementary capabilities',
         status: 'Long-term direction', icon: '✨', emphasis: false,
-        desc: 'Complementary directions around the Orbit–Vista axis, including AIRA, AIRAS and Astra — a next-generation insurance core.',
-        features: ['Complementary directions around Orbit–Vista', 'AIRA, AIRAS and the Astra direction'],
+        desc: 'Complementary directions around the Orbit–Vista axis, including AIRA and AIRAS.',
+        features: ['Complementary directions around Orbit–Vista', 'AIRA and AIRAS'],
         link: { label: 'View the NOVA model', href: 'nova/#families' },
       },
     ],

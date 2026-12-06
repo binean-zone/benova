@@ -144,7 +144,7 @@ test('NOVA page has accessible responsive diagrams, four axis capabilities and f
     for (const anchor of ['architecture', 'axis', 'families', 'status', 'adoption', 'readiness', 'contact']) {
       assert.ok(ids.includes(anchor), `${route}: missing anchor ${anchor}`);
     }
-    for (const name of ['Nexus', 'Orbit', 'Vista', 'Add-ons', 'Aster', 'Astra']) {
+    for (const name of ['Nexus', 'Orbit', 'Vista', 'Add-ons', 'Aster']) {
       assert.ok(text.includes(name), `${route}: model misses ${name}`);
     }
   }
@@ -174,13 +174,14 @@ test('N, O, V and A map to Nexus, Orbit, Vista and Add-ons across the public mod
     assert.doesNotMatch(text, /title="Aster — /, `${route}: Aster is not a family`);
     assert.match(text, /agent-key[^>]*>A<\/span>\s*<div>\s*<h3>Add-ons<\/h3>/, route);
     assert.doesNotMatch(text, /Orbit · Vista · Aster/, route);
+    assert.doesNotMatch(text, /\bAstra\b/i, route);
   }
   for (const route of ['nova/', 'en/nova/']) {
     const text = html.get(route);
     assert.match(text, /<h3>Add-ons — /, route);
     assert.match(text, /<h3>Orbit — /, route);
     assert.match(text, /Aster/, route);
-    assert.match(text, /Astra/, route);
+    assert.doesNotMatch(text, /\bAstra\b/i, route);
     assert.doesNotMatch(text, /Echelon/, route);
   }
 });

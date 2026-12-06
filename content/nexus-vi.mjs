@@ -107,7 +107,7 @@ export default {
     lead: 'Phân biệt rõ bộ công cụ đã được sử dụng với trải nghiệm tích hợp đang được hoàn thiện.',
     current: { tag: 'HIỆN CÓ', title: 'Bộ công cụ hiện có', items: ['Công cụ dữ liệu, bản ghi nghiệp vụ và vận hành môi trường', 'Build chương trình backend và quản lý gói build', 'Nền tảng dòng lệnh và quản trị dùng chung', 'Tích hợp VS Code cơ bản'] },
     next: { tag: 'ĐỊNH HƯỚNG', title: 'Phạm vi mở rộng của Nexus', items: ['Mở rộng phạm vi DevOps và tác vụ batch', 'Hướng tới vận hành hằng ngày có kiểm soát', 'Kết hợp công cụ thành hành trình công việc', 'Đưa công việc cần người xem xét vào VS Code'] },
-    note: 'Mức sẵn sàng được xác nhận theo từng công cụ và môi trường triển khai.',
+    note: 'Công cụ build đã biên dịch thử một chương trình COBOL trên Linux. Việc kiểm chứng toàn bộ quy trình build đang tiếp tục.',
   },
   cta: {
     id: 'lien-he-nexus',

@@ -92,7 +92,7 @@ export default {
     foundation: {
       tag: 'INITIAL FOUNDATION',
       title: 'A basis for further development',
-      items: ['Sample business flows running', 'A foundation for connecting existing systems', 'Session management', 'Authentication and permission design'],
+      items: ['Sample business flows running', 'A foundation for connecting existing systems', 'Session management', 'Operator sign-in and signed access tokens'],
     },
     direction: {
       tag: 'DIRECTION',

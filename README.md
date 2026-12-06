@@ -53,7 +53,7 @@ python3 -m http.server 4173     # rồi mở http://localhost:4173
 Trang `nova/` giới thiệu mô hình NOVA. Nội dung ở `content/nova-vi.mjs` và `content/nova-en.mjs`
 (khoá `modelPage` trong `vi.mjs`/`en.mjs`); sơ đồ tổng quan inline SVG do
 `scripts/model-diagram.mjs` dựng: bốn nhóm N/O/V/A, Orbit–Vista là trục trung tâm, Aster nằm trong
-nhóm Orbit, Astra là định hướng dài hạn trong Add-ons. Desktop và mobile có bố cục riêng, nhãn VI/EN,
+nhóm Orbit. Desktop và mobile có bố cục riêng, nhãn VI/EN,
 màu theo theme và mô tả cho trình đọc màn hình. Sơ đồ chỉ mô tả vai trò và quan hệ khái niệm, không
 mô tả triển khai, endpoint hay topology vận hành.
 
@@ -62,9 +62,7 @@ Quy tắc nội dung:
 - **NOVA gồm bốn nhóm giải pháp:** Nexus (phát triển và vận hành), Orbit (kết nối và điều phối),
   Vista (không gian làm việc), Add-ons (năng lực bổ sung và định hướng dài hạn). Chữ "B" giữa hệ sao
   trang chủ là Binean.
-- **Aster** là phần mềm trình diễn trong nhóm Orbit. **Astra** là định hướng hệ thống lõi thế hệ mới
-  trong Add-ons; không mô tả Astra, AIRAS hay AIRA là năng lực đã phát hành. Aster và Astra không
-  đặt cạnh nhau trong cùng một đoạn.
+- **Aster** là phần mềm trình diễn trong nhóm Orbit. AIRA và AIRAS là các hướng mở rộng của Add-ons.
 - **Nexus** là thành viên của mô hình. Phạm vi định hướng gồm DevOps, tác vụ batch và vận hành
   hằng ngày; công cụ hiện có tập trung vào build và quản trị dùng chung. Không mô tả Nexus như bộ
   lịch chạy, bộ triển khai hoàn chỉnh hoặc nơi tiếp nhận workflow/scheduling.

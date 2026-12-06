@@ -29,7 +29,7 @@ export default {
   seo: {
     title: 'BENOVA — NOVA: Hiện đại hóa hệ thống lõi bảo hiểm',
     description: 'NOVA gồm bốn nhóm giải pháp Nexus, Orbit, Vista và Add-ons. Bắt đầu từ một nghiệp vụ bảo hiểm, đánh giá trong phạm vi đã thống nhất rồi quyết định bước tiếp theo.',
-    keywords: 'BENOVA, NOVA, hiện đại hóa hệ thống lõi bảo hiểm, Nexus, Orbit, Vista, Add-ons, Aster, Astra, Binean',
+    keywords: 'BENOVA, NOVA, hiện đại hóa hệ thống lõi bảo hiểm, Nexus, Orbit, Vista, Add-ons, Aster, Binean',
     url: siteUrl,
     themeColor,
   },
@@ -110,8 +110,8 @@ export default {
       {
         key: 'A', name: 'Add-ons', role: 'Năng lực bổ sung',
         status: 'Định hướng dài hạn', icon: '✨', emphasis: false,
-        desc: 'Các hướng bổ sung quanh trục Orbit–Vista, gồm AIRA, AIRAS và Astra — hệ thống lõi bảo hiểm thế hệ mới.',
-        features: ['Các hướng bổ sung quanh trục Orbit–Vista', 'AIRA, AIRAS và định hướng Astra'],
+        desc: 'Các hướng bổ sung quanh trục Orbit–Vista, gồm AIRA và AIRAS.',
+        features: ['Các hướng bổ sung quanh trục Orbit–Vista', 'AIRA và AIRAS'],
         link: { label: 'Xem mô hình NOVA', href: 'nova/#families' },
       },
     ],

@@ -2,7 +2,7 @@ export default {
   seo: {
     title: 'Binean NOVA — Modernize the insurance core',
     description: 'NOVA brings together four solution families — Nexus, Orbit, Vista and Add-ons — with Orbit–Vista as the first delivery focus. Start with one insurance business function and evaluate it within an agreed scope.',
-    keywords: 'Binean NOVA, Nexus, Orbit, Vista, Add-ons, Aster, Astra, insurance core modernization',
+    keywords: 'Binean NOVA, Nexus, Orbit, Vista, Add-ons, Aster, insurance core modernization',
   },
   brandName: 'Binean NOVA',
   headerCta: 'Assess with NOVA',
@@ -39,7 +39,7 @@ export default {
     lead: 'Nexus, Orbit, Vista and Add-ons are the four solution families of NOVA. Orbit and Vista form the central axis and the first delivery focus; Nexus supports development and operations; Add-ons extends the model with complementary directions.',
     diagram: {
       label: 'NOVA model diagram',
-      description: 'NOVA’s four solution families: Nexus supports development and operations; Orbit connects and coordinates capabilities from existing systems, with the Aster demonstration software; Vista provides one consistent workspace; Add-ons includes the complementary directions AIRA and AIRAS plus the long-term direction Astra. Orbit and Vista form the central axis.',
+      description: 'NOVA’s four solution families: Nexus supports development and operations; Orbit connects and coordinates capabilities from existing systems, with the Aster demonstration software; Vista provides one consistent workspace; Add-ons includes the complementary directions AIRA and AIRAS. Orbit and Vista form the central axis.',
       caption: 'The diagram shows the roles of the four solution families and the Orbit–Vista central axis.',
       axisLabel: 'Central axis · first delivery focus',
       families: {
@@ -67,11 +67,6 @@ export default {
           eyebrow: 'A · EXTENSION',
           title: 'Add-ons',
           lines: ['AIRA, AIRAS directions', 'Extend around Orbit–Vista'],
-          nested: {
-            eyebrow: 'LONG-TERM DIRECTION',
-            title: 'Astra',
-            lines: ['Next-gen insurance core'],
-          },
         },
       },
     },
@@ -128,7 +123,7 @@ export default {
       {
         icon: 'spark',
         title: 'Add-ons — complementary capabilities',
-        desc: 'Complementary directions around the Orbit–Vista axis, including AIRA, AIRAS and the long-term direction of Astra — a next-generation insurance core. This is a direction of the model.',
+        desc: 'Complementary directions around the Orbit–Vista axis, including AIRA and AIRAS.',
       },
     ],
   },
@@ -151,10 +146,10 @@ export default {
       title: 'The Orbit–Vista focus is being completed',
       desc: 'The current focus is Orbit–Vista integration and evaluation per business function. Readiness of each solution is confirmed per capability and deployment environment.',
       points: [
-        'Orbit: core processing components are running; NOVA integration is being completed.',
-        'Vista: working shell in use; sign-in and Orbit integration being completed.',
-        'Nexus: shared build and administration tools; the DevOps and operations scope is expanding.',
-        'Add-ons: complementary directions, with Astra in the long-term direction.',
+        'Orbit: the authorization service supports operator sign-in and signed access tokens.',
+        'Vista: the workspace supports OAuth 2.0 sign-in and profile selection. Live integration with Orbit is pending verification.',
+        'Nexus: the build tool has compiled a selected COBOL program on Linux. Full build qualification is ongoing.',
+        'Add-ons: AIRA and AIRAS are directions for extending the model.',
       ],
     },
     note: 'Value is evaluated per business function; costs, security and operational conditions are agreed before implementation.',

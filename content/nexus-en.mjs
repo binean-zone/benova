@@ -107,7 +107,7 @@ export default {
     lead: 'Distinguish the toolset already in use from the integrated experience still being refined.',
     current: { tag: 'AVAILABLE', title: 'The current toolkit', items: ['Data, business-record and environment operations tools', 'Backend build and build output management', 'Shared command-line and administration foundation', 'Basic VS Code integration'] },
     next: { tag: 'DIRECTION', title: 'Nexus’s broader scope', items: ['Expand into DevOps and batch tasks', 'Move toward controlled daily operations', 'Combine tools into work journeys', 'Bring human-review work into VS Code'] },
-    note: 'Readiness is confirmed per tool and deployment environment.',
+    note: 'The build tool has compiled a selected COBOL program on Linux. Full build qualification is ongoing.',
   },
   cta: {
     id: 'nexus-contact',

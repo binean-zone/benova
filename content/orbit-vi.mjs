@@ -92,7 +92,7 @@ export default {
     foundation: {
       tag: 'NỀN TẢNG BAN ĐẦU',
       title: 'Cơ sở để tiếp tục phát triển',
-      items: ['Các luồng nghiệp vụ mẫu đã vận hành', 'Nền tảng kết nối với hệ thống hiện có', 'Quản lý phiên làm việc', 'Thiết kế xác thực và phân quyền'],
+      items: ['Các luồng nghiệp vụ mẫu đã vận hành', 'Nền tảng kết nối với hệ thống hiện có', 'Quản lý phiên làm việc', 'Đăng nhập cho người vận hành và token truy cập có chữ ký'],
     },
     direction: {
       tag: 'ĐỊNH HƯỚNG',

@@ -2,7 +2,7 @@ export default {
   seo: {
     title: 'Binean NOVA — Hiện đại hóa hệ thống lõi bảo hiểm',
     description: 'NOVA gồm bốn nhóm giải pháp Nexus, Orbit, Vista và Add-ons; Orbit–Vista là trọng tâm triển khai đầu tiên. Bắt đầu từ một nghiệp vụ bảo hiểm, đánh giá trong phạm vi đã thống nhất.',
-    keywords: 'Binean NOVA, Nexus, Orbit, Vista, Add-ons, Aster, Astra, hiện đại hóa hệ thống lõi bảo hiểm',
+    keywords: 'Binean NOVA, Nexus, Orbit, Vista, Add-ons, Aster, hiện đại hóa hệ thống lõi bảo hiểm',
   },
   brandName: 'Binean NOVA',
   headerCta: 'Đánh giá cùng NOVA',
@@ -39,7 +39,7 @@ export default {
     lead: 'Nexus, Orbit, Vista và Add-ons là bốn nhóm giải pháp của NOVA. Orbit và Vista tạo thành trục trung tâm và trọng tâm triển khai đầu tiên; Nexus hỗ trợ phát triển và vận hành; Add-ons mở rộng mô hình bằng các hướng bổ sung.',
     diagram: {
       label: 'Sơ đồ mô hình NOVA',
-      description: 'Sơ đồ bốn nhóm giải pháp NOVA: Nexus hỗ trợ phát triển và vận hành; Orbit kết nối và điều phối năng lực hệ thống hiện hữu, kèm phần mềm trình diễn Aster; Vista mang không gian làm việc thống nhất; Add-ons gồm các hướng bổ sung AIRA, AIRAS và định hướng dài hạn Astra. Orbit và Vista là trục trung tâm.',
+      description: 'Sơ đồ bốn nhóm giải pháp NOVA: Nexus hỗ trợ phát triển và vận hành; Orbit kết nối và điều phối năng lực hệ thống hiện hữu, kèm phần mềm trình diễn Aster; Vista mang không gian làm việc thống nhất; Add-ons gồm các hướng bổ sung AIRA và AIRAS. Orbit và Vista là trục trung tâm.',
       caption: 'Sơ đồ mô tả vai trò của bốn nhóm giải pháp và trục trung tâm Orbit–Vista.',
       axisLabel: 'Trục trung tâm · trọng tâm triển khai đầu tiên',
       families: {
@@ -67,11 +67,6 @@ export default {
           eyebrow: 'A · MỞ RỘNG',
           title: 'Add-ons',
           lines: ['AIRA, AIRAS: hướng bổ sung', 'Mở rộng quanh Orbit–Vista'],
-          nested: {
-            eyebrow: 'ĐỊNH HƯỚNG DÀI HẠN',
-            title: 'Astra',
-            lines: ['Hệ thống lõi thế hệ mới'],
-          },
         },
       },
     },
@@ -128,7 +123,7 @@ export default {
       {
         icon: 'spark',
         title: 'Add-ons — năng lực bổ sung',
-        desc: 'Các hướng bổ sung quanh trục Orbit–Vista, gồm AIRA, AIRAS và định hướng dài hạn Astra — hệ thống lõi bảo hiểm thế hệ mới. Đây là định hướng của mô hình.',
+        desc: 'Các hướng bổ sung quanh trục Orbit–Vista, gồm AIRA và AIRAS.',
       },
     ],
   },
@@ -151,10 +146,10 @@ export default {
       title: 'Trọng tâm Orbit–Vista đang được hoàn thiện',
       desc: 'Trọng tâm hiện nay là tích hợp Orbit–Vista và đánh giá theo từng nghiệp vụ. Mức sẵn sàng của từng giải pháp được xác nhận theo năng lực và môi trường triển khai.',
       points: [
-        'Orbit: nền tảng xử lý chính đã vận hành; tích hợp NOVA đang hoàn thiện.',
-        'Vista: khung làm việc đã dùng được; tích hợp đăng nhập và gọi Orbit đang hoàn thiện.',
-        'Nexus: công cụ build và quản trị dùng chung; phạm vi DevOps và vận hành đang mở rộng.',
-        'Add-ons: các hướng bổ sung và Astra thuộc định hướng dài hạn.',
+        'Orbit hỗ trợ đăng nhập cho người vận hành và phát hành token truy cập có chữ ký.',
+        'Vista hỗ trợ đăng nhập OAuth 2.0 và chọn hồ sơ đăng nhập. Tích hợp với Orbit còn chờ kiểm chứng trên môi trường chạy thực tế.',
+        'Công cụ build của Nexus đã biên dịch thử một chương trình COBOL trên Linux. Việc kiểm chứng toàn bộ quy trình build đang tiếp tục.',
+        'AIRA và AIRAS là các hướng mở rộng của nhóm Add-ons.',
       ],
     },
     note: 'Giá trị được đánh giá theo từng nghiệp vụ; chi phí, bảo mật và điều kiện vận hành được thống nhất trước khi triển khai.',
