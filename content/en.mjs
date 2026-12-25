@@ -237,7 +237,7 @@ export default {
           tone: 'alt',
           role: 'Application backend',
           title: 'One backend per application, on a shared platform.',
-          lead: 'Orbit is the position of the application backend: it serves business functions to the interface and works with the organization’s existing systems. Every project has its own backend in this position; for ORDO, that backend is ORDO itself.',
+          lead: 'Orbit is the position of the application backend: it serves business functions to the interface and works with the organization’s existing systems. Every project has its own backend in this position: ORDO in the ORDO stack, LUNA in the LUNA stack.',
           points: [
             { title: 'Connects to existing systems', desc: 'A new application can use the programs and data already in service. Compatibility is assessed for each system.' },
             { title: 'Returns data, results and screen definitions', desc: 'The backend states what needs to be shown. The interface renders it the same way every time.' },
@@ -459,9 +459,9 @@ export default {
           note: 'A demonstration runs on sample software. Readiness for a specific system is confirmed through an assessment.',
           figure: {
             kind: 'bridge',
-            label: 'Diagram of the approach: the existing core system stays as it is, Orbit connects to it and Vista brings business functions to users; current applications keep their familiar integration.',
+            label: 'Diagram of the approach: the existing core system stays as it is, LUNA connects to it and Vista brings business functions to users; current applications keep their familiar integration.',
             core: { title: 'Existing core system', chips: ['Business functions', 'Data'], note: 'Stays as is' },
-            link: { key: 'O', role: 'Connect and coordinate' },
+            link: { key: 'O', name: 'LUNA', role: 'Connect and coordinate' },
             top: { key: 'V', role: 'New workspace' },
             existing: { title: 'Current applications', note: 'Keep their familiar integration' },
           },
@@ -486,7 +486,7 @@ export default {
           title: 'Extend first, migrate later.',
           lead: 'The core system remains responsible for permissions and business rules. New parts are added alongside it, one layer at a time.',
           items: [
-            { key: 'O', title: 'Connect to the existing core', desc: 'Orbit works with the current programs and data and coordinates the steps of a business function. Current applications keep their familiar integration.' },
+            { key: 'O', name: 'LUNA', title: 'Connect to the existing core', desc: 'LUNA works with the current programs and data and coordinates the steps of a business function. Current applications keep their familiar integration.' },
             { key: 'V', title: 'One workspace', desc: 'Vista brings business functions into one way of working: menus, tabs, forms and data tables. It can run in parallel with the current interface.' },
             { icon: 'tool', title: 'Tools for development and operations teams', desc: 'Build programs, refresh environments and prepare test data with one set of tools.' },
           ],
@@ -496,6 +496,29 @@ export default {
           eyebrow: 'Operating principle',
           title: 'A transaction with an unclear outcome is not silently resent.',
           text: 'When the outcome of a transaction is unclear, the system stops and alerts the operations team to reconcile it. A timeout does not mean the transaction was rolled back.',
+        },
+        {
+          type: 'stack',
+          id: 'stack',
+          eyebrow: 'On NOVA',
+          title: 'The LUNA stack.',
+          lead: 'LUNA is the application backend, in the Orbit position of the NOVA model. The full stack is LUNA, Vista, AIRA and the four components of the Nexus platform.',
+          items: [
+            { key: 'O', name: 'LUNA', title: 'Application backend', desc: 'LUNA serves insurance business functions to the interface and works with the programs and data of the existing core system.' },
+            { key: 'V', title: 'The workspace', desc: 'Vista brings business functions into one way of working: menus, tabs, forms and data tables.' },
+            { key: 'A', title: 'AI members', desc: 'AIRA brings AI agents into the same workflow as people, within their assigned scope.' },
+          ],
+          base: {
+            key: 'N',
+            title: 'The shared platform, in four components',
+            parts: [
+              { name: 'SPINE', role: 'Workflows', desc: 'Moves a business function through its steps, with a clear state at every step.' },
+              { name: 'BASE', role: 'Value types', desc: 'Numbers are computed exactly; every layer reads a value the same way.' },
+              { name: 'ENGINE', role: 'Data and screens', desc: 'Forms, tables and exchanged data are described once and rebuilt the same way in every layer.' },
+              { name: 'AS', role: 'Sign-in', desc: 'One sign-in through Binean ID. The password never reaches an application.' },
+            ],
+          },
+          note: 'The components are in development at different stages; the current status is on the home page.',
         },
         {
           type: 'steps',
@@ -517,7 +540,7 @@ export default {
           eyebrow: 'Questions and answers',
           title: 'What to clarify before you start.',
           items: [
-            { q: 'Does the whole core system have to be replaced from the start?', a: 'No. You can start by having Orbit work with the existing programs and data, after a compatibility check. Each business function is migrated when conditions are met, with its own scope and testing.' },
+            { q: 'Does the whole core system have to be replaced from the start?', a: 'No. You can start by having LUNA work with the existing programs and data, after a compatibility check. Each business function is migrated when conditions are met, with its own scope and testing.' },
             { q: 'Does Vista replace the current interface right away?', a: 'It does not have to. You can start with one group of functions and run it in parallel with the current interface.' },
             { q: 'What does the demonstration run on?', a: 'On Aster, the sample software that comes with it, so a complete flow can be viewed without touching a system in service. An assessment on a real system still requires a compatibility review and an agreed test scope.' },
             { q: 'What does starting with one business function mean?', a: 'Choose a specific function, then agree on the current state, acceptance criteria and the connections to keep. The assessment results are the basis for deciding whether to expand or verify further.' },

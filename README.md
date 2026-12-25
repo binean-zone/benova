@@ -61,6 +61,7 @@ danh sách `blocks`. `scripts/build.mjs` dựng từng khối theo `type`:
 | `features` | Lưới thẻ có icon hoặc nhãn nhóm |
 | `showcase` | Dự án thứ nhất kèm ảnh bản thiết kế, và thẻ cho dự án thứ hai |
 | `shots` | Lưới ảnh bản thiết kế kèm ghi chú rằng đó chưa phải sản phẩm đã phát hành |
+| `stack` | Stack của một dự án: thẻ cho các nhóm ở trên, các thành phần của Nexus bên dưới |
 | `status` | Bảng hiện trạng từng phần |
 | `family` | Một mục chi tiết cho một nhóm: các điểm chính, trạng thái, có thể kèm ảnh |
 | `steps` | Danh sách bước có đánh số |
@@ -162,6 +163,8 @@ Danh sách mẫu trong script đã mã hoá; không thêm tên thật vào scrip
 - Hai dự án trên NOVA, mỗi dự án một trang: ORDO là quản lý công việc cho đội ngũ người và AI, LUNA
   là hiện đại hóa hệ thống lõi bảo hiểm. Bản trình diễn của LUNA chạy trên Aster, phần mềm mẫu đi
   kèm. ORDO đang phát triển; trang ORDO chỉ có bản thiết kế và nói rõ điều đó.
+- Mỗi dự án đứng ở vị trí Orbit trong stack của mình. Trang LUNA nêu đủ stack: LUNA, Vista, AIRA và
+  bốn thành phần của Nexus là SPINE, BASE, ENGINE và AS.
 - Nói đúng hiện trạng: đang phát triển, có bản trình diễn, chưa có sản phẩm phát hành thương mại.
   Trạng thái từng phần nằm ở mục `#status` của trang chủ; cập nhật tháng ghi trong ghi chú của mục đó.
   Không biến định hướng thành tính năng đã có.

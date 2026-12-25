@@ -235,7 +235,7 @@ export default {
           tone: 'alt',
           role: 'Backend ứng dụng',
           title: 'Mỗi ứng dụng một backend, trên nền tảng chung.',
-          lead: 'Orbit là vị trí của backend ứng dụng: phục vụ nghiệp vụ cho giao diện và làm việc với các hệ thống sẵn có của doanh nghiệp. Mỗi dự án có backend của mình ở vị trí này; với ORDO, đó chính là ORDO.',
+          lead: 'Orbit là vị trí của backend ứng dụng: phục vụ nghiệp vụ cho giao diện và làm việc với các hệ thống sẵn có của doanh nghiệp. Mỗi dự án có backend của mình ở vị trí này: ORDO trong stack của ORDO, LUNA trong stack của LUNA.',
           points: [
             { title: 'Kết nối với hệ thống sẵn có', desc: 'Ứng dụng mới dùng được chương trình và dữ liệu đang vận hành. Mức tương thích được đánh giá theo từng hệ thống.' },
             { title: 'Trả về dữ liệu, kết quả và mô tả màn hình', desc: 'Backend nói rõ cần hiển thị gì. Giao diện chỉ việc dựng lại theo cùng một cách.' },
@@ -457,9 +457,9 @@ export default {
           note: 'Có bản trình diễn chạy với phần mềm mẫu. Mức sẵn sàng với từng hệ thống cụ thể được xác nhận qua đánh giá.',
           figure: {
             kind: 'bridge',
-            label: 'Sơ đồ cách tiếp cận: hệ thống lõi hiện có được giữ nguyên, Orbit kết nối với nó, Vista đưa nghiệp vụ tới người dùng; ứng dụng đang dùng giữ cách tích hợp quen thuộc.',
+            label: 'Sơ đồ cách tiếp cận: hệ thống lõi hiện có được giữ nguyên, LUNA kết nối với nó, Vista đưa nghiệp vụ tới người dùng; ứng dụng đang dùng giữ cách tích hợp quen thuộc.',
             core: { title: 'Hệ thống lõi hiện có', chips: ['Nghiệp vụ', 'Dữ liệu'], note: 'Giữ nguyên' },
-            link: { key: 'O', role: 'Kết nối và điều phối' },
+            link: { key: 'O', name: 'LUNA', role: 'Kết nối và điều phối' },
             top: { key: 'V', role: 'Không gian làm việc mới' },
             existing: { title: 'Ứng dụng đang dùng', note: 'Giữ cách tích hợp quen thuộc' },
           },
@@ -484,7 +484,7 @@ export default {
           title: 'Mở rộng trước, chuyển đổi sau.',
           lead: 'Hệ thống lõi tiếp tục chịu trách nhiệm về quyền và quy tắc nghiệp vụ. Phần mới được thêm vào bên cạnh, từng lớp một.',
           items: [
-            { key: 'O', title: 'Kết nối với lõi hiện có', desc: 'Orbit làm việc với chương trình và dữ liệu hiện hữu và điều phối các bước của một nghiệp vụ. Ứng dụng đang dùng giữ cách tích hợp quen thuộc.' },
+            { key: 'O', name: 'LUNA', title: 'Kết nối với lõi hiện có', desc: 'LUNA làm việc với chương trình và dữ liệu hiện hữu và điều phối các bước của một nghiệp vụ. Ứng dụng đang dùng giữ cách tích hợp quen thuộc.' },
             { key: 'V', title: 'Một không gian làm việc', desc: 'Vista đưa các nghiệp vụ về cùng một cách dùng: menu, tab, biểu mẫu và bảng dữ liệu. Có thể chạy song song với giao diện hiện tại.' },
             { icon: 'tool', title: 'Công cụ cho đội phát triển và vận hành', desc: 'Build chương trình, làm mới môi trường và chuẩn bị dữ liệu kiểm thử bằng cùng một bộ công cụ.' },
           ],
@@ -494,6 +494,29 @@ export default {
           eyebrow: 'Nguyên tắc vận hành',
           title: 'Giao dịch chưa rõ kết quả không bị gửi lại âm thầm.',
           text: 'Khi kết quả của một giao dịch chưa rõ, hệ thống dừng và báo để đội vận hành đối soát. Hết thời gian chờ không có nghĩa là giao dịch đã hoàn tác.',
+        },
+        {
+          type: 'stack',
+          id: 'stack',
+          eyebrow: 'Trên NOVA',
+          title: 'Stack của LUNA.',
+          lead: 'LUNA là backend ứng dụng, ở vị trí Orbit trong mô hình NOVA. Stack đầy đủ gồm LUNA, Vista, AIRA và bốn thành phần của nền tảng Nexus.',
+          items: [
+            { key: 'O', name: 'LUNA', title: 'Backend ứng dụng', desc: 'LUNA phục vụ nghiệp vụ bảo hiểm cho giao diện và làm việc với chương trình, dữ liệu của hệ thống lõi hiện có.' },
+            { key: 'V', title: 'Không gian làm việc', desc: 'Vista đưa các nghiệp vụ về cùng một cách dùng: menu, tab, biểu mẫu và bảng dữ liệu.' },
+            { key: 'A', title: 'Thành viên AI', desc: 'AIRA đưa tác nhân AI vào cùng luồng công việc với con người, trong phạm vi được giao.' },
+          ],
+          base: {
+            key: 'N',
+            title: 'Nền tảng dùng chung, gồm bốn thành phần',
+            parts: [
+              { name: 'SPINE', role: 'Luồng công việc', desc: 'Đưa một nghiệp vụ qua từng bước, với trạng thái rõ ràng ở mỗi bước.' },
+              { name: 'BASE', role: 'Kiểu giá trị', desc: 'Số được tính chính xác; mọi lớp hiểu một giá trị theo cùng một cách.' },
+              { name: 'ENGINE', role: 'Dữ liệu và màn hình', desc: 'Biểu mẫu, bảng và dữ liệu trao đổi được mô tả một lần, dựng lại giống nhau ở mọi lớp.' },
+              { name: 'AS', role: 'Đăng nhập', desc: 'Một lần đăng nhập qua Binean ID. Mật khẩu không đi tới ứng dụng.' },
+            ],
+          },
+          note: 'Các thành phần đang được phát triển ở những mức khác nhau; hiện trạng được ghi ở trang chủ.',
         },
         {
           type: 'steps',
@@ -515,7 +538,7 @@ export default {
           eyebrow: 'Hỏi đáp',
           title: 'Những điều cần rõ trước khi bắt đầu.',
           items: [
-            { q: 'Có phải thay toàn bộ hệ thống lõi ngay từ đầu không?', a: 'Không. Có thể bắt đầu bằng việc để Orbit làm việc với chương trình và dữ liệu hiện có, sau khi kiểm tra tương thích. Mỗi nghiệp vụ được chuyển đổi khi đủ điều kiện, với phạm vi và kiểm thử riêng.' },
+            { q: 'Có phải thay toàn bộ hệ thống lõi ngay từ đầu không?', a: 'Không. Có thể bắt đầu bằng việc để LUNA làm việc với chương trình và dữ liệu hiện có, sau khi kiểm tra tương thích. Mỗi nghiệp vụ được chuyển đổi khi đủ điều kiện, với phạm vi và kiểm thử riêng.' },
             { q: 'Vista có thay giao diện hiện tại ngay không?', a: 'Không bắt buộc. Có thể bắt đầu với một nhóm chức năng và chạy song song với giao diện hiện tại.' },
             { q: 'Bản trình diễn chạy trên gì?', a: 'Trên Aster, phần mềm mẫu đi kèm, nên có thể xem trọn một luồng mà không dùng tới hệ thống đang vận hành. Đánh giá trên hệ thống thật vẫn cần rà soát tương thích và thống nhất phạm vi kiểm thử.' },
             { q: 'Bắt đầu từ một nghiệp vụ nghĩa là thế nào?', a: 'Chọn một chức năng cụ thể, thống nhất hiện trạng, tiêu chí nghiệm thu và những kết nối cần giữ. Kết quả đánh giá là cơ sở để quyết định mở rộng hay kiểm chứng thêm.' },

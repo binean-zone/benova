@@ -211,6 +211,10 @@ ${list(L.nav, (item) => {
 
 const fam = (key) => `<span class="fam fam--${key.toLowerCase()}" aria-hidden="true">${key}</span>`;
 
+/** Nhãn nhóm của một thẻ; `name` thay tên nhóm khi dự án có tên riêng ở vị trí đó. */
+const famLabel = (item) =>
+  `<p class="feat__fam">${fam(item.key)}<span>${esc(item.name || families[item.key].name)}</span></p>`;
+
 const chips = (items) => `<ul class="chips">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
 
 const sectionHead = (b) => `<header class="sec__head">
@@ -266,10 +270,10 @@ ${list(items, (s) => `        ${shotFigure(ctx, s, '(min-width: 1200px) 548px, (
 
 /* ------------------------------------------------------------ hình vẽ --- */
 
-const layerBox = (key, role, items) =>
+const layerBox = (key, role, items, name) =>
   `<div class="layer layer--${key.toLowerCase()}">
               ${fam(key)}
-              <div class="layer__text"><strong>${esc(families[key].name)}</strong><span>${esc(role)}</span></div>
+              <div class="layer__text"><strong>${esc(name || families[key].name)}</strong><span>${esc(role)}</span></div>
               ${items ? chips(items) : ''}
             </div>`;
 
@@ -296,7 +300,7 @@ const bridgeFigure = (f) => `<figure class="bridge" aria-label="${esc(f.label)}"
             </div>
           </div>
           <div class="bridge__link bridge__link--two" aria-hidden="true"></div>
-          ${layerBox(f.link.key, f.link.role)}
+          ${layerBox(f.link.key, f.link.role, null, f.link.name)}
           <div class="bridge__link" aria-hidden="true"></div>
           <div class="layer layer--core">
             <div class="layer__text"><strong>${esc(f.core.title)}</strong><span>${esc(f.core.note)}</span></div>
@@ -356,11 +360,38 @@ ${list(b.items, (item) => {
       `${sectionHead(b)}
       <ul class="feats${b.items.length === 4 ? ' feats--pairs' : ''}">
 ${list(b.items, (item) => `        <li class="feat">
-          ${item.key ? `<p class="feat__fam">${fam(item.key)}<span>${esc(families[item.key].name)}</span></p>` : `<span class="feat__icon">${icon(item.icon, 22)}</span>`}
+          ${item.key ? famLabel(item) : `<span class="feat__icon">${icon(item.icon, 22)}</span>`}
           <h3>${esc(item.title)}</h3>
           <p>${esc(item.desc)}</p>
         </li>`)}
       </ul>`
+    ),
+
+  stack: (ctx, b) =>
+    section(
+      b,
+      `${sectionHead(b)}
+      <ul class="feats">
+${list(b.items, (item) => `        <li class="feat">
+          ${famLabel(item)}
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.desc)}</p>
+        </li>`)}
+      </ul>
+      <div class="feat stackbase">
+        <div class="stackbase__head">
+          ${famLabel(b.base)}
+          <h3>${esc(b.base.title)}</h3>
+        </div>
+        <ul class="parts">
+${list(b.base.parts, (part) => `          <li class="part">
+            <h4>${esc(part.name)}</h4>
+            <p class="part__role">${esc(part.role)}</p>
+            <p>${esc(part.desc)}</p>
+          </li>`)}
+        </ul>
+      </div>
+      ${b.note ? `<p class="product__note">${esc(b.note)}</p>` : ''}`
     ),
 
   showcase: (ctx, b) => {

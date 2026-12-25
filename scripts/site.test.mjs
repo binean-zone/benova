@@ -80,7 +80,7 @@ test('each page has its sections and no duplicate IDs', () => {
     '': ['model', 'principles', 'projects', 'status', 'contact'],
     'nova/': ['nexus', 'orbit', 'vista', 'aira', 'together', 'apps', 'faq', 'contact'],
     'ordo/': ['why', 'screens', 'flow', 'on-nova', 'faq', 'contact'],
-    'luna/': ['problem', 'approach', 'start', 'faq', 'contact'],
+    'luna/': ['problem', 'approach', 'stack', 'start', 'faq', 'contact'],
   };
   for (const [route, text] of html) {
     const ids = [...text.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
@@ -178,7 +178,7 @@ test('JSON-LD parses on every page and has the expected types', () => {
 
 test('public copy uses only published names', () => {
   /* Every all-caps word a visitor or crawler can read must be listed here. */
-  const allowed = new Set(['AIRA', 'LUNA', 'NOVA', 'ORDO']);
+  const allowed = new Set(['AIRA', 'BASE', 'ENGINE', 'LUNA', 'NOVA', 'ORDO', 'SPINE']);
   for (const [route, text] of everyPage()) {
     const copy = text
       .replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ' ')
