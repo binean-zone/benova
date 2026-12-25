@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const publicEntries = [
   'index.html', '404.html', 'sitemap.xml', 'robots.txt', 'CNAME', '.nojekyll',
-  'assets', 'nova', 'insurance',
-  'en/index.html', 'en/nova', 'en/insurance',
+  'assets', 'nova', 'ordo', 'luna',
+  'en/index.html', 'en/nova', 'en/ordo', 'en/luna',
 ];
 
 export function stagePublic(destination) {

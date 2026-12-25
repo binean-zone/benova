@@ -16,9 +16,9 @@ const temporary = mkdtempSync(join(tmpdir(), 'benova-site-'));
 const guardTemporary = mkdtempSync(join(tmpdir(), 'benova-guard-'));
 const guardScript = fileURLToPath(new URL('./check-public-safety.mjs', import.meta.url));
 const output = join(temporary, 'public');
-const routes = ['', 'nova/', 'insurance/']
+const routes = ['', 'nova/', 'ordo/', 'luna/']
   .flatMap((slug) => [slug, `en/${slug}`]);
-const retiredRoutes = ['nexus/', 'orbit/', 'eva/', 'echelon/']
+const retiredRoutes = ['nexus/', 'orbit/', 'insurance/', 'eva/', 'echelon/']
   .flatMap((slug) => [slug, `en/${slug}`]);
 const origin = 'https://binean.com/';
 const html = new Map();
@@ -47,7 +47,7 @@ after(() => {
   rmSync(guardTemporary, { recursive: true, force: true });
 });
 
-test('the deploy artifact contains all 6 complete pages with matching language metadata', () => {
+test('the deploy artifact contains all 8 complete pages with matching language metadata', () => {
   for (const [route, text] of html) {
     const language = languageOf(route);
     assert.match(text, new RegExp(`<html lang="${language}"`), route);
@@ -77,9 +77,10 @@ test('the deploy artifact contains all 6 complete pages with matching language m
 
 test('each page has its sections and no duplicate IDs', () => {
   const sections = {
-    '': ['model', 'principles', 'applications', 'status', 'contact'],
-    'nova/': ['nexus', 'orbit', 'vista', 'addons', 'together', 'apps', 'faq', 'contact'],
-    'insurance/': ['problem', 'approach', 'start', 'faq', 'contact'],
+    '': ['model', 'principles', 'projects', 'status', 'contact'],
+    'nova/': ['nexus', 'orbit', 'vista', 'aira', 'together', 'apps', 'faq', 'contact'],
+    'ordo/': ['why', 'screens', 'flow', 'on-nova', 'faq', 'contact'],
+    'luna/': ['problem', 'approach', 'start', 'faq', 'contact'],
   };
   for (const [route, text] of html) {
     const ids = [...text.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
@@ -119,7 +120,7 @@ test('every local link, asset and fragment resolves inside the staged artifact',
   }
 });
 
-test('all sitemap URLs exist in the artifact and the sitemap lists exactly the 6 pages', () => {
+test('all sitemap URLs exist in the artifact and the sitemap lists exactly the 8 pages', () => {
   const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
   for (const location of locations) {
     assert.ok(existsSync(join(fileFor(new URL(location).pathname), 'index.html')), location);
@@ -177,7 +178,7 @@ test('JSON-LD parses on every page and has the expected types', () => {
 
 test('public copy uses only published names', () => {
   /* Every all-caps word a visitor or crawler can read must be listed here. */
-  const allowed = new Set(['AIRA', 'NOVA']);
+  const allowed = new Set(['AIRA', 'LUNA', 'NOVA', 'ORDO']);
   for (const [route, text] of everyPage()) {
     const copy = text
       .replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ' ')
@@ -209,7 +210,19 @@ test('the home page states that nothing is released yet and that images are desi
     assert.ok(note && disclaimer, route);
     const text = html.get(route);
     assert.ok(unescapeHtml(sectionOf(text, 'status')).includes(note), `${route}: release note`);
-    assert.ok(unescapeHtml(sectionOf(text, 'applications')).includes(disclaimer), `${route}: disclaimer`);
+    assert.ok(unescapeHtml(sectionOf(text, 'projects')).includes(disclaimer), `${route}: disclaimer`);
+  }
+});
+
+test('the ORDO page says it is in development and that its images are design previews', () => {
+  for (const [route, content] of [['ordo/', vi], ['en/ordo/', en]]) {
+    const { blocks } = content.pages.ordo;
+    const { note } = blocks.find((block) => block.type === 'hero');
+    const { disclaimer } = blocks.find((block) => block.type === 'shots');
+    assert.ok(note && disclaimer, route);
+    const text = unescapeHtml(html.get(route));
+    assert.ok(text.includes(note), `${route}: development note`);
+    assert.ok(unescapeHtml(sectionOf(html.get(route), 'screens')).includes(disclaimer), `${route}: disclaimer`);
   }
 });
 
@@ -218,7 +231,7 @@ test('every product screenshot is framed and carries the design preview label', 
   for (const [route, text] of html) {
     const label = { vi, en }[languageOf(route)].ui.preview;
     const figures = [...text.matchAll(/<figure class="shot[ "][\s\S]*?<\/figure>/g)].map(([figure]) => figure);
-    if (slugOf(route) === '') assert.ok(figures.length > 0, `${route}: no screenshots`);
+    if (['', 'ordo/'].includes(slugOf(route))) assert.ok(figures.length > 0, `${route}: no screenshots`);
     for (const figure of figures) {
       assert.ok(unescapeHtml(figure).includes(`<b>${label}</b>`), `${route}: unlabelled screenshot`);
     }

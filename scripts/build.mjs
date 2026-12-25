@@ -231,6 +231,10 @@ const moreLink = (ctx, link, cls = 'more') =>
 
 const stateTag = (text, tone = 'progress') => `<p class="tag tag--${tone}">${esc(text)}</p>`;
 
+/** Tên dự án kèm dòng mô tả ngắn ngay dưới tên. */
+const projectName = (item) =>
+  `<h3>${esc(item.name)}</h3>${item.kicker ? `\n          <p class="kicker">${esc(item.kicker)}</p>` : ''}`;
+
 /** Ảnh bản thiết kế trong khung trình duyệt, bấm để mở cỡ lớn. */
 const shotFigure = (ctx, s, sizes) => {
   const meta = shots[s.shot];
@@ -254,6 +258,11 @@ const shotFigure = (ctx, s, sizes) => {
           <figcaption>${caption}</figcaption>
         </figure>`;
 };
+
+/** Lưới ảnh bản thiết kế, hai ảnh một hàng trên màn rộng. */
+const shotGrid = (ctx, items) => `<div class="shots">
+${list(items, (s) => `        ${shotFigure(ctx, s, '(min-width: 1200px) 548px, (min-width: 800px) 46vw, 94vw')}`)}
+        </div>`;
 
 /* ------------------------------------------------------------ hình vẽ --- */
 
@@ -295,10 +304,11 @@ const bridgeFigure = (f) => `<figure class="bridge" aria-label="${esc(f.label)}"
           </div>
         </figure>`;
 
-const figure = (f) => {
+const figure = (ctx, f) => {
   if (f.kind === 'orbit') return orbitStage(f);
   if (f.kind === 'layers') return layersFigure(f);
   if (f.kind === 'bridge') return bridgeFigure(f);
+  if (f.kind === 'shot') return shotFigure(ctx, f, '(min-width: 1200px) 1120px, 94vw');
   throw new Error(`Không có hình "${f.kind}"`);
 };
 
@@ -317,7 +327,7 @@ ${list(b.actions, (action, i) => `            <a class="btn ${i === 0 ? 'btn--pr
           ${b.note ? `<p class="hero__note">${esc(b.note)}</p>` : ''}
         </div>
         <div class="hero__figure">
-        ${figure(b.figure)}
+        ${figure(ctx, b.figure)}
         </div>
       </div>
     </section>`,
@@ -361,25 +371,32 @@ ${list(b.items, (item) => `        <li class="feat">
       <div class="product">
         <div class="product__intro">
           ${stateTag(b.product.tag)}
-          <h3>${esc(b.product.name)}</h3>
+          ${projectName(b.product)}
           <p>${esc(b.product.desc)}</p>
+          ${b.product.link ? `<p class="product__more">${moreLink(ctx, b.product.link)}</p>` : ''}
         </div>
         ${shotFigure(ctx, primary, '(min-width: 1200px) 1120px, 94vw')}
-        <div class="shots">
-${list(rest, (s) => `        ${shotFigure(ctx, s, '(min-width: 1200px) 548px, (min-width: 800px) 46vw, 94vw')}`)}
-        </div>
+        ${rest.length ? shotGrid(ctx, rest) : ''}
         <p class="product__note">${esc(b.disclaimer)}</p>
       </div>
       <article class="appcard appcard--wide">
         <div class="appcard__text">
           ${stateTag(b.second.tag, 'demo')}
-          <h3>${esc(b.second.name)}</h3>
+          ${projectName(b.second)}
           <p>${esc(b.second.desc)}</p>
         </div>
         <a class="btn btn--ghost" href="${esc(resolve(ctx, b.second.link.to))}">${esc(b.second.link.label)}${icon('arrow', 18)}</a>
       </article>`
     );
   },
+
+  shots: (ctx, b) =>
+    section(
+      b,
+      `${sectionHead(b)}
+      ${shotGrid(ctx, b.shots)}
+      <p class="product__note">${esc(b.disclaimer)}</p>`
+    ),
 
   status: (ctx, b) =>
     section(
@@ -442,7 +459,7 @@ ${list(b.items, (item, i) => `        <li>
 ${list(b.items, (item, i) => `        <li class="appcard">
           <div class="appcard__text">
             ${stateTag(item.tag, i === 0 ? 'progress' : 'demo')}
-            <h3>${esc(item.name)}</h3>
+            ${projectName(item)}
             <p>${esc(item.desc)}</p>
           </div>
           ${moreLink(ctx, item.link)}

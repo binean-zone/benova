@@ -1,5 +1,5 @@
 /**
- * English CONTENT SOURCE for all three pages: home, NOVA and insurance core.
+ * English CONTENT SOURCE for all four pages: home, NOVA, ORDO and LUNA.
  *
  * Each page is a list of blocks (`blocks`); `scripts/build.mjs` renders each
  * block by its `type`. Links are written with `to`: a page name (`nova`), a
@@ -29,8 +29,8 @@ export default {
 
   nav: [
     { label: 'NOVA model', to: 'nova' },
-    { label: 'Applications', to: 'home#applications' },
-    { label: 'Insurance core', to: 'insurance' },
+    { label: 'ORDO', to: 'ordo' },
+    { label: 'LUNA', to: 'luna' },
     { label: 'Status', to: 'home#status' },
   ],
 
@@ -44,14 +44,14 @@ export default {
           { label: 'Nexus', to: 'nova#nexus' },
           { label: 'Orbit', to: 'nova#orbit' },
           { label: 'Vista', to: 'nova#vista' },
-          { label: 'Add-ons', to: 'nova#addons' },
+          { label: 'AIRA', to: 'nova#aira' },
         ],
       },
       {
-        title: 'Applications',
+        title: 'Projects',
         links: [
-          { label: 'Work management', to: 'home#applications' },
-          { label: 'Insurance core', to: 'insurance' },
+          { label: 'ORDO', to: 'ordo' },
+          { label: 'LUNA', to: 'luna' },
           { label: 'Status', to: 'home#status' },
         ],
       },
@@ -84,12 +84,12 @@ export default {
           lead: 'NOVA splits business software into four independent families: platform, application backend, interface and AI extensions. Each family is designed to change at its own pace, without pulling the whole system along.',
           actions: [
             { label: 'Explore the NOVA model', to: 'nova' },
-            { label: 'See the applications in progress', to: '#applications' },
+            { label: 'See the two projects', to: '#projects' },
           ],
           note: 'NOVA is in development. The status of each part is listed near the bottom of this page.',
           figure: {
             kind: 'orbit',
-            label: 'NOVA diagram: Binean at the center, with the four families Nexus, Orbit, Vista and Add-ons orbiting around it.',
+            label: 'NOVA diagram: Binean at the center, with the four families Nexus, Orbit, Vista and AIRA orbiting around it.',
             nodes: [
               { key: 'N', role: 'Platform' },
               { key: 'O', role: 'Application backend' },
@@ -108,7 +108,7 @@ export default {
             { key: 'N', role: 'Platform', desc: 'The core shared by every application: data and screen definitions, workflow coordination, sign-in and permissions.' },
             { key: 'O', role: 'Application backend', desc: 'A dedicated backend for each application: it serves business functions to the interface and connects to existing systems.' },
             { key: 'V', role: 'Independent frontend', desc: 'One workspace for every application, with the same way of using menus, tabs, forms and data tables.' },
-            { key: 'A', role: 'AI extensions', desc: 'AIRA brings AI agents into the work as members of the team, within their assigned scope.' },
+            { key: 'A', role: 'AI extensions', desc: 'Brings AI agents into the work as members of the team, within their assigned scope.' },
           ],
           more: { label: 'Read about the NOVA model', to: 'nova' },
         },
@@ -127,41 +127,32 @@ export default {
         },
         {
           type: 'showcase',
-          id: 'applications',
-          eyebrow: 'Applications on NOVA',
-          title: 'Two applications, one architecture.',
-          lead: 'Both share the same platform, the same workspace and the same approach to control.',
+          id: 'projects',
+          eyebrow: 'Projects on NOVA',
+          title: 'Two projects, one architecture.',
+          lead: 'ORDO and LUNA share the same platform, the same workspace and the same approach to control.',
           product: {
             tag: 'In development',
-            name: 'Work management for teams of people and AI agents',
+            name: 'ORDO',
+            kicker: 'Work management for teams of people and AI agents',
             desc: 'A work topic is split into small units. AI agents carry them out and review each other. People approve plans, answer questions and make the call when work is blocked.',
+            link: { label: 'View ORDO', to: 'ordo' },
           },
           shots: [
             {
               shot: 'home',
               title: 'Work waiting for you',
               caption: 'Three kinds of work that need a person: decisions, approvals and answers. On the right are the AI members at work.',
-              alt: 'Design preview of the home screen: a list of items waiting for the user to decide, approve and answer, the running topics and the AI members on duty.',
-            },
-            {
-              shot: 'flow',
-              title: 'The flow of a topic',
-              caption: 'Each unit goes through preparation, execution, gates and independent review. Time and cost are recorded.',
-              alt: 'Design preview of the workflow screen: a diagram of units with the state of each step and a detail panel for one step.',
-            },
-            {
-              shot: 'thread',
-              title: 'Decide inside the conversation',
-              caption: 'The result of each work round and the reviewer’s comments sit in one thread. The decision form is right at the end.',
-              alt: 'Design preview of a topic’s conversation screen: messages from AI members, the review verdict and a decision form.',
+              alt: 'Design preview of the ORDO home screen: a list of items waiting for the user to decide, approve and answer, the running topics and the AI members on duty.',
             },
           ],
-          disclaimer: 'These images are design previews of the interface with sample data, not a released product.',
+          disclaimer: 'This image is a design preview of the interface with sample data, not a released product.',
           second: {
-            tag: 'First application · Demonstration available',
-            name: 'Insurance core modernization',
+            tag: 'Demonstration available',
+            name: 'LUNA',
+            kicker: 'Insurance core modernization',
             desc: 'Keep the business functions and data already in service, add new ways to connect and a new workspace, then migrate each business function when conditions are met.',
-            link: { label: 'View the solution', to: 'insurance' },
+            link: { label: 'View LUNA', to: 'luna' },
           },
         },
         {
@@ -173,8 +164,8 @@ export default {
           lead: 'NOVA is in development. The table below shows the status of each part as of the latest update.',
           rows: [
             { name: 'The four NOVA families', desc: 'Platform, application backend, interface and AI extensions. The platform is the current focus.', state: 'In development', tone: 'progress' },
-            { name: 'Work management for teams of people and AI agents', desc: 'Being built on NOVA. The images on this site are design previews of the target.', state: 'In development', tone: 'progress' },
-            { name: 'Insurance core modernization', desc: 'A demonstration runs on sample software. Readiness for a specific system is confirmed through an assessment.', state: 'Demonstration available', tone: 'demo' },
+            { name: 'ORDO', desc: 'Work management for teams of people and AI agents. Being built on NOVA; the images on this site are design previews of the target.', state: 'In development', tone: 'progress' },
+            { name: 'LUNA', desc: 'Insurance core modernization. A demonstration runs on sample software; readiness for a specific system is confirmed through an assessment.', state: 'Demonstration available', tone: 'demo' },
           ],
           note: 'No product has been released commercially. Updated December 2026.',
         },
@@ -193,8 +184,8 @@ export default {
     nova: {
       seo: {
         title: 'NOVA — Binean’s architecture model',
-        description: 'NOVA has four families: Nexus is the platform, Orbit the application backend, Vista the independent frontend, and Add-ons brings AI agents into work.',
-        social: 'Nexus, Orbit, Vista and Add-ons: four families in one model.',
+        description: 'NOVA has four families: Nexus is the platform, Orbit the application backend, Vista the independent frontend, and AIRA brings AI agents into work.',
+        social: 'Nexus, Orbit, Vista and AIRA: four families in one model.',
       },
       blocks: [
         {
@@ -209,15 +200,15 @@ export default {
           ],
           figure: {
             kind: 'layers',
-            label: 'Diagram of the NOVA layers: people work in Vista, with the Orbit application backend and the Nexus platform below; Add-ons brings AI agents into the same workflow.',
+            label: 'Diagram of the NOVA layers: people work in Vista, with the Orbit application backend and the Nexus platform below; AIRA brings AI agents into the same workflow.',
             people: 'People',
             agents: 'AI agents',
             rows: [
               { key: 'V', role: 'Independent frontend', chips: ['One workspace'] },
-              { key: 'O', role: 'Application backend', chips: ['Work management', 'Insurance core'] },
+              { key: 'O', role: 'Application backend', chips: ['Business functions', 'Existing systems'] },
               { key: 'N', role: 'Platform', chips: ['Data and screens', 'Workflows', 'Sign-in'] },
             ],
-            side: { key: 'A', role: 'AI extensions', chips: ['AIRA'] },
+            side: { key: 'A', role: 'AI extensions', chips: ['Agents'] },
           },
         },
         {
@@ -252,7 +243,7 @@ export default {
             { title: 'Returns data, results and screen definitions', desc: 'The backend states what needs to be shown. The interface renders it the same way every time.' },
             { title: 'A clear boundary with the source business logic', desc: 'Permissions and business rules stay with the system responsible for them.' },
           ],
-          state: 'In development · already serves the insurance demonstration',
+          state: 'In development · already serves the LUNA demonstration',
         },
         {
           type: 'family',
@@ -266,21 +257,21 @@ export default {
             { title: 'Screens built from definitions', desc: 'Forms and data tables are built from definitions sent by the backend, using one set of components.' },
             { title: 'Consistent formats', desc: 'Numbers, money and dates follow the same conventions on every screen.' },
           ],
-          state: 'In development · shared by both applications',
+          state: 'In development · shared by both projects',
           shot: {
             shot: 'thread',
-            caption: 'Design preview of the Vista working frame: navigation on the left, content in the middle, details on the right.',
+            caption: 'Design preview of the Vista working frame in ORDO: navigation on the left, content in the middle, details on the right.',
             alt: 'Design preview of the three-pane Vista working frame with a topic list, a conversation thread and a detail panel.',
           },
         },
         {
           type: 'family',
-          id: 'addons',
+          id: 'aira',
           key: 'A',
           tone: 'alt',
           role: 'AI extensions',
           title: 'AI agents are members of the team.',
-          lead: 'AIRA is the first NOVA extension. It brings AI agents into the same workflow as people, with clearly assigned positions and scope.',
+          lead: 'AIRA brings AI agents into the same workflow as people, with clearly assigned positions and scope.',
           points: [
             { title: 'Work within an assigned scope', desc: 'Each AI member takes on work according to its position in the organization.' },
             { title: 'Runs on the organization’s infrastructure', desc: 'AIRA is designed to run close to the organization’s source code and data.' },
@@ -305,11 +296,11 @@ export default {
           type: 'apps',
           id: 'apps',
           tone: 'alt',
-          eyebrow: 'Applications on NOVA',
-          title: 'The model is proven through applications.',
+          eyebrow: 'Projects on NOVA',
+          title: 'The model is proven through two projects.',
           items: [
-            { tag: 'In development', name: 'Work management for teams of people and AI agents', desc: 'People and AI agents complete work together through one controlled process.', link: { label: 'View the design preview', to: 'home#applications' } },
-            { tag: 'Demonstration available', name: 'Insurance core modernization', desc: 'Extend the existing core system and migrate each business function when conditions are met.', link: { label: 'View the solution', to: 'insurance' } },
+            { tag: 'In development', name: 'ORDO', kicker: 'Work management for teams of people and AI agents', desc: 'People and AI agents complete work together through one controlled process.', link: { label: 'View ORDO', to: 'ordo' } },
+            { tag: 'Demonstration available', name: 'LUNA', kicker: 'Insurance core modernization', desc: 'Extend the existing core system and migrate each business function when conditions are met.', link: { label: 'View LUNA', to: 'luna' } },
           ],
         },
         {
@@ -318,8 +309,8 @@ export default {
           eyebrow: 'Questions and answers',
           title: 'Frequently asked questions.',
           items: [
-            { q: 'Is NOVA a product or an architecture?', a: 'NOVA is an architecture model. The products are the applications built on it; the first two are introduced on the home page.' },
-            { q: 'Is NOVA only for insurance?', a: 'No. Insurance is the first application. The model is not tied to any industry.' },
+            { q: 'Is NOVA a product or an architecture?', a: 'NOVA is an architecture model. The products are the projects built on it; the first two are ORDO and LUNA.' },
+            { q: 'Is NOVA only for insurance?', a: 'No. LUNA, the insurance project, came first. The model is not tied to any industry; ORDO is a work-management project on the same model.' },
             { q: 'Do all four families have to be used together?', a: 'The four families are designed to be separate. The scope of adoption is set for each specific problem.' },
             { q: 'What can AI agents decide on their own?', a: 'AI agents work within their assigned scope. People approve plans, answer questions and make the call when work is blocked.' },
             { q: 'Can it be used today?', a: 'NOVA is in development and no product has been released commercially. The status of each part is listed on the home page.' },
@@ -336,20 +327,130 @@ export default {
       ],
     },
 
-    /* ------------------------------------------------------- insurance -- */
-    insurance: {
+    /* ------------------------------------------------------------ ordo -- */
+    ordo: {
       seo: {
-        title: 'Insurance core modernization — Binean',
-        description: 'Keep live business functions and data, add new ways to connect and a new workspace, then migrate each insurance function when conditions are met.',
+        title: 'ORDO — Work management for teams of people and AI',
+        description: 'ORDO splits a work topic into small units: AI agents carry them out and review each other, while people approve plans, answer questions and decide.',
+        social: 'AI agents do the work and review each other. People approve, answer and decide.',
+      },
+      blocks: [
+        {
+          type: 'hero',
+          eyebrow: 'Projects on NOVA · ORDO',
+          title: 'Work management for teams of people and AI agents.',
+          accent: 'AI does the work. People decide.',
+          lead: 'ORDO splits a work topic into small units. AI agents carry out each unit and review each other. People approve plans, answer questions and make the call when work is blocked.',
+          actions: [
+            { label: 'See the screens', to: '#screens' },
+            { label: 'How a topic runs', to: '#flow' },
+          ],
+          note: 'ORDO is in development. The images on this page are design previews with sample data, not a released product.',
+          figure: {
+            kind: 'shot',
+            shot: 'home',
+            caption: 'The home screen: work waiting for you, the running topics and the AI members on duty.',
+            alt: 'Design preview of the ORDO home screen: a list of items waiting for the user to decide, approve and answer, the running topics and the AI members on duty.',
+          },
+        },
+        {
+          type: 'features',
+          id: 'why',
+          eyebrow: 'The challenge',
+          title: 'When AI does most of the work, who stays in control?',
+          lead: 'ORDO treats AI agents as formal members of the team and keeps the important decisions with people.',
+          items: [
+            { icon: 'layers', title: 'Large work split into small units', desc: 'Every topic has a plan made of small units, each clear enough to assign, check and review on its own.' },
+            { icon: 'agent', title: 'AI members hold clear positions', desc: 'Work is assigned by position in the organization. Doing the work and reviewing it are two different positions.' },
+            { icon: 'decide', title: 'Work for people sits in one place', desc: 'The approvals, questions and decisions waiting for you are gathered on one screen, with how long each has waited.' },
+          ],
+        },
+        {
+          type: 'shots',
+          id: 'screens',
+          tone: 'alt',
+          eyebrow: 'Design previews',
+          title: 'Follow every step, decide at the right moment.',
+          lead: 'The two screens below show a running topic and the place where people make decisions.',
+          shots: [
+            {
+              shot: 'flow',
+              title: 'The flow of a topic',
+              caption: 'Each unit goes through preparation, execution, gates and independent review. Working time and tokens used are recorded.',
+              alt: 'Design preview of the ORDO workflow screen: a diagram of units with the state of each step and a detail panel for one step.',
+            },
+            {
+              shot: 'thread',
+              title: 'Decide inside the conversation',
+              caption: 'The result of each work round and the reviewer’s comments sit in one thread. The decision form is right at the end.',
+              alt: 'Design preview of a topic’s conversation screen in ORDO: messages from AI members, the review verdict and a decision form.',
+            },
+          ],
+          disclaimer: 'These images are design previews of the interface with sample data, not a released product.',
+        },
+        {
+          type: 'steps',
+          id: 'flow',
+          eyebrow: 'How it works',
+          title: 'How a topic moves through ORDO.',
+          lead: 'From plan to result, every step has a responsible position and a recorded state.',
+          items: [
+            { title: 'Plan and approve', desc: 'The topic is split into units. A person approves the plan before the first unit starts.' },
+            { title: 'Carry out', desc: 'An AI member takes a unit according to its position, does the work and runs the gates.' },
+            { title: 'Review independently', desc: 'Another member reviews the result. If it does not pass, the work is redone within a set number of rounds.' },
+            { title: 'Decide', desc: 'When the rounds run out or an answer is needed, the work goes to the right person: retry, abandon the unit or answer the question.' },
+          ],
+        },
+        {
+          type: 'features',
+          id: 'on-nova',
+          tone: 'alt',
+          eyebrow: 'On NOVA',
+          title: 'ORDO is built on the NOVA families.',
+          lead: 'ORDO does not rebuild a platform of its own. It uses the parts that every project on NOVA shares.',
+          items: [
+            { key: 'V', title: 'The workspace', desc: 'The topic list, the workflow and the conversation thread open in the Vista working frame.' },
+            { key: 'N', title: 'Workflows and sign-in', desc: 'Nexus moves each unit through its steps, records the results and grants sign-in through Binean ID.' },
+            { key: 'A', title: 'AI members', desc: 'AIRA brings AI agents into the work by position and assigned scope.' },
+          ],
+        },
+        {
+          type: 'faq',
+          id: 'faq',
+          eyebrow: 'Questions and answers',
+          title: 'Frequently asked questions about ORDO.',
+          items: [
+            { q: 'Can ORDO be used today?', a: 'Not yet. ORDO is in development and has not been released. The images on this page are design previews of the target, with sample data.' },
+            { q: 'What can AI agents decide on their own?', a: 'AI agents work within their assigned scope. Approving plans, answering questions and deciding when a unit runs out of rounds stay with people.' },
+            { q: 'Is ORDO only for software development?', a: 'The examples on this page are software work because that is the kind of work ORDO is being built to serve first. The model of topics, units and positions is not tied to any kind of work.' },
+            { q: 'How does ORDO relate to NOVA?', a: 'ORDO is a project built on NOVA. It uses the Vista workspace, the Nexus platform and the AI members of AIRA.' },
+          ],
+        },
+        {
+          type: 'cta',
+          id: 'contact',
+          title: 'Talk about ORDO.',
+          lead: 'Would you like to follow ORDO’s progress, or tell us how your team works with AI? Send us an email.',
+          action: { label: 'Email Binean', subject: 'Binean - A conversation about ORDO', body: 'I am interested in:\nMy organization and role:\nQuestion:\n' },
+          note: 'First conversations take place by email.',
+        },
+      ],
+    },
+
+    /* ------------------------------------------------------------ luna -- */
+    luna: {
+      seo: {
+        title: 'LUNA — Insurance core modernization',
+        description: 'LUNA keeps live business functions and data, adds new ways to connect and a new workspace, then migrates each insurance function when ready.',
         social: 'Keep running business functions in service. Migrate each one when conditions are met.',
       },
       blocks: [
         {
           type: 'hero',
-          eyebrow: 'Applications on NOVA · Insurance',
+          eyebrow: 'Projects on NOVA · LUNA',
           title: 'Modernize the insurance core system.',
           accent: 'Step by step, under control.',
-          lead: 'Keep the business functions and data already in service. Add new ways to connect and a new workspace. Migrate each business function when conditions are met.',
+          lead: 'LUNA keeps the business functions and data already in service, adds new ways to connect and a new workspace, then migrates each business function when conditions are met.',
           actions: [
             { label: 'Propose a business function assessment', to: '#contact' },
             { label: 'See the approach', to: '#approach' },

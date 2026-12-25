@@ -765,6 +765,21 @@ p {
   color: var(--muted);
 }
 
+/* Hero của trang dự án: chữ ở trên, ảnh bản thiết kế trải hết bề rộng bên dưới. */
+.hero--shot .hero__in {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.hero--shot .hero__text {
+  max-width: 50rem;
+}
+
+.hero--shot .hero__figure {
+  width: 100%;
+  max-width: none;
+}
+
 @media (max-width: 60rem) {
   .hero__in {
     grid-template-columns: minmax(0, 1fr);
@@ -1373,6 +1388,24 @@ p {
 .product__intro h3 + p,
 .appcard h3 + p {
   margin-top: 0.6rem;
+}
+
+/* Dòng mô tả ngắn ngay dưới tên dự án. */
+.product__intro h3 + .kicker,
+.appcard h3 + .kicker {
+  margin-top: 0.2rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.kicker + p {
+  margin-top: 0.6rem;
+}
+
+.product__more {
+  margin-top: 1rem;
 }
 
 .shot__frame {

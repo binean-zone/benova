@@ -2,7 +2,7 @@
   "name": "benova",
   "version": "1.0.0",
   "private": true,
-  "description": "Trang công khai của Binean: mô hình kiến trúc NOVA và các ứng dụng xây trên đó",
+  "description": "Trang công khai của Binean: mô hình kiến trúc NOVA và hai dự án ORDO, LUNA xây trên đó",
   "type": "module",
   "scripts": {
     "build": "node scripts/check-public-safety.mjs --all && node scripts/check-content.mjs && node scripts/build.mjs",

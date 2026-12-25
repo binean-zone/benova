@@ -1,7 +1,7 @@
 # Binean — Landing page
 
 Repository `benova` chứa trang công khai của **Binean**: mô hình kiến trúc **NOVA** — bốn nhóm Nexus,
-Orbit, Vista và Add-ons — và các ứng dụng xây trên mô hình đó. Trang hoàn toàn tĩnh, không framework
+Orbit, Vista và AIRA — và hai dự án xây trên mô hình đó: ORDO và LUNA. Trang hoàn toàn tĩnh, không framework
 phía trình duyệt, triển khai trên GitHub Pages tại [binean.com](https://binean.com).
 
 Tài liệu nội bộ được lưu riêng ngoài repository công khai.
@@ -9,9 +9,9 @@ Tài liệu nội bộ được lưu riêng ngoài repository công khai.
 **Kiến trúc:** `content/vi.mjs` + `content/en.mjs` + `content/shared.mjs` →
 `scripts/build.mjs` (generator) → HTML tĩnh đã commit + `assets/`.
 
-Có ba trang: trang chủ `/`, `/nova/` và `/insurance/`, cùng `404.html` và `sitemap.xml`. Trang có hai
-ngôn ngữ: tiếng Việt ở gốc, tiếng Anh ở `/en/`. Nút VI/EN nằm trên header. Hai trang cũ `/nexus/` và
-`/orbit/` đã bỏ; nội dung của chúng nay là các mục trong `/nova/`.
+Có bốn trang: trang chủ `/`, `/nova/`, `/ordo/` và `/luna/`, cùng `404.html` và `sitemap.xml`. Trang có
+hai ngôn ngữ: tiếng Việt ở gốc, tiếng Anh ở `/en/`. Nút VI/EN nằm trên header. Các trang cũ `/nexus/`,
+`/orbit/` và `/insurance/` đã bỏ; nội dung của chúng nay nằm trong `/nova/` và `/luna/`.
 
 HTML được sinh sẵn lúc build chứ không dựng ở trình duyệt, nên crawler đọc được toàn bộ
 nội dung, trang tải nhanh và vẫn hiển thị đầy đủ khi tắt JavaScript.
@@ -51,15 +51,16 @@ python3 -m http.server 4173     # rồi mở http://localhost:4173
 
 ### Mô hình nội dung
 
-`content/vi.mjs` và `content/en.mjs` giữ toàn bộ chữ của cả ba trang. Mỗi trang gồm khối `seo` và một
+`content/vi.mjs` và `content/en.mjs` giữ toàn bộ chữ của cả bốn trang. Mỗi trang gồm khối `seo` và một
 danh sách `blocks`. `scripts/build.mjs` dựng từng khối theo `type`:
 
 | `type` | Khối được dựng |
 | --- | --- |
-| `hero` | Đầu trang: tiêu đề, đoạn dẫn, nút và một hình (`orbit`, `layers` hoặc `bridge`) |
+| `hero` | Đầu trang: tiêu đề, đoạn dẫn, nút và một hình (`orbit`, `layers`, `bridge` hoặc `shot`) |
 | `families` | Bốn thẻ cho bốn nhóm, mỗi thẻ dẫn tới mục tương ứng trên trang NOVA |
 | `features` | Lưới thẻ có icon hoặc nhãn nhóm |
-| `showcase` | Ứng dụng kèm ảnh bản thiết kế, và thẻ cho ứng dụng thứ hai |
+| `showcase` | Dự án thứ nhất kèm ảnh bản thiết kế, và thẻ cho dự án thứ hai |
+| `shots` | Lưới ảnh bản thiết kế kèm ghi chú rằng đó chưa phải sản phẩm đã phát hành |
 | `status` | Bảng hiện trạng từng phần |
 | `family` | Một mục chi tiết cho một nhóm: các điểm chính, trạng thái, có thể kèm ảnh |
 | `steps` | Danh sách bước có đánh số |
@@ -88,8 +89,11 @@ dựng và không được deploy.
 
 ### Hình vẽ và ảnh sản phẩm
 
-`scripts/figures.mjs` giữ dấu thương hiệu, bộ icon và hình quỹ đạo của hero trang chủ, đều là SVG
-inline. Hai hình `layers` và `bridge` được dựng bằng HTML trong `scripts/build.mjs`. File của dấu
+`scripts/figures.mjs` giữ dấu thương hiệu và bộ icon (SVG inline), cùng hệ mặt trời quay ở hero trang
+chủ. Hệ mặt trời dựng bằng CSS 3D: mặt trời Binean ở giữa, mỗi nhóm của NOVA là một hành tinh có mặt
+phẳng quỹ đạo riêng; màu và vành của từng hành tinh nằm ở `planet` trong `content/shared.mjs`. Khi
+người xem bật giảm chuyển động, các hành tinh đứng yên ở góc cố định. Hai hình `layers` và `bridge`
+được dựng bằng HTML trong `scripts/build.mjs`; hình `shot` là một ảnh bản thiết kế. File của dấu
 thương hiệu là `assets/images/binean.svg`; `apple-touch-icon.png` và `binean-512.png` là bản raster
 của nó.
 
@@ -102,7 +106,7 @@ xuất file mới với đúng tên cũ. Nếu tỉ lệ khung đổi, sửa `wi
 
 `npm run social` tạo `assets/images/og-binean-vi.png` và `og-binean-en.png` bằng Chrome headless và
 font cục bộ. Đặt `CHROME_BIN` nếu cần chọn executable Chrome. Chạy lại sau khi đổi tiêu đề hero, dòng
-`seo.social` của trang chủ, bảng màu, dấu thương hiệu hoặc hình quỹ đạo. Lệnh này không tham gia
+`seo.social` của trang chủ, bảng màu, dấu thương hiệu hoặc hệ mặt trời của hero. Lệnh này không tham gia
 build/deploy thông thường.
 
 ### Chặn commit/push chứa nội dung không được công khai
@@ -154,9 +158,10 @@ Danh sách mẫu trong script đã mã hoá; không thêm tên thật vào scrip
 ### Nguyên tắc nội dung công khai
 
 - **NOVA gồm bốn nhóm:** Nexus là nền tảng, Orbit là backend ứng dụng, Vista là giao diện độc lập,
-  Add-ons là phần mở rộng AI, với AIRA là phần mở rộng đầu tiên. Mỗi nhóm một trách nhiệm.
-- Hai ứng dụng trên NOVA: quản lý công việc cho đội ngũ người và AI, và hiện đại hóa hệ thống lõi
-  bảo hiểm. Bản trình diễn bảo hiểm chạy trên Aster, phần mềm mẫu đi kèm.
+  AIRA là phần mở rộng AI. Mỗi nhóm một trách nhiệm.
+- Hai dự án trên NOVA, mỗi dự án một trang: ORDO là quản lý công việc cho đội ngũ người và AI, LUNA
+  là hiện đại hóa hệ thống lõi bảo hiểm. Bản trình diễn của LUNA chạy trên Aster, phần mềm mẫu đi
+  kèm. ORDO đang phát triển; trang ORDO chỉ có bản thiết kế và nói rõ điều đó.
 - Nói đúng hiện trạng: đang phát triển, có bản trình diễn, chưa có sản phẩm phát hành thương mại.
   Trạng thái từng phần nằm ở mục `#status` của trang chủ; cập nhật tháng ghi trong ghi chú của mục đó.
   Không biến định hướng thành tính năng đã có.
@@ -202,20 +207,21 @@ Khi cần thêm:
 /
 ├── index.html              # trang chủ tiếng Việt (sinh ra, đừng sửa tay)
 ├── nova/index.html         # trang NOVA, tiếng Việt (sinh ra)
-├── insurance/index.html    # trang lõi bảo hiểm, tiếng Việt (sinh ra)
-├── en/                     # ba trang tiếng Anh tương ứng (sinh ra)
+├── ordo/index.html         # trang ORDO, tiếng Việt (sinh ra)
+├── luna/index.html         # trang LUNA, tiếng Việt (sinh ra)
+├── en/                     # bốn trang tiếng Anh tương ứng (sinh ra)
 ├── 404.html                # trang lỗi song ngữ (sinh ra)
 ├── sitemap.xml             # sinh cùng lúc, có hreflang cho cả hai bản
 ├── content/
 │   ├── shared.mjs          # thương hiệu, email, URL, đường dẫn, bốn nhóm, ảnh sản phẩm
-│   ├── vi.mjs              # NGUỒN NỘI DUNG cả ba trang, tiếng Việt
-│   ├── en.mjs              # NGUỒN NỘI DUNG cả ba trang, tiếng Anh
+│   ├── vi.mjs              # NGUỒN NỘI DUNG cả bốn trang, tiếng Việt
+│   ├── en.mjs              # NGUỒN NỘI DUNG cả bốn trang, tiếng Anh
 │   ├── eva-*.mjs           # để riêng, không dựng
 │   └── echelon-*.mjs       # để riêng, không dựng
 ├── .githooks/              # pre-commit, commit-msg, pre-push (bật bằng npm run hooks)
 ├── scripts/
 │   ├── build.mjs           # generator: content → HTML + sitemap
-│   ├── figures.mjs         # dấu thương hiệu, icon, hình quỹ đạo (SVG inline)
+│   ├── figures.mjs         # dấu thương hiệu, icon, hệ mặt trời của hero
 │   ├── check-content.mjs   # chặn hai bản ngôn ngữ lệch nhau và liên kết không có đích
 │   ├── check-public-safety.mjs # chặn từ ngữ không được công khai
 │   ├── stage-public.mjs    # đóng gói các trang và tài nguyên được phép deploy
@@ -256,7 +262,7 @@ Các bước: kiểm tra publish safety theo range của push/PR (`--range ... -
 `node --test scripts/site.test.mjs` → `node scripts/stage-public.mjs` → deploy bằng
 `actions/deploy-pages`.
 Script staging đóng gói trang chủ, trang 404, sitemap, robots, CNAME, `.nojekyll`,
-`assets/`, `nova/`, `insurance/` và các bản tiếng Anh vào `_site/`. Cây `en/` được copy theo từng
+`assets/`, `nova/`, `ordo/`, `luna/` và các bản tiếng Anh vào `_site/`. Cây `en/` được copy theo từng
 trang cho phép, không copy toàn bộ để tránh lọt trang chưa phát hành còn sót. Thư mục đích phải rỗng
 để tránh lẫn file từ lần chạy trước. `content/`, `scripts/` và `docs/` **không** được publish.
 
@@ -277,7 +283,7 @@ Cần bật một lần trong repo:
 ## Ghi chú kỹ thuật
 
 - **Không dependency.** Không Tailwind, không AOS.js, không bundler. Hiệu ứng hiện dần
-  dùng `IntersectionObserver`; hình vẽ là SVG và HTML/CSS.
+  dùng `IntersectionObserver`; hình vẽ là SVG và HTML/CSS, hệ mặt trời quay bằng CSS 3D thuần.
 - **Theme sáng/tối.** Theo `prefers-color-scheme` cho tới khi người xem bấm đổi; lựa chọn được
   ghi nhớ trong `localStorage`. Một đoạn script inline trong `<head>` đặt theme đã chọn
   trước khi paint để không nhấp nháy màu.

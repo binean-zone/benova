@@ -29,17 +29,31 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/nova/"/>
   </url>
   <url>
-    <loc>https://binean.com/insurance/</loc>
+    <loc>https://binean.com/ordo/</loc>
     <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/insurance/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/insurance/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/insurance/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/ordo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/ordo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/ordo/"/>
   </url>
   <url>
-    <loc>https://binean.com/en/insurance/</loc>
+    <loc>https://binean.com/en/ordo/</loc>
     <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/insurance/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/insurance/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/insurance/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/ordo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/ordo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/ordo/"/>
+  </url>
+  <url>
+    <loc>https://binean.com/luna/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/luna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/luna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/luna/"/>
+  </url>
+  <url>
+    <loc>https://binean.com/en/luna/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/luna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/luna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/luna/"/>
   </url>
 </urlset>

@@ -1,5 +1,5 @@
 /**
- * NGUỒN NỘI DUNG tiếng Việt cho cả ba trang: trang chủ, NOVA và lõi bảo hiểm.
+ * NGUỒN NỘI DUNG tiếng Việt cho cả bốn trang: trang chủ, NOVA, ORDO và LUNA.
  *
  * Mỗi trang là một danh sách khối (`blocks`); `scripts/build.mjs` dựng từng
  * khối theo `type`. Liên kết viết bằng `to`: tên trang (`nova`), trang kèm
@@ -27,8 +27,8 @@ export default {
 
   nav: [
     { label: 'Mô hình NOVA', to: 'nova' },
-    { label: 'Ứng dụng', to: 'home#applications' },
-    { label: 'Lõi bảo hiểm', to: 'insurance' },
+    { label: 'ORDO', to: 'ordo' },
+    { label: 'LUNA', to: 'luna' },
     { label: 'Hiện trạng', to: 'home#status' },
   ],
 
@@ -42,14 +42,14 @@ export default {
           { label: 'Nexus', to: 'nova#nexus' },
           { label: 'Orbit', to: 'nova#orbit' },
           { label: 'Vista', to: 'nova#vista' },
-          { label: 'Add-ons', to: 'nova#addons' },
+          { label: 'AIRA', to: 'nova#aira' },
         ],
       },
       {
-        title: 'Ứng dụng',
+        title: 'Dự án',
         links: [
-          { label: 'Quản lý công việc', to: 'home#applications' },
-          { label: 'Lõi bảo hiểm', to: 'insurance' },
+          { label: 'ORDO', to: 'ordo' },
+          { label: 'LUNA', to: 'luna' },
           { label: 'Hiện trạng', to: 'home#status' },
         ],
       },
@@ -82,12 +82,12 @@ export default {
           lead: 'NOVA tách phần mềm nghiệp vụ thành bốn nhóm độc lập: nền tảng, backend ứng dụng, giao diện và phần mở rộng AI. Mỗi nhóm được thiết kế để thay đổi theo nhịp riêng, không kéo theo cả hệ thống.',
           actions: [
             { label: 'Xem mô hình NOVA', to: 'nova' },
-            { label: 'Xem ứng dụng đang xây', to: '#applications' },
+            { label: 'Xem hai dự án', to: '#projects' },
           ],
           note: 'NOVA đang được phát triển. Hiện trạng từng phần được ghi rõ ở cuối trang.',
           figure: {
             kind: 'orbit',
-            label: 'Sơ đồ NOVA: Binean ở giữa, bốn nhóm Nexus, Orbit, Vista và Add-ons quay quanh.',
+            label: 'Sơ đồ NOVA: Binean ở giữa, bốn nhóm Nexus, Orbit, Vista và AIRA quay quanh.',
             nodes: [
               { key: 'N', role: 'Nền tảng' },
               { key: 'O', role: 'Backend ứng dụng' },
@@ -106,7 +106,7 @@ export default {
             { key: 'N', role: 'Nền tảng', desc: 'Phần lõi dùng chung cho mọi ứng dụng: mô tả dữ liệu và màn hình, điều phối luồng công việc, đăng nhập và phân quyền.' },
             { key: 'O', role: 'Backend ứng dụng', desc: 'Backend riêng của từng ứng dụng: phục vụ nghiệp vụ cho giao diện và kết nối với các hệ thống sẵn có.' },
             { key: 'V', role: 'Giao diện độc lập', desc: 'Một không gian làm việc cho mọi ứng dụng, với cùng cách dùng menu, tab, biểu mẫu và bảng dữ liệu.' },
-            { key: 'A', role: 'Mở rộng AI', desc: 'AIRA đưa tác nhân AI vào làm việc như một thành viên của đội ngũ, trong phạm vi được giao.' },
+            { key: 'A', role: 'Mở rộng AI', desc: 'Đưa tác nhân AI vào làm việc như một thành viên của đội ngũ, trong phạm vi được giao.' },
           ],
           more: { label: 'Đọc về mô hình NOVA', to: 'nova' },
         },
@@ -125,41 +125,32 @@ export default {
         },
         {
           type: 'showcase',
-          id: 'applications',
-          eyebrow: 'Ứng dụng trên NOVA',
-          title: 'Hai ứng dụng, một kiến trúc.',
-          lead: 'Cả hai dùng chung nền tảng, chung không gian làm việc và chung cách kiểm soát.',
+          id: 'projects',
+          eyebrow: 'Dự án trên NOVA',
+          title: 'Hai dự án, một kiến trúc.',
+          lead: 'ORDO và LUNA dùng chung nền tảng, chung không gian làm việc và chung cách kiểm soát.',
           product: {
             tag: 'Đang phát triển',
-            name: 'Quản lý công việc cho đội ngũ người và AI',
+            name: 'ORDO',
+            kicker: 'Quản lý công việc cho đội ngũ người và AI',
             desc: 'Một chủ đề công việc được chia thành các đơn vị nhỏ. Tác nhân AI thực hiện và review chéo; con người duyệt kế hoạch, trả lời câu hỏi và quyết định khi có vướng mắc.',
+            link: { label: 'Xem ORDO', to: 'ordo' },
           },
           shots: [
             {
               shot: 'home',
               title: 'Việc đang chờ bạn',
               caption: 'Ba loại việc cần con người: quyết định, phê duyệt và trả lời. Bên phải là các thành viên AI đang làm việc.',
-              alt: 'Bản thiết kế màn hình chính: danh sách việc đang chờ người dùng quyết định, phê duyệt và trả lời, các chủ đề đang chạy và các thành viên AI đang trực.',
-            },
-            {
-              shot: 'flow',
-              title: 'Luồng của một chủ đề',
-              caption: 'Mỗi đơn vị đi qua các bước chuẩn bị, thực hiện, cổng kiểm tra và review độc lập. Thời gian và chi phí được ghi lại.',
-              alt: 'Bản thiết kế màn hình luồng công việc: sơ đồ các đơn vị với trạng thái từng bước và bảng chi tiết của một bước.',
-            },
-            {
-              shot: 'thread',
-              title: 'Quyết định ngay trong luồng trao đổi',
-              caption: 'Kết quả từng vòng làm việc và nhận xét của người review nằm trong cùng một luồng. Biểu mẫu quyết định nằm ngay cuối.',
-              alt: 'Bản thiết kế màn hình trao đổi của một chủ đề: tin nhắn của các thành viên AI, kết luận review và biểu mẫu quyết định.',
+              alt: 'Bản thiết kế màn hình chính của ORDO: danh sách việc đang chờ người dùng quyết định, phê duyệt và trả lời, các chủ đề đang chạy và các thành viên AI đang trực.',
             },
           ],
-          disclaimer: 'Các hình trên là bản thiết kế giao diện với dữ liệu mẫu, chưa phải sản phẩm đã phát hành.',
+          disclaimer: 'Hình trên là bản thiết kế giao diện với dữ liệu mẫu, chưa phải sản phẩm đã phát hành.',
           second: {
-            tag: 'Ứng dụng đầu tiên · Có bản trình diễn',
-            name: 'Hiện đại hóa hệ thống lõi bảo hiểm',
+            tag: 'Có bản trình diễn',
+            name: 'LUNA',
+            kicker: 'Hiện đại hóa hệ thống lõi bảo hiểm',
             desc: 'Giữ nghiệp vụ và dữ liệu đang vận hành, mở thêm cách kết nối và một không gian làm việc mới, rồi chuyển đổi từng nghiệp vụ khi đủ điều kiện.',
-            link: { label: 'Xem giải pháp', to: 'insurance' },
+            link: { label: 'Xem LUNA', to: 'luna' },
           },
         },
         {
@@ -171,8 +162,8 @@ export default {
           lead: 'NOVA đang được phát triển. Bảng dưới đây ghi trạng thái của từng phần ở lần cập nhật gần nhất.',
           rows: [
             { name: 'Bốn nhóm của NOVA', desc: 'Nền tảng, backend ứng dụng, giao diện và phần mở rộng AI. Nền tảng là trọng tâm hiện nay.', state: 'Đang phát triển', tone: 'progress' },
-            { name: 'Quản lý công việc cho đội ngũ người và AI', desc: 'Đang xây trên NOVA. Các hình trên trang là bản thiết kế mục tiêu.', state: 'Đang phát triển', tone: 'progress' },
-            { name: 'Hiện đại hóa hệ thống lõi bảo hiểm', desc: 'Có bản trình diễn chạy với phần mềm mẫu. Mức sẵn sàng với từng hệ thống cụ thể được xác nhận qua đánh giá.', state: 'Có bản trình diễn', tone: 'demo' },
+            { name: 'ORDO', desc: 'Quản lý công việc cho đội ngũ người và AI. Đang xây trên NOVA; các hình trên trang là bản thiết kế mục tiêu.', state: 'Đang phát triển', tone: 'progress' },
+            { name: 'LUNA', desc: 'Hiện đại hóa hệ thống lõi bảo hiểm. Có bản trình diễn chạy với phần mềm mẫu; mức sẵn sàng với từng hệ thống cụ thể được xác nhận qua đánh giá.', state: 'Có bản trình diễn', tone: 'demo' },
           ],
           note: 'Chưa có sản phẩm nào phát hành thương mại. Cập nhật tháng 12/2026.',
         },
@@ -191,8 +182,8 @@ export default {
     nova: {
       seo: {
         title: 'NOVA — mô hình kiến trúc của Binean',
-        description: 'NOVA gồm bốn nhóm: Nexus là nền tảng, Orbit là backend ứng dụng, Vista là giao diện độc lập và Add-ons đưa tác nhân AI vào công việc.',
-        social: 'Nexus, Orbit, Vista và Add-ons: bốn nhóm của một mô hình.',
+        description: 'NOVA gồm bốn nhóm: Nexus là nền tảng, Orbit là backend ứng dụng, Vista là giao diện độc lập và AIRA đưa tác nhân AI vào công việc.',
+        social: 'Nexus, Orbit, Vista và AIRA: bốn nhóm của một mô hình.',
       },
       blocks: [
         {
@@ -207,15 +198,15 @@ export default {
           ],
           figure: {
             kind: 'layers',
-            label: 'Sơ đồ các lớp của NOVA: con người làm việc trong Vista, bên dưới là backend ứng dụng Orbit và nền tảng Nexus; Add-ons đưa tác nhân AI vào cùng luồng công việc.',
+            label: 'Sơ đồ các lớp của NOVA: con người làm việc trong Vista, bên dưới là backend ứng dụng Orbit và nền tảng Nexus; AIRA đưa tác nhân AI vào cùng luồng công việc.',
             people: 'Con người',
             agents: 'Tác nhân AI',
             rows: [
               { key: 'V', role: 'Giao diện độc lập', chips: ['Một không gian làm việc'] },
-              { key: 'O', role: 'Backend ứng dụng', chips: ['Quản lý công việc', 'Lõi bảo hiểm'] },
+              { key: 'O', role: 'Backend ứng dụng', chips: ['Nghiệp vụ', 'Hệ thống sẵn có'] },
               { key: 'N', role: 'Nền tảng', chips: ['Dữ liệu và màn hình', 'Luồng công việc', 'Đăng nhập'] },
             ],
-            side: { key: 'A', role: 'Mở rộng AI', chips: ['AIRA'] },
+            side: { key: 'A', role: 'Mở rộng AI', chips: ['Tác nhân'] },
           },
         },
         {
@@ -250,7 +241,7 @@ export default {
             { title: 'Trả về dữ liệu, kết quả và mô tả màn hình', desc: 'Backend nói rõ cần hiển thị gì. Giao diện chỉ việc dựng lại theo cùng một cách.' },
             { title: 'Ranh giới rõ với nghiệp vụ gốc', desc: 'Quyền và quy tắc nghiệp vụ vẫn thuộc về hệ thống chịu trách nhiệm về chúng.' },
           ],
-          state: 'Đang phát triển · đã phục vụ bản trình diễn bảo hiểm',
+          state: 'Đang phát triển · đã phục vụ bản trình diễn của LUNA',
         },
         {
           type: 'family',
@@ -264,21 +255,21 @@ export default {
             { title: 'Màn hình dựng từ mô tả', desc: 'Biểu mẫu và bảng dữ liệu được dựng từ mô tả do backend gửi tới, bằng cùng một bộ thành phần.' },
             { title: 'Định dạng nhất quán', desc: 'Số, tiền và ngày hiển thị theo cùng một quy ước ở mọi màn hình.' },
           ],
-          state: 'Đang phát triển · dùng chung cho cả hai ứng dụng',
+          state: 'Đang phát triển · dùng chung cho cả hai dự án',
           shot: {
             shot: 'thread',
-            caption: 'Bản thiết kế khung làm việc của Vista: điều hướng bên trái, nội dung ở giữa, chi tiết bên phải.',
+            caption: 'Bản thiết kế khung làm việc của Vista trong ORDO: điều hướng bên trái, nội dung ở giữa, chi tiết bên phải.',
             alt: 'Bản thiết kế khung làm việc ba ngăn của Vista với danh sách chủ đề, luồng trao đổi và bảng chi tiết.',
           },
         },
         {
           type: 'family',
-          id: 'addons',
+          id: 'aira',
           key: 'A',
           tone: 'alt',
           role: 'Mở rộng AI',
           title: 'Tác nhân AI là thành viên của đội ngũ.',
-          lead: 'AIRA là phần mở rộng đầu tiên của NOVA. Nó đưa tác nhân AI vào cùng luồng công việc với con người, với vị trí và phạm vi được giao rõ ràng.',
+          lead: 'AIRA đưa tác nhân AI vào cùng luồng công việc với con người, với vị trí và phạm vi được giao rõ ràng.',
           points: [
             { title: 'Làm việc trong phạm vi được giao', desc: 'Mỗi thành viên AI nhận việc theo vị trí của mình trong tổ chức.' },
             { title: 'Chạy trong hạ tầng của tổ chức', desc: 'AIRA được thiết kế để chạy gần mã nguồn và dữ liệu của tổ chức.' },
@@ -303,11 +294,11 @@ export default {
           type: 'apps',
           id: 'apps',
           tone: 'alt',
-          eyebrow: 'Ứng dụng trên NOVA',
-          title: 'Mô hình được kiểm chứng bằng ứng dụng.',
+          eyebrow: 'Dự án trên NOVA',
+          title: 'Mô hình được kiểm chứng bằng hai\u00a0dự\u00a0án.',
           items: [
-            { tag: 'Đang phát triển', name: 'Quản lý công việc cho đội ngũ người và AI', desc: 'Con người và tác nhân AI cùng hoàn thành công việc theo một quy trình có kiểm soát.', link: { label: 'Xem bản thiết kế', to: 'home#applications' } },
-            { tag: 'Có bản trình diễn', name: 'Hiện đại hóa hệ thống lõi bảo hiểm', desc: 'Mở rộng trên hệ thống lõi hiện có, chuyển đổi từng nghiệp vụ khi đủ điều kiện.', link: { label: 'Xem giải pháp', to: 'insurance' } },
+            { tag: 'Đang phát triển', name: 'ORDO', kicker: 'Quản lý công việc cho đội ngũ người và AI', desc: 'Con người và tác nhân AI cùng hoàn thành công việc theo một quy trình có kiểm soát.', link: { label: 'Xem ORDO', to: 'ordo' } },
+            { tag: 'Có bản trình diễn', name: 'LUNA', kicker: 'Hiện đại hóa hệ thống lõi bảo hiểm', desc: 'Mở rộng trên hệ thống lõi hiện có, chuyển đổi từng nghiệp vụ khi đủ điều kiện.', link: { label: 'Xem LUNA', to: 'luna' } },
           ],
         },
         {
@@ -316,8 +307,8 @@ export default {
           eyebrow: 'Hỏi đáp',
           title: 'Câu hỏi thường gặp.',
           items: [
-            { q: 'NOVA là sản phẩm hay kiến trúc?', a: 'NOVA là mô hình kiến trúc. Sản phẩm là các ứng dụng xây trên mô hình đó; hai ứng dụng đầu tiên được giới thiệu ở trang chủ.' },
-            { q: 'NOVA có chỉ dành cho bảo hiểm không?', a: 'Không. Bảo hiểm là ứng dụng đầu tiên. Mô hình không gắn với một ngành nào.' },
+            { q: 'NOVA là sản phẩm hay kiến trúc?', a: 'NOVA là mô hình kiến trúc. Sản phẩm là các dự án xây trên mô hình đó; hai dự án đầu tiên là ORDO và LUNA.' },
+            { q: 'NOVA có chỉ dành cho bảo hiểm không?', a: 'Không. LUNA, dự án bảo hiểm, là dự án đầu tiên. Mô hình không gắn với một ngành nào; ORDO là dự án quản lý công việc trên cùng mô hình.' },
             { q: 'Có phải dùng cả bốn nhóm cùng lúc không?', a: 'Bốn nhóm được thiết kế tách rời. Phạm vi áp dụng được xác định theo từng bài toán cụ thể.' },
             { q: 'Tác nhân AI được tự quyết định những gì?', a: 'Tác nhân AI làm việc trong phạm vi được giao. Duyệt kế hoạch, trả lời câu hỏi và quyết định khi có vướng mắc do con người thực hiện.' },
             { q: 'Hiện đã dùng được chưa?', a: 'NOVA đang được phát triển và chưa có sản phẩm phát hành thương mại. Hiện trạng từng phần được ghi ở trang chủ.' },
@@ -334,20 +325,130 @@ export default {
       ],
     },
 
-    /* ------------------------------------------------------- insurance -- */
-    insurance: {
+    /* ------------------------------------------------------------ ordo -- */
+    ordo: {
       seo: {
-        title: 'Hiện đại hóa hệ thống lõi bảo hiểm — Binean',
-        description: 'Giữ nghiệp vụ và dữ liệu đang vận hành, mở thêm cách kết nối và một không gian làm việc mới, rồi chuyển đổi từng nghiệp vụ bảo hiểm khi đủ điều kiện.',
+        title: 'ORDO — Quản lý công việc cho đội ngũ người và AI',
+        description: 'ORDO chia một chủ đề công việc thành các đơn vị nhỏ: tác nhân AI thực hiện và review chéo, con người duyệt kế hoạch, trả lời câu hỏi và quyết định.',
+        social: 'Tác nhân AI thực hiện và review chéo. Con người duyệt, trả lời và quyết định.',
+      },
+      blocks: [
+        {
+          type: 'hero',
+          eyebrow: 'Dự án trên NOVA · ORDO',
+          title: 'Quản lý công việc cho đội\u00a0ngũ người\u00a0và\u00a0AI.',
+          accent: 'AI thực hiện. Con\u00a0người quyết\u00a0định.',
+          lead: 'ORDO chia một chủ đề công việc thành các đơn vị nhỏ. Tác nhân AI thực hiện và review chéo từng đơn vị; con người duyệt kế hoạch, trả lời câu hỏi và quyết định khi có vướng mắc.',
+          actions: [
+            { label: 'Xem các màn hình', to: '#screens' },
+            { label: 'Cách một chủ đề chạy', to: '#flow' },
+          ],
+          note: 'ORDO đang được phát triển. Các hình trên trang là bản thiết kế với dữ liệu mẫu, chưa phải sản phẩm đã phát hành.',
+          figure: {
+            kind: 'shot',
+            shot: 'home',
+            caption: 'Màn hình chính: việc đang chờ bạn, các chủ đề đang chạy và các thành viên AI đang trực.',
+            alt: 'Bản thiết kế màn hình chính của ORDO: danh sách việc đang chờ người dùng quyết định, phê duyệt và trả lời, các chủ đề đang chạy và các thành viên AI đang trực.',
+          },
+        },
+        {
+          type: 'features',
+          id: 'why',
+          eyebrow: 'Bài toán',
+          title: 'Khi AI làm phần lớn công việc, ai giữ quyền kiểm soát?',
+          lead: 'ORDO coi tác nhân AI là thành viên chính thức của đội ngũ và giữ các quyết định quan trọng cho con người.',
+          items: [
+            { icon: 'layers', title: 'Việc lớn chia thành đơn vị nhỏ', desc: 'Mỗi chủ đề có một kế hoạch gồm các đơn vị nhỏ, đủ rõ để giao, kiểm tra và review riêng.' },
+            { icon: 'agent', title: 'Thành viên AI có vị trí rõ ràng', desc: 'Việc được giao theo vị trí trong tổ chức. Thực hiện và review là hai vị trí khác nhau.' },
+            { icon: 'decide', title: 'Việc của con người nằm ở một nơi', desc: 'Phê duyệt, câu hỏi và quyết định đang chờ bạn được gom về một màn hình, kèm thời gian đã chờ.' },
+          ],
+        },
+        {
+          type: 'shots',
+          id: 'screens',
+          tone: 'alt',
+          eyebrow: 'Bản thiết kế',
+          title: 'Theo dõi từng bước, quyết định đúng lúc.',
+          lead: 'Hai màn hình dưới đây cho thấy một chủ đề đang chạy và nơi con người ra quyết định.',
+          shots: [
+            {
+              shot: 'flow',
+              title: 'Luồng của một chủ đề',
+              caption: 'Mỗi đơn vị đi qua các bước chuẩn bị, thực hiện, cổng kiểm tra và review độc lập. Thời gian và lượng token đã dùng được ghi lại.',
+              alt: 'Bản thiết kế màn hình luồng công việc của ORDO: sơ đồ các đơn vị với trạng thái từng bước và bảng chi tiết của một bước.',
+            },
+            {
+              shot: 'thread',
+              title: 'Quyết định ngay trong luồng trao đổi',
+              caption: 'Kết quả từng vòng làm việc và nhận xét của người review nằm trong cùng một luồng. Biểu mẫu quyết định nằm ngay cuối.',
+              alt: 'Bản thiết kế màn hình trao đổi của một chủ đề trong ORDO: tin nhắn của các thành viên AI, kết luận review và biểu mẫu quyết định.',
+            },
+          ],
+          disclaimer: 'Các hình trên là bản thiết kế giao diện với dữ liệu mẫu, chưa phải sản phẩm đã phát hành.',
+        },
+        {
+          type: 'steps',
+          id: 'flow',
+          eyebrow: 'Cách làm việc',
+          title: 'Một chủ đề đi qua ORDO như thế nào.',
+          lead: 'Từ kế hoạch tới kết quả, mỗi bước có vị trí chịu trách nhiệm và có trạng thái được ghi lại.',
+          items: [
+            { title: 'Lập và duyệt kế hoạch', desc: 'Chủ đề được chia thành các đơn vị. Con người duyệt kế hoạch trước khi đơn vị đầu tiên bắt đầu.' },
+            { title: 'Thực hiện', desc: 'Một thành viên AI nhận đơn vị theo vị trí của mình, thực hiện và chạy các cổng kiểm tra.' },
+            { title: 'Review độc lập', desc: 'Một thành viên khác review kết quả. Chưa đạt thì làm lại, trong giới hạn số vòng đã định.' },
+            { title: 'Quyết định', desc: 'Hết số vòng hoặc cần một câu trả lời, việc chuyển tới đúng người: làm lại, bỏ đơn vị hoặc trả lời câu hỏi.' },
+          ],
+        },
+        {
+          type: 'features',
+          id: 'on-nova',
+          tone: 'alt',
+          eyebrow: 'Trên NOVA',
+          title: 'ORDO được xây trên các nhóm của NOVA.',
+          lead: 'ORDO không tự xây lại nền tảng. Nó dùng những phần mà mọi dự án trên NOVA dùng chung.',
+          items: [
+            { key: 'V', title: 'Không gian làm việc', desc: 'Danh sách chủ đề, luồng công việc và luồng trao đổi mở ra trong khung làm việc của Vista.' },
+            { key: 'N', title: 'Luồng công việc và đăng nhập', desc: 'Nexus đưa từng đơn vị qua các bước, ghi lại kết quả và cấp quyền đăng nhập qua Binean ID.' },
+            { key: 'A', title: 'Thành viên AI', desc: 'AIRA đưa tác nhân AI vào làm việc theo vị trí và phạm vi được giao.' },
+          ],
+        },
+        {
+          type: 'faq',
+          id: 'faq',
+          eyebrow: 'Hỏi đáp',
+          title: 'Câu hỏi thường gặp về ORDO.',
+          items: [
+            { q: 'ORDO đã dùng được chưa?', a: 'Chưa. ORDO đang được phát triển và chưa phát hành. Các hình trên trang là bản thiết kế mục tiêu với dữ liệu mẫu.' },
+            { q: 'Tác nhân AI được tự quyết định những gì?', a: 'Tác nhân AI làm việc trong phạm vi được giao. Duyệt kế hoạch, trả lời câu hỏi và quyết định khi một đơn vị hết số vòng làm lại là việc của con người.' },
+            { q: 'ORDO chỉ dành cho việc phát triển phần mềm?', a: 'Các ví dụ trên trang là công việc phần mềm vì đó là loại việc ORDO được xây để phục vụ trước tiên. Mô hình chủ đề, đơn vị và vị trí không gắn với một loại công việc nào.' },
+            { q: 'ORDO liên quan gì tới NOVA?', a: 'ORDO là một dự án xây trên NOVA. Nó dùng không gian làm việc Vista, nền tảng Nexus và các thành viên AI của AIRA.' },
+          ],
+        },
+        {
+          type: 'cta',
+          id: 'contact',
+          title: 'Trao đổi về ORDO.',
+          lead: 'Bạn muốn theo dõi tiến độ của ORDO, hoặc kể về cách đội ngũ của bạn làm việc với AI? Hãy gửi email cho chúng tôi.',
+          action: { label: 'Gửi email cho Binean', subject: 'Binean - Trao đổi về ORDO', body: 'Tôi quan tâm tới:\nTổ chức và vai trò của tôi:\nCâu hỏi:\n' },
+          note: 'Trao đổi ban đầu qua email.',
+        },
+      ],
+    },
+
+    /* ------------------------------------------------------------ luna -- */
+    luna: {
+      seo: {
+        title: 'LUNA — Hiện đại hóa hệ thống lõi bảo hiểm',
+        description: 'LUNA giữ nghiệp vụ và dữ liệu đang vận hành, mở thêm cách kết nối và không gian làm việc mới, rồi chuyển đổi từng nghiệp vụ bảo hiểm khi đủ điều kiện.',
         social: 'Giữ nghiệp vụ đang vận hành. Chuyển đổi từng nghiệp vụ khi đủ điều kiện.',
       },
       blocks: [
         {
           type: 'hero',
-          eyebrow: 'Ứng dụng trên NOVA · Bảo hiểm',
+          eyebrow: 'Dự án trên NOVA · LUNA',
           title: 'Hiện\u00a0đại\u00a0hóa hệ\u00a0thống lõi\u00a0bảo\u00a0hiểm.',
           accent: 'Từng bước, có\u00a0kiểm\u00a0soát.',
-          lead: 'Giữ nghiệp vụ và dữ liệu đang vận hành. Mở thêm cách kết nối và một không gian làm việc mới. Chuyển đổi từng nghiệp vụ khi đủ điều kiện.',
+          lead: 'LUNA giữ nghiệp vụ và dữ liệu đang vận hành, mở thêm cách kết nối và một không gian làm việc mới, rồi chuyển đổi từng nghiệp vụ khi đủ điều kiện.',
           actions: [
             { label: 'Đề xuất đánh giá một nghiệp vụ', to: '#contact' },
             { label: 'Xem cách tiếp cận', to: '#approach' },
