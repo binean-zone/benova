@@ -12,10 +12,10 @@
  */
 import vi from '../content/vi.mjs';
 import en from '../content/en.mjs';
-import { families, routes, shots } from '../content/shared.mjs';
+import { crops, families, routes, shots } from '../content/shared.mjs';
 
 /** Trường kỹ thuật: hai ngôn ngữ phải giống hệt nhau. */
-const IDENTICAL = new Set(['type', 'id', 'key', 'icon', 'shot', 'kind', 'tone', 'to']);
+const IDENTICAL = new Set(['type', 'id', 'key', 'icon', 'shot', 'crop', 'kind', 'tone', 'actor', 'to']);
 /** Giới hạn độ dài để công cụ tìm kiếm không cắt cụt. */
 const LIMITS = { title: 60, description: 155 };
 
@@ -103,6 +103,9 @@ for (const [code, content] of [
     for (const to of collect(page.blocks, 'to')) check(to, name, name);
     for (const shot of collect(page.blocks, 'shot')) {
       if (!(shot in shots)) problems.push(`${code}/${name}: không có ảnh "${shot}"`);
+    }
+    for (const crop of collect(page.blocks, 'crop')) {
+      if (!(crop in crops)) problems.push(`${code}/${name}: không có mảnh giao diện "${crop}"`);
     }
     if (!idsOf[name].has('contact')) problems.push(`${code}/${name}: thiếu khối liên hệ #contact`);
     for (const [field, limit] of Object.entries(LIMITS)) {

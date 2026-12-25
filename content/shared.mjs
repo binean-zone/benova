@@ -37,3 +37,14 @@ export const shots = {
   thread: { file: 'work-thread', width: 1440, height: 1080 },
   signin: { file: 'sign-in', width: 1440, height: 900 },
 };
+
+/**
+ * Mảnh giao diện cắt từ bản thiết kế, phóng to để đọc được chữ. `width` và
+ * `height` là cỡ gốc tính bằng px CSS; file có hai bản rộng 800 và 1600 px.
+ */
+export const crops = {
+  waiting: { file: 'crop-waiting', width: 780, height: 285 },
+  flow: { file: 'crop-flow', width: 732, height: 540 },
+  review: { file: 'crop-review', width: 648, height: 247 },
+  decide: { file: 'crop-decide', width: 620, height: 306 },
+};
