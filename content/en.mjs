@@ -637,7 +637,6 @@ export default {
             ],
           },
           side: { name: 'AIRA', role: 'AI agents', desc: 'Brings AI agents in to take assigned tasks, under the permissions of the signed-in person.', state: 'In the design', tone: 'idle' },
-          note: 'Binean is focusing on ORDO, so LUNA is paused at the demonstration. The components marked “In the design” belong to LUNA’s stack and will be brought in when work on LUNA continues.',
         },
         {
           type: 'faq',

@@ -635,7 +635,6 @@ export default {
             ],
           },
           side: { name: 'AIRA', role: 'Tác nhân AI', desc: 'Đưa tác nhân AI vào nhận việc được giao, dưới quyền của người đã đăng nhập.', state: 'Theo thiết kế', tone: 'idle' },
-          note: 'Binean đang tập trung cho ORDO, nên LUNA tạm dừng ở bản trình diễn. Các thành phần ghi “Theo thiết kế” thuộc stack của LUNA và sẽ được đưa vào khi LUNA được phát triển tiếp.',
         },
         {
           type: 'faq',
