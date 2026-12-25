@@ -1698,6 +1698,11 @@ p {
   color: var(--muted);
 }
 
+.ftr__bottom p:last-child {
+  max-width: 44rem;
+  text-wrap: pretty;
+}
+
 @media (max-width: 52rem) {
   .ftr__top {
     grid-template-columns: minmax(0, 1fr);

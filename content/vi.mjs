@@ -56,7 +56,7 @@ export default {
     ],
     contactTitle: 'Liên hệ',
     copyright: '© 2026 Binean.',
-    privacy: 'Trang không dùng cookie quảng cáo hay công cụ phân tích. Lựa chọn giao diện được lưu trên trình duyệt của bạn.',
+    privacy: 'Trang không dùng cookie quảng cáo. Lượt truy cập được đo ở dạng tổng hợp bởi dịch vụ hạ tầng mạng của trang, không dùng cookie. Lựa chọn giao diện được lưu trên trình duyệt của bạn.',
   },
 
   notFound: {

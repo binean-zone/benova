@@ -290,8 +290,9 @@ Cần bật một lần trong repo:
   duyệt hoặc CDN không dùng tài nguyên cũ với HTML mới sau deploy.
 - **Không request ra ngoài.** Font Inter tự host trong `assets/fonts/`, sinh bởi
   `npm run fonts`. Inter phát hành theo SIL OFL 1.1; văn bản giấy phép ở
-  `assets/fonts/OFL.txt` và được deploy cùng font. Trang không tải gì từ máy chủ khác. Chữ mono
-  dùng font hệ thống.
+  `assets/fonts/OFL.txt` và được deploy cùng font. Mã của trang không tải gì từ máy chủ khác; dịch vụ
+  mạng đứng trước site có thể chèn script đo lượt truy cập tổng hợp (không cookie), và ghi chú ở
+  footer nói rõ điều này. Chữ mono dùng font hệ thống.
 - **Cân nặng.** Trang chủ tiếng Việt khoảng 75 KB (HTML, CSS, JavaScript đã gzip và font), tiếng Anh
   khoảng 65 KB, chưa tính ảnh sản phẩm. Ảnh sản phẩm tải lười (`loading="lazy"`). Ảnh chia sẻ chỉ
   crawler mạng xã hội tải.

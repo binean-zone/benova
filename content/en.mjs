@@ -58,7 +58,7 @@ export default {
     ],
     contactTitle: 'Contact',
     copyright: '© 2026 Binean.',
-    privacy: 'This site uses no advertising cookies or analytics tools. Your theme choice is saved in your browser.',
+    privacy: 'This site uses no advertising cookies. Visits are measured in aggregate by the site’s network provider, without cookies. Your theme choice is saved in your browser.',
   },
 
   notFound: {
