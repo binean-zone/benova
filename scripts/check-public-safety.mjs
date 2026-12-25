@@ -19,6 +19,15 @@
  * `BENOVA_SAFETY_EXTRA_TERMS` (phân tách bằng dấu phẩy). Term phụ khớp theo
  * ranh giới từ sau khi bỏ dấu + lowercase, không khớp substring.
  *
+ * Guard cũng đọc danh sách dùng chung `private/shared-terms.txt` (symlink tới
+ * file ngoài repo, đã gitignore) nếu có; có thể chỉ định file tuyệt đối khác
+ * bằng `BENOVA_SAFETY_SHARED_TERMS_FILE`. Mỗi dòng được trim; bỏ dòng trống và
+ * dòng bắt đầu bằng `#`; tiền tố `!` (chặn, mặc định) hoặc `?` (cảnh báo, chỉ
+ * chặn khi `--strict`); phần còn lại là `/pattern/flags` với flags trong i,m,s
+ * (JS RegExp được thêm cờ u) hoặc một term literal khớp ranh giới từ như trên.
+ * File không tồn tại được bỏ qua. Lỗi cú pháp chỉ báo số dòng, không in nội
+ * dung term.
+ *
  * Mặc định chỉ chặn nhóm vendor/emulator/reverse-engineering. Cụm mô tả
  * "legacy stand-in" chỉ cảnh báo; dùng `--strict` để biến chúng thành lỗi.
  */
@@ -37,7 +46,6 @@ const BLOCK = [
   ['XGJpcGN3XGI=', 'i', 'vendor/product identifier'],
   ['XGJkeGNcYg==', 'i', 'vendor/product identifier'],
   ['XGJJTkdcYg==', '', 'vendor acronym'],
-  ['XGJCTVJcYg==', '', 'internal protocol identifier'],
   ['XGJlbXVsYXQoPzplfGVkfGVzfGluZ3xpb258b3J8b3JzKT9cYg==', 'i', 'emulation framing'],
   ['XGJyZXZlcnNlW1xzLV0/ZW5naW5lZXIoPzppbmd8ZWR8cyk/XGI=', 'i', 'reverse-engineering framing'],
   ['XGJkZWNvbXBpbCg/OmV8ZWR8ZXJ8ZXJzfGluZ3xhdGlvbilcYg==', 'i', 'reverse-engineering framing'],
@@ -100,9 +108,9 @@ if (process.env.BENOVA_SAFETY_EXTRA_TERMS) {
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/* Term phụ khớp theo ranh giới từ để acronym ngắn (vd. ING, SIR) không khớp
-   nhầm bên trong từ khác (using, desire). Term bắt đầu/kết thúc bằng ký tự
-   không phải chữ-số thì không thêm \b ở phía đó. */
+/* Term phụ khớp theo ranh giới từ để acronym ngắn không khớp nhầm bên trong
+   từ thông thường. Term bắt đầu/kết thúc bằng ký tự không phải chữ-số thì
+   không thêm \b ở phía đó. */
 const wordPattern = (value) =>
   `${/^\w/.test(value) ? '\\b' : ''}${escapeRegExp(value)}${/\w$/.test(value) ? '\\b' : ''}`;
 
@@ -110,6 +118,68 @@ const compiledExtra = extraTerms.map((term) => ({
   term,
   re: new RegExp(wordPattern(fold(term)), 'u'),
 }));
+
+/* Danh sách dùng chung dùng cùng cú pháp với guard Python. Khác biệt có chủ
+   đích: literal được fold dấu + lowercase và khớp theo \b như term phụ của
+   repo này, còn regex dùng JS RegExp (thêm cờ u) nên một vài escape hợp lệ với
+   Python có thể bị báo lỗi. Mọi lỗi cấu hình chỉ nêu số dòng, không nêu nội
+   dung term để log công khai không làm lộ danh sách. */
+class SharedTermsError extends Error {}
+
+const sharedTermsFile = () => {
+  const override = (process.env.BENOVA_SAFETY_SHARED_TERMS_FILE || '').trim();
+  return override ? resolve(override) : join(root, 'private', 'shared-terms.txt');
+};
+
+const loadSharedRules = () => {
+  const file = sharedTermsFile();
+  if (!existsSync(file)) return [];
+  const rules = [];
+  readFileSync(file, 'utf8')
+    .split(/\r?\n/)
+    .forEach((raw, index) => {
+      const number = index + 1;
+      let text = raw.trim();
+      if (!text || text.startsWith('#')) return;
+      let severity = 'block';
+      if (text[0] === '!' || text[0] === '?') {
+        severity = text[0] === '?' ? 'review' : 'block';
+        text = text.slice(1).trim();
+        if (!text) throw new SharedTermsError(`${file} dòng ${number}: term rỗng sau tiền tố !/?`);
+      }
+      if (text.startsWith('/')) {
+        const match = text.match(/^\/(.*)\/([ims]*)$/);
+        if (!match) throw new SharedTermsError(`${file} dòng ${number}: regex phải có dạng /pattern/flags`);
+        const [, source, flagText] = match;
+        let re;
+        try {
+          re = new RegExp(source, [...new Set(['u', ...flagText])].join(''));
+        } catch {
+          throw new SharedTermsError(`${file} dòng ${number}: regex không hợp lệ`);
+        }
+        rules.push({ severity, literal: false, re });
+      } else {
+        rules.push({
+          severity,
+          literal: true,
+          re: new RegExp(wordPattern(fold(text)), 'u'),
+        });
+      }
+    });
+  return rules;
+};
+
+let sharedRules = [];
+let sharedRulesError = null;
+try {
+  sharedRules = loadSharedRules();
+} catch (error) {
+  sharedRulesError = error;
+}
+
+const assertSharedRules = () => {
+  if (sharedRulesError) throw sharedRulesError;
+};
 
 const addFinding = (findings, finding) => {
   const key = `${finding.kind}\0${finding.file}\0${finding.line}\0${finding.label}\0${finding.term || ''}`;
@@ -135,6 +205,16 @@ const scanLine = (line, file, lineNumber, findings) => {
       addFinding(findings, { kind: 'block', file, line: lineNumber, label: 'configured term', term });
     }
   }
+  for (const { severity, literal, re } of sharedRules) {
+    if (re.test(literal ? folded : text)) {
+      addFinding(findings, {
+        kind: severity,
+        file,
+        line: lineNumber,
+        label: severity === 'review' ? 'shared review term' : 'shared term',
+      });
+    }
+  }
 };
 
 const scanText = (text, file, findings, firstLine = 1) => {
@@ -151,6 +231,16 @@ const scanName = (path, findings) => {
   for (const { term, re } of compiledExtra) {
     if (re.test(foldedPath)) {
       addFinding(findings, { kind: 'block', file: path, line: 0, label: 'configured term', term });
+    }
+  }
+  for (const { severity, literal, re } of sharedRules) {
+    if (re.test(literal ? foldedPath : path.normalize('NFC'))) {
+      addFinding(findings, {
+        kind: severity,
+        file: path,
+        line: 0,
+        label: severity === 'review' ? 'shared review term' : 'shared term',
+      });
     }
   }
 };
@@ -281,12 +371,14 @@ const printFindings = (findings, reveal) => {
 };
 
 export const scanTextForBlockedTerms = (text) => {
+  assertSharedRules();
   const findings = blankFindings();
   scanText(text, '<text>', findings);
   return findings.list.filter((item) => item.kind === 'block').map(({ line, label }) => ({ line, label }));
 };
 
 export const scanDirectoryForBlockedTerms = (directory) => {
+  assertSharedRules();
   const findings = blankFindings();
   scanDirectory(resolve(directory), findings);
   return findings.list
@@ -359,6 +451,7 @@ const prePushRanges = () => {
 
 const main = () => {
   const options = parseArgs(process.argv.slice(2));
+  assertSharedRules();
   const reveal = options.reveal || !(process.env.CI || process.env.GITHUB_ACTIONS);
   const findings = blankFindings();
   const scanned = [];
@@ -408,10 +501,10 @@ const main = () => {
   if (reviewed.length) {
     if (options.strict) {
       printFindings({ list: reviewed }, reveal);
-      console.error(`\n✗ --strict: ${reviewed.length} vị trí dùng cụm mô tả legacy/stand-in.`);
+      console.error(`\n✗ --strict: ${reviewed.length} vị trí thuộc nhóm review (legacy/stand-in hoặc danh sách dùng chung).`);
       process.exit(1);
     }
-    console.log(`⚠ ${reviewed.length} cảnh báo nhẹ về cụm legacy/stand-in (không chặn; chạy --strict để chặn).`);
+    console.log(`⚠ ${reviewed.length} cảnh báo nhóm review (không chặn; chạy --strict để chặn).`);
   }
 
   console.log(`✓ Publish-safety: sạch (${scanned.join(', ') || 'không có nguồn nào'}).`);

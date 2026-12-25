@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { after, before, test } from 'node:test';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { scanDirectoryForBlockedTerms } from './check-public-safety.mjs';
 import { stagePublic } from './stage-public.mjs';
 
 const temporary = mkdtempSync(join(tmpdir(), 'benova-site-'));
+const guardTemporary = mkdtempSync(join(tmpdir(), 'benova-guard-'));
+const guardScript = fileURLToPath(new URL('./check-public-safety.mjs', import.meta.url));
 const output = join(temporary, 'public');
 const routes = ['', 'nova/', 'nexus/', 'orbit/']
   .flatMap((slug) => [slug, `en/${slug}`]);
@@ -21,7 +25,10 @@ before(() => {
     html.set(route, readFileSync(join(fileFor(route), 'index.html'), 'utf8'));
   }
 });
-after(() => rmSync(temporary, { recursive: true, force: true }));
+after(() => {
+  rmSync(temporary, { recursive: true, force: true });
+  rmSync(guardTemporary, { recursive: true, force: true });
+});
 
 test('the deploy artifact contains all 8 complete pages and matching language URLs', () => {
   for (const [route, text] of html) {
@@ -215,4 +222,88 @@ test('source, internal documentation and release tooling are not deployed', () =
     assert.equal(existsSync(join(output, entry)), false, entry);
   }
   assert.throws(() => stagePublic(output), /must be empty/);
+});
+
+/* Guard CLI tests run the script in a child process so each case can point
+   BENOVA_SAFETY_SHARED_TERMS_FILE at an isolated temp file with fake terms.
+   CI=1 keeps findings from echoing matched text. */
+const guardFile = (name, contents) => {
+  const path = join(guardTemporary, name);
+  writeFileSync(path, contents);
+  return path;
+};
+
+const runGuard = (args, sharedTermsFile = join(guardTemporary, 'absent-terms.txt')) => {
+  const result = spawnSync(process.execPath, [guardScript, ...args], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      CI: '1',
+      BENOVA_SAFETY_EXTRA_TERMS: '',
+      BENOVA_SAFETY_SHARED_TERMS_FILE: sharedTermsFile,
+    },
+  });
+  assert.equal(result.error, undefined, String(result.error));
+  return result;
+};
+
+test('publish-safety blocks literal terms from the shared terms file', () => {
+  const terms = guardFile('literal-terms.txt', '# ghi chú\n\n!zzfake-explicit\nzzfake-default\n');
+  const message = guardFile('literal-message.txt', 'zzfake-explicit\nzzfake-default\n');
+  const result = runGuard(['--message', message], terms);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /literal-message\.txt:1/);
+  assert.match(result.stderr, /literal-message\.txt:2/);
+  assert.match(result.stderr, /2 vị trí/);
+  assert.doesNotMatch(result.stderr, /zzfake-/);
+});
+
+test('publish-safety blocks shared regex terms with the i flag', () => {
+  const terms = guardFile('regex-terms.txt', '/zzfake-regex/i\n');
+  const message = guardFile('regex-message.txt', 'ZZFAKE-REGEX\n');
+  const result = runGuard(['--message', message], terms);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /regex-message\.txt:1/);
+  assert.doesNotMatch(result.stderr, /ZZFAKE-REGEX|zzfake-regex/);
+});
+
+test('a review shared term warns normally and fails under --strict', () => {
+  const terms = guardFile('review-terms.txt', '?zzfake-review\n');
+  const message = guardFile('review-message.txt', 'zzfake-review\n');
+  const relaxed = runGuard(['--message', message], terms);
+  assert.equal(relaxed.status, 0);
+  assert.match(relaxed.stdout, /⚠ 1 cảnh báo nhóm review/);
+  assert.doesNotMatch(relaxed.stdout, /zzfake-review/);
+  const strict = runGuard(['--message', message, '--strict'], terms);
+  assert.equal(strict.status, 1);
+  assert.match(strict.stderr, /review-message\.txt:1/);
+  assert.match(strict.stderr, /--strict/);
+  assert.doesNotMatch(strict.stderr, /zzfake-review/);
+});
+
+test('an invalid shared regex fails with the line number and no pattern echo', () => {
+  const terms = guardFile('invalid-terms.txt', '/(/i\n');
+  const message = guardFile('invalid-message.txt', 'nothing to scan\n');
+  const result = runGuard(['--message', message], terms);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /dòng 1/);
+  assert.ok(!result.stderr.includes('/(/i'), result.stderr);
+});
+
+test('a missing shared terms file is ignored', () => {
+  const message = guardFile('missing-message.txt', 'zzfake-term\n');
+  const result = runGuard(['--message', message], join(guardTemporary, 'absent-terms.txt'));
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /Publish-safety: sạch/);
+});
+
+test('comments and blank lines in the shared terms file are ignored', () => {
+  const terms = guardFile('comment-terms.txt', '# zzfake-comment\n\n   \nzzfake-term\n');
+  const commentMessage = guardFile('comment-message.txt', '# zzfake-comment\n');
+  const clean = runGuard(['--message', commentMessage], terms);
+  assert.equal(clean.status, 0, clean.stderr);
+  const termMessage = guardFile('comment-term-message.txt', 'zzfake-term\n');
+  const blocked = runGuard(['--message', termMessage], terms);
+  assert.equal(blocked.status, 1);
+  assert.match(blocked.stderr, /comment-term-message\.txt:1/);
 });
