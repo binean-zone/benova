@@ -6,6 +6,9 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, w
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import en from '../content/en.mjs';
+import { site } from '../content/shared.mjs';
+import vi from '../content/vi.mjs';
 import { scanDirectoryForBlockedTerms } from './check-public-safety.mjs';
 import { stagePublic } from './stage-public.mjs';
 
@@ -13,11 +16,25 @@ const temporary = mkdtempSync(join(tmpdir(), 'benova-site-'));
 const guardTemporary = mkdtempSync(join(tmpdir(), 'benova-guard-'));
 const guardScript = fileURLToPath(new URL('./check-public-safety.mjs', import.meta.url));
 const output = join(temporary, 'public');
-const routes = ['', 'nova/', 'nexus/', 'orbit/']
+const routes = ['', 'nova/', 'insurance/']
+  .flatMap((slug) => [slug, `en/${slug}`]);
+const retiredRoutes = ['nexus/', 'orbit/', 'eva/', 'echelon/']
   .flatMap((slug) => [slug, `en/${slug}`]);
 const origin = 'https://binean.com/';
 const html = new Map();
 const fileFor = (pathname) => join(output, ...decodeURIComponent(pathname).split('/').filter(Boolean));
+const read = (path) => readFileSync(join(output, path), 'utf8');
+const everyPage = () => [...html, ['404.html', read('404.html')]];
+const languageOf = (route) => (route.startsWith('en/') ? 'en' : 'vi');
+const slugOf = (route) => route.replace(/^en\//, '');
+const unescapeHtml = (value) => value
+  .replaceAll('&quot;', '"')
+  .replaceAll('&lt;', '<')
+  .replaceAll('&gt;', '>')
+  .replaceAll('&amp;', '&');
+/* Sections are never nested, so the first closing tag ends the section. */
+const sectionOf = (text, id) =>
+  text.match(new RegExp(`<section\\b[^>]*\\sid="${id}"[^>]*>[\\s\\S]*?</section>`))?.[0] ?? '';
 
 before(() => {
   stagePublic(output);
@@ -30,181 +47,218 @@ after(() => {
   rmSync(guardTemporary, { recursive: true, force: true });
 });
 
-test('the deploy artifact contains all 8 complete pages and matching language URLs', () => {
+test('the deploy artifact contains all 6 complete pages with matching language metadata', () => {
   for (const [route, text] of html) {
-    const language = route.startsWith('en/') ? 'en' : 'vi';
+    const language = languageOf(route);
     assert.match(text, new RegExp(`<html lang="${language}"`), route);
     assert.match(text, /<\/html>\s*$/, route);
     assert.equal((text.match(/<h1\b/g) || []).length, 1, route);
-    assert.ok(text.includes(`<link rel="canonical" href="${origin}${route}"`), route);
-    const slug = route.replace(/^en\//, '');
-    for (const [code, prefix] of [['vi', ''], ['en', 'en/']]) {
-      assert.ok(text.includes(`hreflang="${code}" href="${origin}${prefix}${slug}"`), route);
+    assert.match(text, /<title>[^<]+<\/title>/, route);
+    const description = text.match(/<meta name="description" content="([^"]+)">/);
+    assert.ok(description, route);
+    const { length } = unescapeHtml(description[1]);
+    assert.ok(length <= 155, `${route}: description has ${length} characters`);
+    assert.ok(text.includes(`<link rel="canonical" href="${origin}${route}">`), route);
+    for (const [code, prefix] of [['vi', ''], ['en', 'en/'], ['x-default', '']]) {
+      const alternate = `<link rel="alternate" hreflang="${code}" href="${origin}${prefix}${slugOf(route)}">`;
+      assert.ok(text.includes(alternate), `${route}: ${code}`);
     }
-    const metadata = text.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
-    assert.ok(metadata, route);
-    assert.equal(JSON.parse(metadata[1]).url, `${origin}${route}`, route);
+    for (const property of ['og:title', 'og:description']) {
+      assert.match(text, new RegExp(`<meta property="${property}" content="[^"]+">`), route);
+    }
+    assert.ok(text.includes(`<meta property="og:url" content="${origin}${route}">`), route);
+    const image = `assets/images/og-binean-${language}.png`;
+    assert.ok(text.includes(`<meta property="og:image" content="${origin}${image}">`), route);
+    assert.ok(existsSync(join(output, image)), image);
     assert.doesNotMatch(text, /\bundefined\b|\[object Object\]/, route);
   }
   assert.ok(existsSync(join(output, '404.html')));
 });
 
+test('each page has its sections and no duplicate IDs', () => {
+  const sections = {
+    '': ['model', 'principles', 'applications', 'status', 'contact'],
+    'nova/': ['nexus', 'orbit', 'vista', 'addons', 'together', 'apps', 'faq', 'contact'],
+    'insurance/': ['problem', 'approach', 'start', 'faq', 'contact'],
+  };
+  for (const [route, text] of html) {
+    const ids = [...text.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+    assert.equal(new Set(ids).size, ids.length, `${route}: duplicate ID`);
+    for (const id of sections[slugOf(route)]) {
+      assert.ok(sectionOf(text, id), `${route}: missing section ${id}`);
+    }
+  }
+});
+
 test('every local link, asset and fragment resolves inside the staged artifact', () => {
-  for (const route of [...routes, '404.html']) {
-    const text = html.get(route) || readFileSync(join(output, route), 'utf8');
-    for (const [, attribute] of text.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
-      const url = new URL(attribute.replace(/&amp;/g, '&'), `${origin}${route}`);
+  for (const [route, text] of everyPage()) {
+    const references = [...text.matchAll(/\s(href|src|srcset)="([^"]*)"/g)]
+      .flatMap(([, name, value]) => (name === 'srcset'
+        ? value.split(',').map((candidate) => candidate.trim().split(/\s+/)[0])
+        : [value]));
+    const images = text.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]*)">/g);
+    references.push(...[...images].map(([, url]) => url));
+    for (const reference of references) {
+      const address = unescapeHtml(reference);
+      const context = `${route || '/'} -> ${address}`;
+      /* Anything without a scheme or a leading # must start at the site root. */
+      if (!/^(?:#|[a-z][a-z0-9+.-]*:)/i.test(address)) {
+        assert.match(address, /^\/(?!\/)/, `${context}: not root-relative`);
+      }
+      const url = new URL(address, `${origin}${route}`);
       if (url.origin !== new URL(origin).origin) continue;
       let target = fileFor(url.pathname);
-      const context = `${route || '/'} -> ${attribute}`;
       assert.ok(existsSync(target), context);
       if (statSync(target).isDirectory()) target = join(target, 'index.html');
       assert.ok(existsSync(target), context);
       if (url.hash && extname(target) === '.html') {
         const contents = readFileSync(target, 'utf8');
-        assert.ok(contents.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), context);
+        assert.match(contents, new RegExp(`\\sid="${decodeURIComponent(url.hash.slice(1))}"`), context);
       }
     }
   }
 });
 
-test('all sitemap routes exist in the artifact', () => {
-  const sitemap = readFileSync(join(output, 'sitemap.xml'), 'utf8');
-  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
-  assert.deepEqual(new Set(locations), new Set(routes.map((route) => `${origin}${route}`)));
+test('all sitemap URLs exist in the artifact and the sitemap lists exactly the 6 pages', () => {
+  const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+  for (const location of locations) {
+    assert.ok(existsSync(join(fileFor(new URL(location).pathname), 'index.html')), location);
+  }
+  assert.deepEqual([...locations].sort(), routes.map((route) => `${origin}${route}`).sort());
 });
 
 test('styles and scripts use content versions to prevent stale assets after deployment', () => {
-  for (const route of [...routes, '404.html']) {
-    const text = html.get(route) || readFileSync(join(output, route), 'utf8');
+  for (const [route, text] of everyPage()) {
     const assets = [...text.matchAll(/(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)];
-    assert.ok(assets.length >= 2, route);
+    const paths = [];
     for (const [, attribute] of assets) {
       const url = new URL(attribute, `${origin}${route}`);
       if (url.origin !== new URL(origin).origin) continue;
       const hash = createHash('sha256').update(readFileSync(fileFor(url.pathname))).digest('hex').slice(0, 12);
       assert.equal(url.searchParams.get('v'), hash, `${route}: ${attribute}`);
+      paths.push(url.pathname);
+    }
+    const expected = ['/assets/css/fonts.css', '/assets/css/style.css'];
+    if (route !== '404.html') expected.push('/assets/js/main.js');
+    assert.deepEqual(paths, expected, route);
+  }
+});
+
+test('retired routes are absent from the artifact, the sitemap and all links', () => {
+  const sitemap = read('sitemap.xml');
+  for (const route of retiredRoutes) {
+    assert.equal(existsSync(fileFor(route)), false, route);
+    assert.ok(!sitemap.includes(`${origin}${route}`), `sitemap lists ${route}`);
+  }
+  for (const [page, text] of everyPage()) {
+    for (const [, href] of text.matchAll(/\shref="([^"]*)"/g)) {
+      const url = new URL(unescapeHtml(href), `${origin}${page}`);
+      if (url.origin !== new URL(origin).origin) continue;
+      const path = `${url.pathname.slice(1).replace(/\/$/, '')}/`;
+      assert.ok(!retiredRoutes.some((route) => path.startsWith(route)), `${page || '/'} -> ${href}`);
     }
   }
 });
 
-test('unreleased EVA pages and links are absent from the deploy artifact', () => {
-  for (const route of ['eva', 'en/eva']) {
-    assert.equal(existsSync(join(output, route)), false, route);
-  }
+test('JSON-LD parses on every page and has the expected types', () => {
   for (const [route, text] of html) {
-    assert.doesNotMatch(text, /\bEVA\b|(?:href|src)="[^"]*\/eva\//i, route);
+    const scripts = [...text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(scripts.length, 1, route);
+    const data = JSON.parse(scripts[0][1]);
+    assert.equal(data['@context'], 'https://schema.org', route);
+    const types = data['@graph'].map((node) => node['@type']);
+    const expected = slugOf(route) === '' ? ['Organization', 'WebSite', 'WebPage'] : ['WebPage'];
+    assert.deepEqual(types, expected, route);
+    const webPage = data['@graph'].at(-1);
+    assert.equal(webPage.url, `${origin}${route}`, route);
+    assert.equal(webPage.inLanguage, languageOf(route), route);
   }
-  const sitemap = readFileSync(join(output, 'sitemap.xml'), 'utf8');
-  assert.doesNotMatch(sitemap, /\/eva\//);
 });
 
-test('unpublished Echelon pages, routes and references are absent from the deploy artifact', () => {
-  for (const route of ['echelon', 'en/echelon']) {
-    assert.equal(existsSync(join(output, route)), false, route);
+test('public copy uses only published names', () => {
+  /* Every all-caps word a visitor or crawler can read must be listed here. */
+  const allowed = new Set(['AIRA', 'NOVA']);
+  for (const [route, text] of everyPage()) {
+    const copy = text
+      .replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, (tag) => {
+        const attributes = tag.matchAll(/\s(?:alt|aria-label|title|content)="([^"]*)"/g);
+        return ` ${[...attributes].map(([, value]) => value).join(' ')} `;
+      });
+    const unknown = (copy.match(/\b[A-Z]{3,}\b/g) || []).filter((word) => !allowed.has(word));
+    assert.deepEqual([...new Set(unknown)], [], route || '/');
   }
-  const sitemap = readFileSync(join(output, 'sitemap.xml'), 'utf8');
-  assert.doesNotMatch(sitemap, /echelon/i);
 
-  const textFiles = [];
-  const walk = (directory) => {
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      const path = join(directory, entry.name);
-      if (entry.isDirectory()) {
-        walk(path);
-      } else if (!/\.(?:png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|eot|pdf|zip|gz)$/i.test(entry.name)) {
-        textFiles.push(path);
-      }
+  /* Former names must not survive anywhere in a deployed text file. */
+  const binary = /\.(?:png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|eot|pdf|zip|gz)$/i;
+  const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return walk(path);
+    return binary.test(entry.name) ? [] : [path];
+  });
+  for (const file of walk(output)) {
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /benova|\b(?:echelon|eva)\b/i, file);
+  }
+});
+
+test('the home page states that nothing is released yet and that images are design previews', () => {
+  for (const [route, content] of [['', vi], ['en/', en]]) {
+    const { blocks } = content.pages.home;
+    const { note } = blocks.find((block) => block.type === 'status');
+    const { disclaimer } = blocks.find((block) => block.type === 'showcase');
+    assert.ok(note && disclaimer, route);
+    const text = html.get(route);
+    assert.ok(unescapeHtml(sectionOf(text, 'status')).includes(note), `${route}: release note`);
+    assert.ok(unescapeHtml(sectionOf(text, 'applications')).includes(disclaimer), `${route}: disclaimer`);
+  }
+});
+
+test('every product screenshot is framed and carries the design preview label', () => {
+  const screenshots = (text) => (text.match(/<img\b[^>]*\ssrc="\/assets\/images\/product\//g) || []).length;
+  for (const [route, text] of html) {
+    const label = { vi, en }[languageOf(route)].ui.preview;
+    const figures = [...text.matchAll(/<figure class="shot[ "][\s\S]*?<\/figure>/g)].map(([figure]) => figure);
+    if (slugOf(route) === '') assert.ok(figures.length > 0, `${route}: no screenshots`);
+    for (const figure of figures) {
+      assert.ok(unescapeHtml(figure).includes(`<b>${label}</b>`), `${route}: unlabelled screenshot`);
     }
-  };
-  walk(output);
-  for (const file of textFiles) {
-    assert.doesNotMatch(readFileSync(file, 'utf8'), /echelon/i, file);
+    assert.equal(screenshots(figures.join('')), screenshots(text), `${route}: unframed screenshot`);
   }
 });
 
-test('retired routes are absent from the public artifact and sitemap', () => {
-  assert.ok(!existsSync(join(output, 'base')) && !existsSync(join(output, 'en', 'base')));
-  const sitemap = readFileSync(join(output, 'sitemap.xml'), 'utf8');
-  assert.doesNotMatch(sitemap, /\/base\//);
-});
-
-test('NOVA colors use the same theme-dependent accents as the home page', () => {
-  const css = readFileSync(join(output, 'assets', 'css', 'style.css'), 'utf8');
-  assert.match(css, /\.model-page\s*\{\s*--model-accent:\s*var\(--accent\);/);
-  assert.match(css, /\.model-map-panel\s*\{[^}]*fill:\s*var\(--bg-raise\);/);
-  assert.match(css, /\.model-map-title\s*\{[^}]*fill:\s*var\(--text-strong\);/);
-});
-
-test('NOVA page has accessible responsive diagrams, four axis capabilities and four family cards', () => {
-  for (const route of ['nova/', 'en/nova/']) {
-    const text = html.get(route);
-    for (const layout of ['desktop', 'mobile']) {
-      assert.ok(text.includes(`aria-labelledby="model-map-title-${layout} model-map-desc-${layout}"`), route);
-      assert.match(text, new RegExp(`<title id="model-map-title-${layout}">[^<]+</title>`), route);
-      assert.match(text, new RegExp(`<desc id="model-map-desc-${layout}">[^<]+</desc>`), route);
-    }
-    assert.equal((text.match(/class="card model-capability-card reveal"/g) || []).length, 8, route);
-    assert.equal((text.match(/<details class="reveal">/g) || []).length, 8, route);
-    const ids = [...text.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
-    assert.equal(new Set(ids).size, ids.length, `${route}: duplicate SVG or section ID`);
-    for (const anchor of ['architecture', 'axis', 'families', 'status', 'adoption', 'readiness', 'contact']) {
-      assert.ok(ids.includes(anchor), `${route}: missing anchor ${anchor}`);
-    }
-    for (const name of ['Nexus', 'Orbit', 'Vista', 'Add-ons', 'Aster']) {
-      assert.ok(text.includes(name), `${route}: model misses ${name}`);
+test('every page offers contact by email, with plain English subjects on English pages', () => {
+  const mailtos = (text) => [...text.matchAll(/href="(mailto:[^"]*)"/g)]
+    .map(([, href]) => new URL(unescapeHtml(href)));
+  for (const [route, text] of html) {
+    const contact = mailtos(sectionOf(text, 'contact'));
+    assert.ok(contact.some((url) => url.pathname === site.email), `${route}: no contact email`);
+    if (languageOf(route) !== 'en') continue;
+    const subjects = mailtos(text).map((url) => url.searchParams.get('subject')).filter(Boolean);
+    assert.ok(subjects.length > 0, `${route}: no email subject`);
+    for (const subject of subjects) {
+      /* Combining marks and the letter d with stroke reveal Vietnamese text. */
+      assert.doesNotMatch(subject.normalize('NFD'), /[\u0300-\u036f\u0110\u0111]/, `${route}: ${subject}`);
     }
   }
 });
 
-test('NOVA states its status honestly and focuses the first delivery on Orbit–Vista', () => {
-  for (const [route, patterns] of [
-    ['nova/', [/mức sẵn sàng của từng giải pháp/i, /không tự phát lại giao dịch/, /trọng tâm triển khai đầu tiên/i]],
-    ['en/nova/', [/readiness of each solution/i, /does not replay the transaction automatically/, /first delivery focus/i]],
-  ]) {
-    for (const pattern of patterns) assert.match(html.get(route), pattern, route);
-  }
-  for (const route of ['', 'en/']) {
-    const text = html.get(route);
-    assert.match(text, /agent-group-label/, route);
-    assert.match(text, /agent-grid-core/, route);
-    assert.match(text, /nova\//, route);
-  }
-});
+test('dark and light themes follow the saved choice or the system setting', () => {
+  const css = read(join('assets', 'css', 'style.css'));
+  const chosen = css.match(/:root\[data-theme='dark'\]\s*\{([^}]*)\}/);
+  const system = css.match(
+    /@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\[data-theme='light'\]\)\s*\{([^}]*)\}/
+  );
+  assert.ok(chosen && system);
+  const tokens = (block) => [...block.matchAll(/(--[\w-]+):\s*([^;]+);/g)]
+    .map(([, name, value]) => `${name}: ${value.trim()}`);
+  assert.ok(tokens(chosen[1]).length > 0);
+  assert.deepEqual(tokens(system[1]), tokens(chosen[1]));
 
-test('N, O, V and A map to Nexus, Orbit, Vista and Add-ons across the public model', () => {
-  for (const route of ['', 'en/']) {
-    const text = html.get(route);
-    for (const name of ['Nexus', 'Orbit', 'Vista', 'Add-ons']) {
-      assert.ok(text.includes(`title="${name} — `), `${route}: hero satellite missing ${name}`);
-    }
-    assert.doesNotMatch(text, /title="Aster — /, `${route}: Aster is not a family`);
-    assert.match(text, /agent-key[^>]*>A<\/span>\s*<div>\s*<h3>Add-ons<\/h3>/, route);
-    assert.doesNotMatch(text, /Orbit · Vista · Aster/, route);
-    assert.doesNotMatch(text, /\bAstra\b/i, route);
-  }
-  for (const route of ['nova/', 'en/nova/']) {
-    const text = html.get(route);
-    assert.match(text, /<h3>Add-ons — /, route);
-    assert.match(text, /<h3>Orbit — /, route);
-    assert.match(text, /Aster/, route);
-    assert.doesNotMatch(text, /\bAstra\b/i, route);
-    assert.doesNotMatch(text, /Echelon/, route);
-  }
-});
-
-test('Nexus is presented as a member of the NOVA model with current build and administration scope', () => {
-  for (const route of ['', 'en/']) {
-    const text = html.get(route);
-    assert.match(text, /agent-key[^>]*>N<\/span>\s*<div>\s*<h3>Nexus<\/h3>/, route);
-    assert.match(text, /is-supporting/, route);
-  }
-  for (const route of ['nexus/', 'en/nexus/']) {
-    const text = html.get(route);
-    assert.match(text, /class="nx-phase is-current/, route);
-    assert.match(text, /class="nx-phase is-standalone/, route);
-    assert.match(text, /class="nx-phase is-later/, route);
-    assert.doesNotMatch(text, /gói phát hành sớm|early-release package/i, route);
+  for (const [route, text] of html) {
+    const script = text.slice(0, text.indexOf('</head>')).match(/<script>([\s\S]*?)<\/script>/);
+    assert.ok(script, `${route}: no inline head script`);
+    assert.ok(script[1].includes("localStorage.getItem('binean-theme')"), route);
+    assert.ok(script[1].includes("setAttribute('data-theme'"), route);
   }
 });
 
