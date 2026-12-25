@@ -1,16 +1,17 @@
-# BENOVA — Landing page
+# Binean — Landing page
 
-Site giới thiệu **BENOVA** và mô hình **NOVA** gồm bốn nhóm giải pháp — Nexus, Orbit, Vista và Add-ons —
-hướng đến hiện đại hóa hệ thống lõi bảo hiểm từng bước. Orbit–Vista là trục trung tâm và trọng tâm
-triển khai đầu tiên. Trang hoàn toàn tĩnh, không framework phía trình duyệt, triển khai trên GitHub Pages.
+Repository `benova` chứa trang công khai của **Binean**: mô hình kiến trúc **NOVA** — bốn nhóm Nexus,
+Orbit, Vista và Add-ons — và các ứng dụng xây trên mô hình đó. Trang hoàn toàn tĩnh, không framework
+phía trình duyệt, triển khai trên GitHub Pages tại [binean.com](https://binean.com).
 
 Tài liệu nội bộ được lưu riêng ngoài repository công khai.
-Trang EVA và Echelon chưa phát hành: giữ nguồn nội dung và renderer, không sinh trang hoặc đưa vào gói deploy.
 
-**Kiến trúc:** `content/vi.mjs` + `content/en.mjs` và nội dung các trang con →
+**Kiến trúc:** `content/vi.mjs` + `content/en.mjs` + `content/shared.mjs` →
 `scripts/build.mjs` (generator) → HTML tĩnh đã commit + `assets/`.
 
-Trang có hai ngôn ngữ: tiếng Việt ở gốc, tiếng Anh ở `/en/`. Nút VI/EN nằm trên header.
+Có ba trang: trang chủ `/`, `/nova/` và `/insurance/`, cùng `404.html` và `sitemap.xml`. Trang có hai
+ngôn ngữ: tiếng Việt ở gốc, tiếng Anh ở `/en/`. Nút VI/EN nằm trên header. Hai trang cũ `/nexus/` và
+`/orbit/` đã bỏ; nội dung của chúng nay là các mục trong `/nova/`.
 
 HTML được sinh sẵn lúc build chứ không dựng ở trình duyệt, nên crawler đọc được toàn bộ
 nội dung, trang tải nhanh và vẫn hiển thị đầy đủ khi tắt JavaScript.
@@ -29,13 +30,13 @@ npm run dev          # http://localhost:4173, tự build lại mỗi lần tải
 Chỉ build mà không chạy server:
 
 ```bash
-npm run build        # kiểm tra song ngữ rồi sinh trang chủ, các trang sản phẩm và sitemap.xml
-npm run check        # chỉ kiểm hai bản ngôn ngữ có khớp cấu trúc không
-npm run test:site    # build rồi kiểm 8 trang, liên kết và gói deploy thực tế
+npm run build        # quét publish safety, kiểm song ngữ rồi sinh các trang và sitemap.xml
+npm run check        # chỉ kiểm cấu trúc hai ngôn ngữ và liên kết trong nội dung
+npm run test:site    # build rồi kiểm các trang, liên kết và gói deploy thực tế
 npm run hooks        # bật hook chặn commit/push (một lần mỗi bản clone)
 npm run check:safety # quét từ ngữ không được công khai trong file đang track
 npm run fonts        # tải lại font tự host — chỉ chạy khi đổi font, cần mạng
-npm run social       # tạo lại hai ảnh chia sẻ từ headline; cần Chrome cục bộ
+npm run social       # tạo lại hai ảnh chia sẻ; cần Chrome cục bộ
 ```
 
 Không có Node cũng xem được trang đã build:
@@ -48,45 +49,61 @@ python3 -m http.server 4173     # rồi mở http://localhost:4173
 
 ## Cập nhật nội dung
 
-### Trang NOVA (mô hình bốn nhóm giải pháp)
+### Mô hình nội dung
 
-Trang `nova/` giới thiệu mô hình NOVA. Nội dung ở `content/nova-vi.mjs` và `content/nova-en.mjs`
-(khoá `modelPage` trong `vi.mjs`/`en.mjs`); sơ đồ tổng quan inline SVG do
-`scripts/model-diagram.mjs` dựng: bốn nhóm N/O/V/A, Orbit–Vista là trục trung tâm, Aster nằm trong
-nhóm Orbit. Desktop và mobile có bố cục riêng, nhãn VI/EN,
-màu theo theme và mô tả cho trình đọc màn hình. Sơ đồ chỉ mô tả vai trò và quan hệ khái niệm, không
-mô tả triển khai, endpoint hay topology vận hành.
+`content/vi.mjs` và `content/en.mjs` giữ toàn bộ chữ của cả ba trang. Mỗi trang gồm khối `seo` và một
+danh sách `blocks`. `scripts/build.mjs` dựng từng khối theo `type`:
 
-Quy tắc nội dung:
+| `type` | Khối được dựng |
+| --- | --- |
+| `hero` | Đầu trang: tiêu đề, đoạn dẫn, nút và một hình (`orbit`, `layers` hoặc `bridge`) |
+| `families` | Bốn thẻ cho bốn nhóm, mỗi thẻ dẫn tới mục tương ứng trên trang NOVA |
+| `features` | Lưới thẻ có icon hoặc nhãn nhóm |
+| `showcase` | Ứng dụng kèm ảnh bản thiết kế, và thẻ cho ứng dụng thứ hai |
+| `status` | Bảng hiện trạng từng phần |
+| `family` | Một mục chi tiết cho một nhóm: các điểm chính, trạng thái, có thể kèm ảnh |
+| `steps` | Danh sách bước có đánh số |
+| `apps` | Thẻ ứng dụng kèm liên kết |
+| `faq` | Câu hỏi thường gặp, mở/đóng bằng `<details>` |
+| `statement` | Một nguyên tắc được nêu riêng |
+| `cta` | Khối liên hệ, mở email soạn sẵn |
 
-- **NOVA gồm bốn nhóm giải pháp:** Nexus (phát triển và vận hành), Orbit (kết nối và điều phối),
-  Vista (không gian làm việc), Add-ons (năng lực bổ sung và định hướng dài hạn). Chữ "B" giữa hệ sao
-  trang chủ là Binean.
-- **Aster** là phần mềm trình diễn trong nhóm Orbit. AIRA và AIRAS là các hướng mở rộng của Add-ons.
-- **Nexus** là thành viên của mô hình. Phạm vi định hướng gồm DevOps, tác vụ batch và vận hành
-  hằng ngày; công cụ hiện có tập trung vào build và quản trị dùng chung. Không mô tả Nexus như bộ
-  lịch chạy, bộ triển khai hoàn chỉnh hoặc nơi tiếp nhận workflow/scheduling.
-- **Echelon chưa phát hành:** giữ nguồn nội dung, không sinh trang, không liên kết, không có trong
-  sitemap hay gói deploy. Trang không được đưa vào build cho tới khi có quyết định mới.
-- Không nêu tên sản phẩm, hệ thống hay thương hiệu của bên thứ ba trong nội dung công khai.
-  `scripts/check-public-safety.mjs` chặn các từ này trên toàn bộ file được track và trên artifact
-  deploy; `site.test.mjs` quét lại artifact lần cuối. Danh sách mẫu được mã hoá trong script để bản
-  thân guard không công khai tên cần chặn; thêm từ riêng vào `private/forbidden-terms.txt` (đã
-  gitignore) hoặc biến `BENOVA_SAFETY_EXTRA_TERMS`.
-- Mô tả hiện trạng trung thực: Orbit đang phát triển, Vista đang tích hợp, Aster là phần mềm trình diễn
-  trong nhóm Orbit, không dùng hệ thống đang vận hành; mức sẵn sàng của Nexus và Add-ons được nêu
-  riêng. Mức sẵn sàng của từng giải pháp được nêu một lần ở mục hiện trạng. Không thêm số liệu, khách hàng hay lời chứng thực.
-  Không hứa tự phát lại giao dịch hay vận hành không gián đoạn.
-- Strangler Fig là hướng phát triển: mở rộng dịch vụ trên hệ thống hiện có rồi chuyển đổi từng
-  năng lực khi đủ điều kiện. Không mô tả cutover tự động hoặc thay hệ thống lõi bằng đổi cấu hình
-  như khả năng đã sẵn sàng. Hiệu năng cần được đo trên cùng nghiệp vụ và điều kiện triển khai.
-- Không đưa chi tiết triển khai nội bộ (tên thành phần, wire, bộ đệm) vào nội dung.
-- Thứ tự triển khai của mô hình tách khỏi mức sẵn sàng của từng nhóm/công cụ; mỗi trang chỉ có một
-  mục hiện trạng ngắn thay vì cảnh báo lặp lại ở từng thẻ.
+Liên kết viết bằng `to`: tên trang (`nova`), trang kèm mục (`home#status`) hoặc mục trong trang hiện
+tại (`#contact`). Menu và footer nằm trong `nav` và `footer` của từng ngôn ngữ.
 
-Trang `nexus/` có mục "Vị trí trong mô hình NOVA" (`placement`) nói rõ Nexus là thành viên của mô hình,
-với công cụ hiện có tập trung vào build và quản trị dùng chung; phạm vi DevOps, batch và vận hành
-hằng ngày là định hướng.
+Những gì không đổi theo ngôn ngữ nằm trong **`content/shared.mjs`**: tên, URL, email, ngày rà soát
+(`site.updated`, dùng cho sitemap), đường dẫn các trang (`routes`), bốn nhóm (`families`) và danh sách
+ảnh sản phẩm (`shots`).
+
+`scripts/check-content.mjs` dừng build khi:
+
+- hai ngôn ngữ lệch cấu trúc: khác tập khoá, độ dài mảng, kiểu dữ liệu hoặc trường kỹ thuật
+  (`type`, `id`, `key`, `icon`, `shot`, `kind`, `tone`, `to`);
+- một liên kết không có đích, hoặc một ảnh không có trong `shots`;
+- một trang thiếu khối `#contact`, hoặc trang NOVA thiếu mục của một trong bốn nhóm;
+- `seo.title` hoặc `seo.description` để trống hay quá dài.
+
+Các file `content/eva-*.mjs` và `content/echelon-*.mjs` đang để riêng: không được import, không được
+dựng và không được deploy.
+
+### Hình vẽ và ảnh sản phẩm
+
+`scripts/figures.mjs` giữ dấu thương hiệu, bộ icon và hình quỹ đạo của hero trang chủ, đều là SVG
+inline. Hai hình `layers` và `bridge` được dựng bằng HTML trong `scripts/build.mjs`. File của dấu
+thương hiệu là `assets/images/binean.svg`; `apple-touch-icon.png` và `binean-512.png` là bản raster
+của nó.
+
+Ảnh trong `assets/images/product/*.webp` là bản thiết kế với dữ liệu mẫu, chưa phải sản phẩm đã phát
+hành. Ảnh được xuất bằng tay từ nguồn thiết kế lưu ngoài repository, ở bề rộng 2160 và 1080 điểm ảnh,
+cộng một ảnh cho điện thoại. Ảnh nào cũng được hiển thị kèm nhãn “Bản thiết kế”. Muốn thay ảnh thì
+xuất file mới với đúng tên cũ. Nếu tỉ lệ khung đổi, sửa `width`/`height` trong `shots`.
+
+### Ảnh chia sẻ
+
+`npm run social` tạo `assets/images/og-binean-vi.png` và `og-binean-en.png` bằng Chrome headless và
+font cục bộ. Đặt `CHROME_BIN` nếu cần chọn executable Chrome. Chạy lại sau khi đổi tiêu đề hero, dòng
+`seo.social` của trang chủ, bảng màu, dấu thương hiệu hoặc hình quỹ đạo. Lệnh này không tham gia
+build/deploy thông thường.
 
 ### Chặn commit/push chứa nội dung không được công khai
 
@@ -124,58 +141,58 @@ Thứ tự để giảm tải: `--diff` cho pre-commit → `--pre-push` / `--ran
 
 CI quét range của push/PR bằng `--range`; khi chạy tay `workflow_dispatch` mới quét toàn bộ
 `--all --history --strict`. Có vi phạm là dừng deploy. Hook có thể bị bỏ qua bằng `--no-verify`,
-nên CI là chốt cuối. Không thêm tên thật vào script dưới dạng plaintext: danh sách mẫu đã mã hoá,
-từ riêng đặt trong `private/forbidden-terms.txt` hoặc `BENOVA_SAFETY_EXTRA_TERMS`.
+nên CI là chốt cuối.
+
+Danh sách mẫu trong script đã mã hoá; không thêm tên thật vào script dưới dạng plaintext. Từ riêng
+đặt ở một trong các nơi sau, đều không đưa vào repo:
+
+- `private/forbidden-terms.txt` (đã gitignore);
+- biến `BENOVA_SAFETY_EXTRA_TERMS`, phân tách bằng dấu phẩy;
+- `private/shared-terms.txt`, danh sách dùng chung nếu có; chọn file khác bằng
+  `BENOVA_SAFETY_SHARED_TERMS_FILE`.
 
 ### Nguyên tắc nội dung công khai
 
-- Trang chủ dẫn từ bài toán → giá trị → bốn nhóm giải pháp → cách đánh giá → liên hệ. Hero và
-  hệ sao dùng N/O/V/A; Orbit–Vista là trọng tâm, không mô tả một gói chỉ gồm một vài thành phần.
-- Orbit kết nối năng lực từ hệ thống hiện hữu và được thiết kế để làm việc với nhiều hệ thống khác nhau;
-  mức tương thích được đánh giá theo từng hệ thống. Aster là phần mềm trình diễn trong nhóm Orbit,
-  không dùng hệ thống đang vận hành; không mô tả Aster như connector hoặc thành phần đã kiểm chứng.
-  Không nêu khách hàng cụ thể. CTA ưu tiên đề xuất đánh giá một nghiệp vụ bảo hiểm, với phạm vi
-  tương thích, tiêu chí kiểm chứng và lộ trình tiếp theo; điều kiện pilot được thống nhất riêng.
-- Viết theo thứ tự: nhu cầu khách hàng → tính năng → lợi ích → cách đánh giá.
-- Giữ trạng thái sản phẩm rõ ràng: đã sử dụng, đã kiểm thử, đang kiểm định,
-  đang phát triển hoặc đang thiết kế. Không biến định hướng thành tính năng đã có.
-- Không công khai sơ đồ triển khai, thành phần nội bộ, giao thức, thuật toán,
-  tham số cấu hình hoặc quy trình kỹ thuật đủ chi tiết để tái tạo giải pháp.
-  Các sơ đồ công khai chỉ mô tả giá trị và hành trình hợp tác.
-- Giữ điều kiện áp dụng và giới hạn có ý nghĩa với khách hàng, tránh lặp lại
-  cảnh báo kỹ thuật ở mọi khối nội dung.
-- Cập nhật đồng thời VI/EN, metadata SEO, nội dung sơ đồ và ảnh chia sẻ xã hội.
-  Hai ảnh PNG Open Graph trong `assets/images/` được tạo bằng `npm run social`; script dùng
-  Chrome headless và font cục bộ, không tham gia build/deploy thông thường. Có thể đặt `CHROME_BIN`
-  để chọn executable Chrome. Không cần cài dependency Node mới.
-- Tài liệu nội bộ trong repo không thuộc website và không đưa vào gói deploy.
-- CSS và JavaScript được gắn phiên bản theo nội dung khi build để tránh trình duyệt hoặc CDN
-  dùng tài nguyên cũ với HTML mới sau deploy. Test kiểm phiên bản khớp file trong gói công khai.
+- **NOVA gồm bốn nhóm:** Nexus là nền tảng, Orbit là backend ứng dụng, Vista là giao diện độc lập,
+  Add-ons là phần mở rộng AI, với AIRA là phần mở rộng đầu tiên. Mỗi nhóm một trách nhiệm.
+- Hai ứng dụng trên NOVA: quản lý công việc cho đội ngũ người và AI, và hiện đại hóa hệ thống lõi
+  bảo hiểm. Bản trình diễn bảo hiểm chạy trên Aster, phần mềm mẫu đi kèm.
+- Nói đúng hiện trạng: đang phát triển, có bản trình diễn, chưa có sản phẩm phát hành thương mại.
+  Trạng thái từng phần nằm ở mục `#status` của trang chủ; cập nhật tháng ghi trong ghi chú của mục đó.
+  Không biến định hướng thành tính năng đã có.
+- Không thêm số liệu, khách hàng hay lời chứng thực. Không hứa tự gửi lại giao dịch chưa rõ kết quả
+  hay vận hành không gián đoạn.
+- Không nêu tên sản phẩm, hệ thống hay thương hiệu của bên thứ ba. `scripts/check-public-safety.mjs`
+  chặn các từ này trên file được track; `site.test.mjs` quét lại artifact deploy.
+- Không công khai sơ đồ triển khai, thành phần nội bộ, giao thức, thuật toán, tham số cấu hình hoặc
+  quy trình kỹ thuật đủ chi tiết để tái tạo giải pháp. Sơ đồ công khai chỉ mô tả vai trò và quan hệ.
+- Cập nhật đồng thời VI/EN, metadata SEO, nội dung hình vẽ và ảnh chia sẻ.
+- Tài liệu nội bộ không thuộc website và không đưa vào gói deploy.
 
 ### Quy trình biên tập
 
-Chữ tiếng Việt nằm trong **`content/vi.mjs`**, chữ tiếng Anh trong **`content/en.mjs`**.
-Những gì không đổi theo ngôn ngữ — email, URL, màu các hành tinh — nằm trong
-**`content/shared.mjs`** để hai bản không trôi dạt khỏi nhau. Quy trình:
-
-1. Sửa file ngôn ngữ tương ứng (sửa thẳng trên giao diện web của GitHub cũng được)
+1. Sửa cả `content/vi.mjs` và `content/en.mjs` (sửa thẳng trên giao diện web của GitHub cũng được)
 2. Push lên `main` — hook `pre-commit`, `commit-msg` và `pre-push` tự chặn nếu có từ không được công khai
 
-Hết. **GitHub tự build**: workflow chạy `npm run build`, sinh lại `index.html` và
-`sitemap.xml` rồi deploy. Bạn không cần cài Node hay chạy lệnh gì ở máy.
+Hết. **GitHub tự build**: workflow chạy `npm run build`, sinh lại các trang và `sitemap.xml` rồi
+deploy. Bạn không cần cài Node hay chạy lệnh gì ở máy.
 
 Kiểm tra build chặn hai bản lệch cấu trúc, nhưng không kiểm chứng được nghĩa bản
 dịch. Khi đổi nội dung, cần sửa và rà soát cả hai ngôn ngữ.
 
-`index.html` có commit trong repo chỉ để xem trước và để host tĩnh ở nơi khác; nó luôn
-bị workflow ghi đè trước khi deploy, nên bản chạy trên `binean.com` không bao giờ cũ so
-với `content/`. Nếu bạn sửa nội dung qua giao diện web mà không chạy `npm run build`,
-`index.html` trong repo sẽ lệch một nhịp — site vẫn đúng, chỉ là bản xem trước cũ. Chạy
-`npm run build` khi nào tiện là khớp lại.
+HTML commit trong repo chỉ để xem trước và để host tĩnh ở nơi khác; nó luôn bị workflow ghi đè trước
+khi deploy, nên bản chạy trên `binean.com` không bao giờ cũ so với `content/`. Nếu bạn sửa nội dung
+qua giao diện web mà không chạy `npm run build`, HTML trong repo sẽ lệch một nhịp — site vẫn đúng,
+chỉ là bản xem trước cũ. Chạy `npm run build` khi nào tiện là khớp lại.
 
-Thêm một Agent mới chỉ cần thêm một phần tử vào `ecosystem.agents`; lưới thẻ tự cân bằng
-lại. Thêm một mục vào `nav` là menu và scrollspy tự có mục đó. Thêm một hành tinh vào
-`hero.satellites` là hệ mặt trời tự chia lại bán kính, chu kỳ và góc.
+Khi cần thêm:
+
+- **Thẻ, bước, câu hỏi:** thêm một phần tử vào `items` (hoặc `rows`, `points`) của khối, ở cả hai
+  ngôn ngữ.
+- **Mục menu:** thêm vào `nav`.
+- **Kiểu khối mới:** thêm hàm vào `BLOCKS` trong `scripts/build.mjs` và style trong `style.css`.
+- **Trang mới:** thêm vào `routes`, thêm `pages` ở cả hai ngôn ngữ, cập nhật danh sách trong
+  `scripts/stage-public.mjs` và các route trong `scripts/site.test.mjs`.
 
 ---
 
@@ -184,46 +201,35 @@ lại. Thêm một mục vào `nav` là menu và scrollspy tự có mục đó. 
 ```text
 /
 ├── index.html              # trang chủ tiếng Việt (sinh ra, đừng sửa tay)
-├── en/index.html           # trang chủ tiếng Anh (sinh ra)
-├── nova/index.html         # trang NOVA (mô hình bốn nhóm), tiếng Việt (sinh ra)
-├── en/nova/index.html      # trang NOVA (mô hình bốn nhóm), tiếng Anh (sinh ra)
-├── nexus/index.html        # trang Binean Nexus, tiếng Việt (sinh ra)
-├── en/nexus/index.html     # trang Binean Nexus, tiếng Anh (sinh ra)
-├── orbit/index.html        # trang Binean Orbit, tiếng Việt (sinh ra)
-├── en/orbit/index.html     # trang Binean Orbit, tiếng Anh (sinh ra)
+├── nova/index.html         # trang NOVA, tiếng Việt (sinh ra)
+├── insurance/index.html    # trang lõi bảo hiểm, tiếng Việt (sinh ra)
+├── en/                     # ba trang tiếng Anh tương ứng (sinh ra)
 ├── 404.html                # trang lỗi song ngữ (sinh ra)
 ├── sitemap.xml             # sinh cùng lúc, có hreflang cho cả hai bản
 ├── content/
-│   ├── shared.mjs          # thương hiệu, email, URL, màu hành tinh
-│   ├── vi.mjs              # NGUỒN NỘI DUNG trang chủ, tiếng Việt
-│   ├── en.mjs              # NGUỒN NỘI DUNG trang chủ, tiếng Anh
-│   ├── eva-vi.mjs          # nội dung EVA chưa phát hành, tiếng Việt
-│   ├── eva-en.mjs          # nội dung EVA chưa phát hành, tiếng Anh
-│   ├── echelon-vi.mjs      # nội dung Echelon chưa phát hành, tiếng Việt
-│   ├── echelon-en.mjs      # nội dung Echelon chưa phát hành, tiếng Anh
-│   ├── nexus-vi.mjs        # NGUỒN NỘI DUNG trang Nexus, tiếng Việt
-│   ├── nexus-en.mjs        # NGUỒN NỘI DUNG trang Nexus, tiếng Anh
-│   ├── orbit-vi.mjs        # NGUỒN NỘI DUNG trang Orbit, tiếng Việt
-│   ├── orbit-en.mjs        # NGUỒN NỘI DUNG trang Orbit, tiếng Anh
-│   ├── nova-vi.mjs         # NGUỒN NỘI DUNG trang NOVA, tiếng Việt
-│   └── nova-en.mjs         # NGUỒN NỘI DUNG trang NOVA, tiếng Anh
+│   ├── shared.mjs          # thương hiệu, email, URL, đường dẫn, bốn nhóm, ảnh sản phẩm
+│   ├── vi.mjs              # NGUỒN NỘI DUNG cả ba trang, tiếng Việt
+│   ├── en.mjs              # NGUỒN NỘI DUNG cả ba trang, tiếng Anh
+│   ├── eva-*.mjs           # để riêng, không dựng
+│   └── echelon-*.mjs       # để riêng, không dựng
 ├── .githooks/              # pre-commit, commit-msg, pre-push (bật bằng npm run hooks)
 ├── scripts/
-│   ├── build.mjs           # generator: content → HTML + SVG sơ đồ + sitemap
-│   ├── model-diagram.mjs   # sơ đồ tổng quan NOVA (inline SVG)
-│   ├── check-content.mjs   # chặn hai bản ngôn ngữ trôi dạt khỏi nhau
+│   ├── build.mjs           # generator: content → HTML + sitemap
+│   ├── figures.mjs         # dấu thương hiệu, icon, hình quỹ đạo (SVG inline)
+│   ├── check-content.mjs   # chặn hai bản ngôn ngữ lệch nhau và liên kết không có đích
 │   ├── check-public-safety.mjs # chặn từ ngữ không được công khai
 │   ├── stage-public.mjs    # đóng gói các trang và tài nguyên được phép deploy
 │   ├── site.test.mjs       # kiểm trang, liên kết, nội dung và artifact deploy
 │   ├── fetch-fonts.mjs     # tải font về tự host (chạy tay)
-│   ├── render-social-cards.mjs # tạo ảnh chia sẻ từ nội dung và font cục bộ (chạy tay)
+│   ├── render-social-cards.mjs # tạo ảnh chia sẻ (chạy tay)
 │   └── serve.mjs           # dev server (chỉ dùng thư viện chuẩn Node)
 ├── assets/
-│   ├── css/style.css       # toàn bộ style, dark-first + theme sáng
+│   ├── css/style.css       # toàn bộ style, theme sáng và tối
 │   ├── css/fonts.css       # sinh bởi fetch-fonts.mjs
 │   ├── fonts/              # Inter tự host, woff2 biến thiên + OFL.txt
-│   ├── js/main.js          # theme, menu, reveal khi cuộn, scrollspy
-│   └── images/             # logo, favicon, sơ đồ, ảnh Open Graph
+│   ├── js/main.js          # theme, menu, viền header khi cuộn, hiện dần
+│   └── images/             # dấu thương hiệu, favicon, ảnh chia sẻ
+│       └── product/        # ảnh bản thiết kế (.webp)
 ├── CNAME                   # binean.com
 ├── robots.txt
 └── .nojekyll               # Pages phục vụ file nguyên trạng, bỏ qua Jekyll
@@ -250,16 +256,13 @@ Các bước: kiểm tra publish safety theo range của push/PR (`--range ... -
 `node --test scripts/site.test.mjs` → `node scripts/stage-public.mjs` → deploy bằng
 `actions/deploy-pages`.
 Script staging đóng gói trang chủ, trang 404, sitemap, robots, CNAME, `.nojekyll`,
-`assets/` và các trang được phát hành dưới `nova/`, `nexus/`, `orbit/` cùng bản tiếng Anh
-vào `_site/`. Cây `en/` được copy theo từng trang cho phép, không copy toàn bộ để tránh lọt trang
-chưa phát hành còn sót. Thư mục đích phải rỗng để tránh lẫn file từ lần chạy trước.
-`eva/`, `en/eva/`, `echelon/`, `en/echelon/`, `docs/`, `content/` và `scripts/` **không** được publish.
+`assets/`, `nova/`, `insurance/` và các bản tiếng Anh vào `_site/`. Cây `en/` được copy theo từng
+trang cho phép, không copy toàn bộ để tránh lọt trang chưa phát hành còn sót. Thư mục đích phải rỗng
+để tránh lẫn file từ lần chạy trước. `content/`, `scripts/` và `docs/` **không** được publish.
 
-Test dựng artifact bằng chính hàm staging dùng khi deploy, kiểm đủ 8 trang,
-link nội bộ, anchor, tài nguyên, URL song ngữ và sitemap. Nhờ đó lỗi sinh trang
-nhưng quên copy thư mục (như `/nova/`) sẽ làm CI thất bại trước khi deploy.
-Test cũng xác nhận EVA và Echelon không xuất hiện trong artifact, sitemap hoặc CSS công khai.
-Khi thêm trang mới, cập nhật generator, danh sách staging và các route trong test.
+Test dựng artifact bằng chính hàm staging dùng khi deploy, nên lỗi sinh trang nhưng quên copy thư
+mục sẽ làm CI thất bại trước khi deploy. Khi thêm hoặc bỏ trang, cập nhật generator, danh sách
+staging và các route trong test.
 
 Cần bật một lần trong repo:
 
@@ -273,32 +276,25 @@ Cần bật một lần trong repo:
 
 ## Ghi chú kỹ thuật
 
-- **Không dependency.** Không Tailwind, không AOS.js, không bundler. Hiệu ứng reveal
-  dùng `IntersectionObserver`, animation quỹ đạo dùng CSS thuần.
-- **Theme sáng/tối.** Mặc định tối; theo `prefers-color-scheme` ở lần vào đầu tiên và
-  ghi nhớ lựa chọn trong `localStorage`. Một đoạn script inline trong `<head>` đặt theme
+- **Không dependency.** Không Tailwind, không AOS.js, không bundler. Hiệu ứng hiện dần
+  dùng `IntersectionObserver`; hình vẽ là SVG và HTML/CSS.
+- **Theme sáng/tối.** Theo `prefers-color-scheme` cho tới khi người xem bấm đổi; lựa chọn được
+  ghi nhớ trong `localStorage`. Một đoạn script inline trong `<head>` đặt theme đã chọn
   trước khi paint để không nhấp nháy màu.
 - **Accessibility.** Có skip link, landmark, `aria-expanded` cho menu, focus ring rõ ràng,
-  và tôn trọng `prefers-reduced-motion` (tắt animation, hiện thẳng nội dung).
-- **SEO.** Title, meta description, keywords, canonical, Open Graph, Twitter Card và
-  JSON-LD sinh từ khối `seo` của từng ngôn ngữ. Hai bản trỏ tới nhau bằng `hreflang`,
+  và tôn trọng `prefers-reduced-motion`.
+- **SEO.** Title, meta description, canonical, Open Graph, Twitter Card và
+  JSON-LD sinh từ khối `seo` của từng trang. Hai bản ngôn ngữ trỏ tới nhau bằng `hreflang`,
   bản tiếng Việt là `x-default`, và sitemap liệt kê cả hai.
-- **Hệ mặt trời ở hero** dựng bằng CSS 3D thật (`perspective` + `preserve-3d`). Không
-  đặt `overflow`, `filter` hay `opacity` lên bất kỳ lớp nào trong cảnh — ba thuộc tính
-  đó ép lớp về phẳng và làm hỏng phép sắp xếp chiều sâu.
+- **Phiên bản tài nguyên.** CSS và JavaScript được gắn phiên bản theo nội dung khi build để trình
+  duyệt hoặc CDN không dùng tài nguyên cũ với HTML mới sau deploy.
 - **Không request ra ngoài.** Font Inter tự host trong `assets/fonts/`, sinh bởi
   `npm run fonts`. Inter phát hành theo SIL OFL 1.1; văn bản giấy phép ở
-  `assets/fonts/OFL.txt` và được deploy cùng font. Trang không gọi tới máy chủ nào ngoài chính nó. Chữ mono dùng font
-  hệ thống: webfont mono từng tốn 31 KB cho vỏn vẹn bốn số thứ tự và năm badge chữ cái
-  mỗi trang.
-- **Cân nặng.** Trang tiếng Việt khoảng 78 KB sau gzip, tiếng Anh khoảng 68 KB. Ảnh
-  Open Graph không nằm trong số đó — chỉ crawler mạng xã hội tải nó, trình duyệt thì
-  không.
-- **Song ngữ.** `content/vi.mjs` và `content/en.mjs`; phần không đổi theo ngôn ngữ nằm ở
-  `content/shared.mjs`. `npm run build` chạy `scripts/check-content.mjs` trước, vì hai
-  bản lệch nội dung thì trang **vẫn build và vẫn deploy được** — không ai thấy cho tới
-  khi khách hàng mở bản tiếng Anh. Script so cấu trúc, độ dài mảng, và kiểm mọi anchor
-  có trỏ tới section có thật của chính ngôn ngữ đó.
+  `assets/fonts/OFL.txt` và được deploy cùng font. Trang không tải gì từ máy chủ khác. Chữ mono
+  dùng font hệ thống.
+- **Cân nặng.** Trang chủ tiếng Việt khoảng 75 KB (HTML, CSS, JavaScript đã gzip và font), tiếng Anh
+  khoảng 65 KB, chưa tính ảnh sản phẩm. Ảnh sản phẩm tải lười (`loading="lazy"`). Ảnh chia sẻ chỉ
+  crawler mạng xã hội tải.
 - **Trang 404.** GitHub Pages trả `404.html` cho mọi đường dẫn sai, kể cả dưới `/en/`,
   nên nó dùng đường dẫn tính từ gốc site và để nội dung song ngữ.
 

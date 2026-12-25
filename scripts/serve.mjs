@@ -1,9 +1,9 @@
 /**
- * Dev server tối giản cho BENOVA — chỉ dùng thư viện chuẩn của Node.
+ * Dev server tối giản cho binean.com — chỉ dùng thư viện chuẩn của Node.
  *
  *   node scripts/serve.mjs [port]
  *
- * Mỗi lần tải index.html, nội dung được build lại từ `content/site.mjs`
+ * Mỗi lần tải một trang index.html, cả site được build lại từ `content/`
  * nên chỉ cần F5 là thấy thay đổi.
  */
 import { createServer } from 'node:http';
@@ -23,6 +23,9 @@ const TYPES = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.xml': 'application/xml; charset=utf-8',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
@@ -58,5 +61,5 @@ createServer(async (req, res) => {
   }
 }).listen(port, () => {
   rebuild();
-  console.log(`BENOVA → http://localhost:${port}`);
+  console.log(`binean.com → http://localhost:${port}`);
 });
