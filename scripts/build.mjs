@@ -19,7 +19,7 @@ import { dirname, join } from 'node:path';
 import vi from '../content/vi.mjs';
 import en from '../content/en.mjs';
 import { families, routes, shots, site } from '../content/shared.mjs';
-import { icon, mark, orbitFigure } from './figures.mjs';
+import { icon, mark, orbitStage } from './figures.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -296,7 +296,7 @@ const bridgeFigure = (f) => `<figure class="bridge" aria-label="${esc(f.label)}"
         </figure>`;
 
 const figure = (f) => {
-  if (f.kind === 'orbit') return orbitFigure(f);
+  if (f.kind === 'orbit') return orbitStage(f);
   if (f.kind === 'layers') return layersFigure(f);
   if (f.kind === 'bridge') return bridgeFigure(f);
   throw new Error(`Không có hình "${f.kind}"`);

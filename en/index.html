@@ -34,7 +34,7 @@
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css?v=39eccc4f5cac">
-  <link rel="stylesheet" href="/assets/css/style.css?v=158e53b3610a">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8bbc235f622f">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://binean.com/#organization","name":"Binean","url":"https://binean.com/","logo":"https://binean.com/assets/images/binean-512.png"},{"@type":"WebSite","@id":"https://binean.com/#website","url":"https://binean.com/","name":"Binean","publisher":{"@id":"https://binean.com/#organization"},"inLanguage":["vi","en"]},{"@type":"WebPage","@id":"https://binean.com/en/#webpage","url":"https://binean.com/en/","name":"Binean — NOVA, an architecture for business software","description":"NOVA, Binean’s architecture model, splits business software into four independent families: platform, application backend, interface and AI extensions.","inLanguage":"en","isPartOf":{"@id":"https://binean.com/#website"},"about":{"@id":"https://binean.com/#organization"}}]}</script>
   <script>
     (function () {
@@ -93,50 +93,28 @@
           <p class="hero__note">NOVA is in development. The status of each part is listed near the bottom of this page.</p>
         </div>
         <div class="hero__figure">
-        <svg class="orbit" viewBox="0 0 520 470" role="img" aria-label="NOVA diagram: Binean at the center, with the four families Nexus, Orbit, Vista and Add-ons orbiting around it.">
-      <defs>
-        <radialGradient id="orbit-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#0d9488" stop-opacity=".24"/>
-          <stop offset="1" stop-color="#0d9488" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <circle cx="260" cy="232" r="170" fill="url(#orbit-glow)"/>
-      <ellipse class="orbit__ring orbit__ring--faint" cx="260" cy="232" rx="256" ry="170" transform="rotate(-12 260 232)"/>
-      <ellipse class="orbit__ring" cx="260" cy="232" rx="236" ry="150" transform="rotate(-12 260 232)"/>
-      <ellipse class="orbit__ring" cx="260" cy="232" rx="150" ry="92" transform="rotate(-12 260 232)"/>
-      <circle class="orbit__speck" cx="492.8" cy="198.5" r="2.4"/><circle class="orbit__speck" cx="338.5" cy="365.3" r="2.4"/><circle class="orbit__speck" cx="29.5" cy="238.7" r="2.4"/><circle class="orbit__speck" cx="197" cy="93.5" r="2.4"/><circle class="orbit__speck" cx="360.1" cy="150.3" r="2.4"/><circle class="orbit__speck" cx="222.8" cy="327.1" r="2.4"/><circle class="orbit__speck" cx="121.5" cy="217.3" r="2.4"/>
-      <circle class="orbit__core-ring" cx="260" cy="232" r="60"/>
-      <circle cx="260" cy="232" r="48" fill="#0d9488"/>
-      <path fill="#fff" transform="translate(228.5 263.3) scale(.96)" d="M42.87-49.32Q42.87-55.03 40.41-57.57Q37.94-60.11 32.28-60.11L25.49-60.11L25.49-37.30L32.67-37.30Q37.89-37.30 40.38-40.04Q42.87-42.77 42.87-49.32M47.80-19.09Q47.80-25.59 44.56-28.76Q41.31-31.93 33.94-31.93L25.49-31.93L25.49-5.37Q32.52-5.08 36.57-5.08Q42.29-5.08 45.04-8.54Q47.80-12.01 47.80-19.09M14.45 0L1.66 0L1.66-3.56L10.11-4.88L10.11-60.64L1.66-61.91L1.66-65.48L33.45-65.48Q46.48-65.48 52.69-61.99Q58.89-58.50 58.89-50.68Q58.89-44.82 55.22-40.58Q51.56-36.33 45.41-35.01Q54.54-34.08 59.23-30.05Q63.92-26.03 63.92-19.09Q63.92-9.57 56.88-4.64Q49.85 0.29 36.72 0.29"/>
-      <g class="orbit__node orbit__node--n">
-        <circle class="orbit__halo" cx="377.5" cy="86.2" r="30"/>
-        <circle class="orbit__planet" cx="377.5" cy="86.2" r="21"/>
-        <text class="orbit__letter" x="377.5" y="92.2" text-anchor="middle">N</text>
-        <text class="orbit__name" x="377.5" y="133.2" text-anchor="middle">Nexus</text>
-        <text class="orbit__role" x="377.5" y="152.2" text-anchor="middle">Platform</text>
-      </g>
-      <g class="orbit__node orbit__node--o">
-        <circle class="orbit__halo" cx="97.3" cy="361" r="30"/>
-        <circle class="orbit__planet" cx="97.3" cy="361" r="21"/>
-        <text class="orbit__letter" x="97.3" y="367" text-anchor="middle">O</text>
-        <text class="orbit__name" x="97.3" y="408" text-anchor="middle">Orbit</text>
-        <text class="orbit__role" x="97.3" y="427" text-anchor="middle">Application backend</text>
-      </g>
-      <g class="orbit__node orbit__node--v">
-        <circle class="orbit__halo" cx="132.6" cy="201.2" r="30"/>
-        <circle class="orbit__planet" cx="132.6" cy="201.2" r="21"/>
-        <text class="orbit__letter" x="132.6" y="207.2" text-anchor="middle">V</text>
-        <text class="orbit__name" x="132.6" y="146.2" text-anchor="middle">Vista</text>
-        <text class="orbit__role" x="132.6" y="165.2" text-anchor="middle">Interface</text>
-      </g>
-      <g class="orbit__node orbit__node--a">
-        <circle class="orbit__halo" cx="387.4" cy="262.8" r="30"/>
-        <circle class="orbit__planet" cx="387.4" cy="262.8" r="21"/>
-        <text class="orbit__letter" x="387.4" y="268.8" text-anchor="middle">A</text>
-        <text class="orbit__name" x="387.4" y="309.8" text-anchor="middle">Add-ons</text>
-        <text class="orbit__role" x="387.4" y="328.8" text-anchor="middle">AI extensions</text>
-      </g>
-    </svg>
+        <div class="orbit-stage" role="img" aria-label="NOVA diagram: Binean at the center, with the four families Nexus, Orbit, Vista and Add-ons orbiting around it.">
+            <div class="starfield" aria-hidden="true"><i style="--x:88.71%; --y:63.11%; --s:1.99px; --tw:6.18s; --td:3.94s"></i><i style="--x:12.67%; --y:58.41%; --s:1.20px; --tw:5.97s; --td:4.51s"></i><i style="--x:70.50%; --y:98.91%; --s:1.26px; --tw:4.40s; --td:3.26s"></i><i style="--x:21.29%; --y:17.19%; --s:1.82px; --tw:6.23s; --td:4.31s"></i><i style="--x:13.15%; --y:42.65%; --s:1.10px; --tw:4.60s; --td:3.81s"></i><i style="--x:24.48%; --y:64.98%; --s:1.94px; --tw:6.36s; --td:1.11s"></i><i style="--x:7.85%; --y:52.69%; --s:0.83px; --tw:6.80s; --td:2.41s"></i><i style="--x:27.61%; --y:9.70%; --s:2.10px; --tw:3.96s; --td:4.42s"></i><i style="--x:23.54%; --y:0.65%; --s:1.00px; --tw:3.51s; --td:1.87s"></i><i style="--x:96.36%; --y:44.43%; --s:1.21px; --tw:6.44s; --td:2.05s"></i><i style="--x:55.90%; --y:54.55%; --s:1.90px; --tw:3.39s; --td:4.37s"></i><i style="--x:48.76%; --y:1.84%; --s:1.26px; --tw:5.82s; --td:4.19s"></i><i style="--x:48.03%; --y:58.37%; --s:2.07px; --tw:3.99s; --td:1.99s"></i><i style="--x:7.02%; --y:46.28%; --s:0.82px; --tw:5.48s; --td:4.08s"></i><i style="--x:87.45%; --y:25.13%; --s:1.15px; --tw:4.23s; --td:1.42s"></i><i style="--x:31.40%; --y:50.24%; --s:2.17px; --tw:3.87s; --td:4.72s"></i><i style="--x:13.82%; --y:40.67%; --s:1.63px; --tw:4.76s; --td:3.68s"></i><i style="--x:56.74%; --y:13.11%; --s:1.92px; --tw:6.84s; --td:1.93s"></i><i style="--x:8.85%; --y:96.97%; --s:1.97px; --tw:5.23s; --td:4.29s"></i><i style="--x:61.88%; --y:4.03%; --s:2.28px; --tw:6.68s; --td:3.57s"></i><i style="--x:43.75%; --y:83.29%; --s:2.30px; --tw:4.52s; --td:1.88s"></i><i style="--x:10.21%; --y:40.62%; --s:1.75px; --tw:3.35s; --td:0.58s"></i><i style="--x:4.73%; --y:65.79%; --s:1.74px; --tw:6.50s; --td:0.94s"></i><i style="--x:74.42%; --y:56.79%; --s:1.03px; --tw:6.68s; --td:3.09s"></i><i style="--x:41.09%; --y:41.87%; --s:1.28px; --tw:6.01s; --td:1.47s"></i><i style="--x:13.73%; --y:49.20%; --s:1.90px; --tw:5.10s; --td:2.24s"></i><i style="--x:20.43%; --y:37.40%; --s:0.90px; --tw:5.70s; --td:0.92s"></i><i style="--x:14.92%; --y:52.94%; --s:0.95px; --tw:6.57s; --td:1.80s"></i><i style="--x:75.81%; --y:19.01%; --s:2.34px; --tw:5.84s; --td:4.98s"></i><i style="--x:18.89%; --y:3.83%; --s:2.20px; --tw:4.64s; --td:2.66s"></i><i style="--x:39.46%; --y:63.03%; --s:2.22px; --tw:5.94s; --td:4.46s"></i><i style="--x:84.84%; --y:25.25%; --s:2.38px; --tw:5.49s; --td:0.09s"></i><i style="--x:59.78%; --y:85.00%; --s:2.36px; --tw:5.17s; --td:0.35s"></i><i style="--x:25.85%; --y:92.25%; --s:1.73px; --tw:3.73s; --td:3.24s"></i><i style="--x:99.93%; --y:47.37%; --s:1.21px; --tw:4.16s; --td:0.12s"></i><i style="--x:32.32%; --y:82.39%; --s:0.95px; --tw:6.52s; --td:2.33s"></i><i style="--x:29.06%; --y:15.71%; --s:1.12px; --tw:4.34s; --td:0.87s"></i><i style="--x:0.58%; --y:76.94%; --s:1.00px; --tw:3.77s; --td:1.95s"></i><i style="--x:44.23%; --y:88.21%; --s:0.88px; --tw:4.04s; --td:1.18s"></i><i style="--x:23.02%; --y:81.07%; --s:1.82px; --tw:3.18s; --td:2.40s"></i><i style="--x:78.99%; --y:68.54%; --s:2.23px; --tw:6.53s; --td:4.86s"></i><i style="--x:6.31%; --y:37.43%; --s:1.09px; --tw:6.40s; --td:2.23s"></i></div>
+            <div class="orbit-corona"></div>
+            <div class="orbit-flare"></div>
+            <div class="orbit-scene">
+              <div class="orbit-core"><span class="core-name">B</span></div>
+              <ul class="orbit-sats">
+              <li class="sat-plane" style="--rf:0.2800; --node:-26deg; --incl:-9deg; --dur:19s; --delay:0.00s; --static-a:0.00deg; --c:#fbbf24; --ps:1">
+                <span class="sat"><span class="sat-pos"><span class="sat-chip"><span class="sat-body" title="Nexus — Platform"><span class="sat-key">N</span></span></span></span></span>
+              </li>
+              <li class="sat-plane" style="--rf:0.3533; --node:12deg; --incl:6deg; --dur:27s; --delay:-10.31s; --static-a:137.51deg; --c:#a78bfa; --ps:1.2">
+                <span class="sat"><span class="sat-pos"><span class="sat-chip"><span class="sat-body sat-ringed" title="Orbit — Application backend"><span class="sat-key">O</span></span></span></span></span>
+              </li>
+              <li class="sat-plane" style="--rf:0.4267; --node:-7deg; --incl:-3deg; --dur:36s; --delay:-27.50s; --static-a:275.02deg; --c:var(--vista); --ps:1.14">
+                <span class="sat"><span class="sat-pos"><span class="sat-chip"><span class="sat-body" title="Vista — Interface"><span class="sat-key">V</span></span></span></span></span>
+              </li>
+              <li class="sat-plane" style="--rf:0.5000; --node:31deg; --incl:11deg; --dur:45s; --delay:-6.57s; --static-a:52.52deg; --c:#2dd4bf; --ps:0.94">
+                <span class="sat"><span class="sat-pos"><span class="sat-chip"><span class="sat-body" title="Add-ons — AI extensions"><span class="sat-key">A</span></span></span></span></span>
+              </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>

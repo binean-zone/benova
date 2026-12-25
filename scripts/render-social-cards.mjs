@@ -1,7 +1,7 @@
 /**
  * Vẽ ảnh chia sẻ mạng xã hội (1200×630) cho từng ngôn ngữ.
  *
- * Ảnh dùng lại stylesheet của trang ở theme tối và hình quỹ đạo của hero, nên
+ * Ảnh dùng lại stylesheet của trang ở theme tối và hệ mặt trời của hero, nên
  * đổi màu hay đổi hình ở trang thì chạy lại `npm run social` là ảnh khớp theo.
  * Cần Chrome cài sẵn trên máy; đặt `CHROME_BIN` nếu lệnh không tên
  * `google-chrome`.
@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import vi from '../content/vi.mjs';
 import en from '../content/en.mjs';
 import { site } from '../content/shared.mjs';
-import { mark, orbitFigure } from './figures.mjs';
+import { mark, orbitStage } from './figures.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const temporary = mkdtempSync(join(tmpdir(), 'binean-social-'));
@@ -52,7 +52,14 @@ body {
 .card__title span { display: block; color: var(--accent); }
 .card__line { margin-top: 30px; color: var(--text); font-size: 24px; line-height: 1.45; text-wrap: balance; }
 .card__site { margin-top: 44px; color: var(--muted); font-size: 21px; font-weight: 600; letter-spacing: 0.02em; }
-.orbit { width: 520px; max-width: none; }
+.card__figure { display: grid; place-items: center; }
+.orbit-stage { --size: 430px; }
+/* Ảnh tĩnh: dừng mọi chuyển động và đặt hành tinh ở góc cố định. */
+.sat, .sat-chip, .orbit-corona, .orbit-flare, .starfield i { animation: none !important; }
+.sat { transform: rotateZ(var(--static-a)); }
+.sat-chip { transform: rotateZ(calc(-1 * var(--static-a))); }
+.sat-pos { --pw: calc(44px * var(--ps)); }
+.sat-key { font-size: calc(0.42 * 44px * var(--ps)); }
 </style>
 <body>
   <div>
@@ -61,7 +68,7 @@ body {
     <p class="card__line">${esc(L.pages.home.seo.social)}</p>
     <p class="card__site">${esc(new URL(site.url).hostname)}</p>
   </div>
-  ${orbitFigure(hero.figure)}
+  <div class="card__figure">${orbitStage(hero.figure)}</div>
 </body>
 </html>`;
 };

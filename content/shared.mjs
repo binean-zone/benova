@@ -20,10 +20,10 @@ export const routes = {
 
 /** Bốn nhóm N, O, V, A. `anchor` là id của mục tương ứng trên trang NOVA. */
 export const families = {
-  N: { name: 'Nexus', anchor: 'nexus' },
-  O: { name: 'Orbit', anchor: 'orbit' },
-  V: { name: 'Vista', anchor: 'vista' },
-  A: { name: 'Add-ons', anchor: 'addons' },
+  N: { name: 'Nexus', anchor: 'nexus', planet: { color: '#fbbf24' } },
+  O: { name: 'Orbit', anchor: 'orbit', planet: { color: '#a78bfa', ring: true } },
+  V: { name: 'Vista', anchor: 'vista', planet: { color: 'var(--vista)' } },
+  A: { name: 'Add-ons', anchor: 'addons', planet: { color: '#2dd4bf' } },
 };
 
 /**

@@ -57,85 +57,95 @@ export const icon = (name, size = 20) => {
 
 /* ------------------------------------------------------------- quỹ đạo -- */
 
-const VIEW = { width: 520, height: 470 };
-const CENTER = { x: 260, y: 232 };
-const TILT_DEGREES = -12;
-const TILT = (TILT_DEGREES * Math.PI) / 180;
-const ORBITS = {
-  outer: { rx: 236, ry: 150 },
-  inner: { rx: 150, ry: 92 },
-};
-/** Vị trí từng nhóm: quỹ đạo, góc (độ) và phía đặt nhãn so với hành tinh. */
-const PLACEMENT = {
-  N: { orbit: 'outer', angle: -52, label: 'below' },
-  O: { orbit: 'outer', angle: 142, label: 'below' },
-  V: { orbit: 'inner', angle: -142, label: 'above' },
-  A: { orbit: 'inner', angle: 38, label: 'below' },
-};
-
-const pointOn = ({ rx, ry }, degrees) => {
-  const t = (degrees * Math.PI) / 180;
-  const x = rx * Math.cos(t);
-  const y = ry * Math.sin(t);
-  return {
-    x: CENTER.x + x * Math.cos(TILT) - y * Math.sin(TILT),
-    y: CENTER.y + x * Math.sin(TILT) + y * Math.cos(TILT),
-  };
-};
-
-const round = (n) => Math.round(n * 10) / 10;
-
 /**
- * Hình hero: Binean ở giữa, bốn nhóm N, O, V, A trên hai quỹ đạo.
- * `nodes` là danh sách `{ key, role }` theo ngôn ngữ của trang.
+ * Hệ mặt trời ở hero trang chủ: Binean ở giữa, mỗi nhóm của NOVA là một hành
+ * tinh.
+ *
+ * Dựng bằng CSS 3D thật: sân khấu có perspective, mọi lớp đều preserve-3d.
+ * Elip, xa gần và việc hành tinh chui ra sau mặt trời đều là kết quả của phép
+ * chiếu phối cảnh chứ không phải keyframe mô phỏng. Thêm hay bớt hành tinh chỉ
+ * cần sửa `nodes` của hình trong nội dung và `planet` trong `shared.mjs`.
  */
-export const orbitFigure = ({ label, nodes }) => {
-  const ellipse = ({ rx, ry }, cls) =>
-    `<ellipse class="${cls}" cx="${CENTER.x}" cy="${CENTER.y}" rx="${rx}" ry="${ry}" transform="rotate(${TILT_DEGREES} ${CENTER.x} ${CENTER.y})"/>`;
+export const orbitStage = ({ label, core = 'B', nodes }) => {
+  const R_INNER = 0.28;
+  const R_OUTER = 0.5;
+  // Khoảng cách giữa các quỹ đạo cố định theo bố cục bốn hành tinh đầu (N, O, V, A):
+  // thêm hành tinh thì mở rộng ra ngoài, không dồn lại làm đổi đường đi của các hành tinh cũ.
+  const BASE_ORBITS = 4;
 
-  const specks = [
-    ['outer', 6], ['outer', 78], ['outer', 196], ['outer', 262],
-    ['inner', -40], ['inner', 112], ['inner', 208],
-  ]
-    .map(([orbit, angle]) => {
-      const p = pointOn(ORBITS[orbit], angle);
-      return `<circle class="orbit__speck" cx="${round(p.x)}" cy="${round(p.y)}" r="2.4"/>`;
-    })
-    .join('');
+  // Hành tinh to nhỏ chênh nhau rõ rệt.
+  const SCALES = [1, 1.2, 1.14, 0.94, 0.8, 0.94];
+  // Chu kỳ quỹ đạo trong cùng, tính bằng giây.
+  const BASE_PERIOD = 19;
+  // Mặt phẳng quỹ đạo: mỗi hành tinh một hướng nút lên và một độ nghiêng riêng,
+  // nên không cái nào cùng mặt phẳng với cái nào.
+  const NODES = [-26, 12, -7, 31, -16, 22];
+  const INCLINATIONS = [-9, 6, -3, 11, -6, 8];
 
-  const planets = nodes
-    .map(({ key, role }) => {
-      const place = PLACEMENT[key];
-      const p = pointOn(ORBITS[place.orbit], place.angle);
-      const x = round(p.x);
-      const y = round(p.y);
-      const nameY = place.label === 'above' ? y - 55 : y + 47;
-      const roleY = nameY + 19;
-      return `<g class="orbit__node orbit__node--${key.toLowerCase()}">
-        <circle class="orbit__halo" cx="${x}" cy="${y}" r="30"/>
-        <circle class="orbit__planet" cx="${x}" cy="${y}" r="21"/>
-        <text class="orbit__letter" x="${x}" y="${round(y + 6)}" text-anchor="middle">${key}</text>
-        <text class="orbit__name" x="${x}" y="${round(nameY)}" text-anchor="middle">${esc(families[key].name)}</text>
-        <text class="orbit__role" x="${x}" y="${round(roleY)}" text-anchor="middle">${esc(role)}</text>
-      </g>`;
-    })
-    .join('\n      ');
+  const orbits = nodes.map((node, i) => {
+    const family = families[node.key];
+    const t = i / (BASE_ORBITS - 1);
+    const radius = R_INNER + (R_OUTER - R_INNER) * t;
+    // Chu kỳ theo định luật Kepler 3: T tỉ lệ với r mũ 1.5. Quỹ đạo ngoài chậm
+    // hơn hẳn quỹ đạo trong chứ không chỉ chậm hơn một chút.
+    const duration = Math.round(BASE_PERIOD * Math.pow(radius / R_INNER, 1.5));
+    // Góc vàng: các hành tinh không bao giờ xếp thành hình sao đều.
+    const angle = (i * 137.508) % 360;
+    // Animation ghi đè transform nên lệch pha bằng delay âm thay vì rotate tĩnh.
+    const delay = -(angle / 360) * duration;
+    return {
+      key: node.key,
+      title: `${family.name} — ${node.role}`,
+      color: family.planet.color,
+      ring: Boolean(family.planet.ring),
+      radius,
+      duration,
+      delay,
+      angle,
+      scale: SCALES[i % SCALES.length],
+      node: NODES[i % NODES.length],
+      incl: INCLINATIONS[i % INCLINATIONS.length],
+    };
+  });
 
-  return `<svg class="orbit" viewBox="0 0 ${VIEW.width} ${VIEW.height}" role="img" aria-label="${esc(label)}">
-      <defs>
-        <radialGradient id="orbit-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="${BRAND_COLOR}" stop-opacity=".24"/>
-          <stop offset="1" stop-color="${BRAND_COLOR}" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <circle cx="${CENTER.x}" cy="${CENTER.y}" r="170" fill="url(#orbit-glow)"/>
-      ${ellipse({ rx: 256, ry: 170 }, 'orbit__ring orbit__ring--faint')}
-      ${ellipse(ORBITS.outer, 'orbit__ring')}
-      ${ellipse(ORBITS.inner, 'orbit__ring')}
-      ${specks}
-      <circle class="orbit__core-ring" cx="${CENTER.x}" cy="${CENTER.y}" r="60"/>
-      <circle cx="${CENTER.x}" cy="${CENTER.y}" r="48" fill="${BRAND_COLOR}"/>
-      <path fill="#fff" transform="translate(${round(CENTER.x - 31.5)} ${round(CENTER.y + 31.3)}) scale(.96)" d="${B_PATH}"/>
-      ${planets}
-    </svg>`;
+  /* Chuỗi biến đổi từ ngoài vào trong:
+       .orbit-scene  rotateX(scene)              nghiêng cả hệ để nhìn chếch
+       .sat-plane    rotateZ(node) rotateX(incl) mặt phẳng riêng của quỹ đạo
+       .sat          rotateZ(θ)                  quay quanh mặt trời   (động)
+       .sat-pos      translateX(r)               đẩy ra bán kính
+       .sat-chip     rotateZ(-θ)                 billboard phần động   (động)
+       .sat-body     rotateX(-incl) rotateZ(-node) rotateX(-scene)     billboard
+     Ba phép quay cuối là nghịch đảo của toàn bộ chuỗi trên, nên thân hành tinh
+     luôn quay mặt về phía người xem và chữ luôn đứng thẳng. */
+  const planets = orbits
+    .map(
+      (o) => `              <li class="sat-plane" style="--rf:${o.radius.toFixed(4)}; --node:${o.node}deg; --incl:${o.incl}deg; --dur:${o.duration}s; --delay:${o.delay.toFixed(2)}s; --static-a:${o.angle.toFixed(2)}deg; --c:${esc(o.color)}; --ps:${o.scale}">
+                <span class="sat"><span class="sat-pos"><span class="sat-chip"><span class="sat-body${o.ring ? ' sat-ringed' : ''}" title="${esc(o.title)}"><span class="sat-key">${esc(o.key)}</span></span></span></span></span>
+              </li>`
+    )
+    .join('\n');
+
+  /* Trường sao tĩnh, sinh bằng PRNG có seed để mỗi lần build ra đúng một kết
+     quả — nếu ngẫu nhiên thật thì CI sẽ thấy index.html đổi sau mỗi lần build. */
+  let seed = 20260824;
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  const stars = Array.from({ length: 42 }, () => {
+    const size = (rand() * 1.6 + 0.8).toFixed(2);
+    return `<i style="--x:${(rand() * 100).toFixed(2)}%; --y:${(rand() * 100).toFixed(2)}%; --s:${size}px; --tw:${(rand() * 4 + 3).toFixed(2)}s; --td:${(rand() * 5).toFixed(2)}s"></i>`;
+  }).join('');
+
+  return `<div class="orbit-stage" role="img" aria-label="${esc(label)}">
+            <div class="starfield" aria-hidden="true">${stars}</div>
+            <div class="orbit-corona"></div>
+            <div class="orbit-flare"></div>
+            <div class="orbit-scene">
+              <div class="orbit-core"><span class="core-name">${esc(core)}</span></div>
+              <ul class="orbit-sats">
+${planets}
+              </ul>
+            </div>
+          </div>`;
 };
