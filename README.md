@@ -57,10 +57,8 @@ danh sách `blocks`. `scripts/build.mjs` dựng từng khối theo `type`:
 | `type` | Khối được dựng |
 | --- | --- |
 | `hero` | Đầu trang: tiêu đề, đoạn dẫn, nút và một hình (`orbit`, `layers`, `bridge` hoặc `shot`) |
-| `families` | Bốn thẻ cho bốn nhóm, mỗi thẻ dẫn tới mục tương ứng trên trang NOVA |
 | `features` | Lưới thẻ có icon hoặc nhãn nhóm |
-| `showcase` | Dự án thứ nhất kèm ảnh bản thiết kế, và thẻ cho dự án thứ hai |
-| `shots` | Lưới ảnh bản thiết kế kèm ghi chú rằng đó chưa phải sản phẩm đã phát hành |
+| `products` | Các sản phẩm trên trang chính: lời giới thiệu, ba ý chính và một hình cho mỗi sản phẩm |
 | `stack` | Sơ đồ thành phần của một dự án: giao diện, backend, nền tảng và AIRA, có thể kèm trạng thái |
 | `rows` | Các bước đánh số, mỗi bước một mảnh giao diện phóng to (`crop`) và nhãn loại thành viên làm bước đó (`by`) |
 | `board` | Bảng hiện trạng ba cột: đã chạy, đang làm, chưa có |
@@ -70,7 +68,7 @@ danh sách `blocks`. `scripts/build.mjs` dựng từng khối theo `type`:
 | `steps` | Danh sách bước có đánh số |
 | `apps` | Thẻ ứng dụng kèm liên kết |
 | `faq` | Câu hỏi thường gặp, mở/đóng bằng `<details>` |
-| `statement` | Một nguyên tắc được nêu riêng |
+| `statement` | Một ý được nêu riêng trên nền tối, có thể kèm liên kết đọc thêm |
 | `cta` | Khối liên hệ, mở email soạn sẵn |
 
 Liên kết viết bằng `to`: tên trang (`nova`), trang kèm mục (`home#status`) hoặc mục trong trang hiện
@@ -169,6 +167,9 @@ Danh sách mẫu trong script đã mã hoá; không thêm tên thật vào scrip
 - Hai dự án trên NOVA, mỗi dự án một trang: ORDO là quản lý công việc cho đội ngũ người và AI, LUNA
   là hiện đại hóa hệ thống lõi bảo hiểm. Bản trình diễn của LUNA chạy trên Aster, phần mềm mẫu đi
   kèm. ORDO đang phát triển; trang ORDO chỉ có bản thiết kế và nói rõ điều đó.
+- Trang chính giới thiệu Binean và hai sản phẩm; mô hình NOVA chỉ được trình bày ở trang NOVA.
+- Trang ORDO nói về sản phẩm ở mức chung (kế hoạch chạy được, ba loại thành viên, bằng chứng); quy
+  trình giao phần mềm chỉ là một ví dụ ngắn.
 - Trang dự án chỉ giới thiệu sản phẩm, không nhắc lại mô hình NOVA. Mục thành phần ở cuối trang liệt
   kê stack của dự án: backend (ORDO hoặc LUNA), Vista, AIRA, SPINE, BASE, ENGINE và AS.
 - ORDO có ba loại thành viên: con người, AI và máy. Máy là các bước tự động cho cùng một kết quả mỗi

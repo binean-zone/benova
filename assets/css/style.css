@@ -1431,6 +1431,59 @@ p {
   background: var(--line-2);
 }
 
+/* Hai sản phẩm trên trang chính: lời giới thiệu một bên, hình một bên. */
+.prods {
+  display: grid;
+  gap: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+.prod {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1.75rem, 1rem + 3vw, 4rem);
+}
+
+.prod:nth-child(even) .prod__text {
+  order: 2;
+}
+
+.prod h3 {
+  margin-top: 0.9rem;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.375rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.prod .kicker + p {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.prod .ticks {
+  margin-top: 1.25rem;
+}
+
+.prod__more {
+  margin-top: 1.5rem;
+}
+
+.prods + .product__note {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 56rem) {
+  .prod {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prod:nth-child(even) .prod__text {
+    order: 0;
+  }
+}
+
 /* Hàng minh họa: một ý, một mảnh giao diện đọc được. */
 .rows {
   display: grid;
@@ -2227,6 +2280,14 @@ p {
   max-width: 42rem;
   margin-top: 1.25rem;
   font-size: 1.125rem;
+}
+
+.statement__more {
+  margin-top: 1.5rem;
+}
+
+.statement__more .more {
+  color: var(--accent-strong);
 }
 
 /* Các cột trên nền tối, ví dụ ba loại thành viên của một đội. */

@@ -77,9 +77,9 @@ test('the deploy artifact contains all 8 complete pages with matching language m
 
 test('each page has its sections and no duplicate IDs', () => {
   const sections = {
-    '': ['model', 'principles', 'projects', 'status', 'contact'],
+    '': ['projects', 'principles', 'model', 'status', 'contact'],
     'nova/': ['nexus', 'orbit', 'vista', 'aira', 'together', 'apps', 'faq', 'contact'],
-    'ordo/': ['why', 'members', 'flow', 'status', 'stack', 'faq', 'contact'],
+    'ordo/': ['why', 'members', 'how', 'example', 'status', 'stack', 'faq', 'contact'],
     'luna/': ['problem', 'demo', 'start', 'stack', 'faq', 'contact'],
   };
   for (const [route, text] of html) {
@@ -208,7 +208,7 @@ test('the home page states that nothing is released yet and that images are desi
   for (const [route, content] of [['', vi], ['en/', en]]) {
     const { blocks } = content.pages.home;
     const { note } = blocks.find((block) => block.type === 'status');
-    const { disclaimer } = blocks.find((block) => block.type === 'showcase');
+    const { disclaimer } = blocks.find((block) => block.type === 'products');
     assert.ok(note && disclaimer, route);
     const text = html.get(route);
     assert.ok(unescapeHtml(sectionOf(text, 'status')).includes(note), `${route}: release note`);
@@ -224,7 +224,7 @@ test('the ORDO page says it is in development and that its images are design pre
     assert.ok(note && disclaimer, route);
     const text = unescapeHtml(html.get(route));
     assert.ok(text.includes(note), `${route}: development note`);
-    assert.ok(unescapeHtml(sectionOf(html.get(route), 'flow')).includes(disclaimer), `${route}: disclaimer`);
+    assert.ok(unescapeHtml(sectionOf(html.get(route), 'how')).includes(disclaimer), `${route}: disclaimer`);
   }
 });
 

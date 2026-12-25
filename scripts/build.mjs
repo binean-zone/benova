@@ -303,11 +303,6 @@ const whoTags = (item) =>
     .map((m) => `<span class="who who--${esc(m.actor)}">${icon(m.actor, 16)}<span>${esc(m.who)}</span></span>`)
     .join('');
 
-/** Lưới ảnh bản thiết kế, hai ảnh một hàng trên màn rộng. */
-const shotGrid = (ctx, items) => `<div class="shots">
-${list(items, (s) => `        ${shotFigure(ctx, s, '(min-width: 1200px) 548px, (min-width: 800px) 46vw, 94vw')}`)}
-        </div>`;
-
 /* ------------------------------------------------------------ hình vẽ --- */
 
 const layerBox = (key, role, items, name, mark) =>
@@ -379,23 +374,6 @@ ${list(b.actions, (action, i) => `            <a class="btn ${i === 0 ? 'btn--pr
       </div>
     </section>`,
 
-  families: (ctx, b) =>
-    section(
-      b,
-      `${sectionHead(b)}
-      <ul class="fams">
-${list(b.items, (item) => {
-  const family = families[item.key];
-  return `        <li class="famcard famcard--${item.key.toLowerCase()}">
-          ${fam(item.key)}
-          <h3><a href="${esc(resolve(ctx, `nova#${family.anchor}`))}">${esc(family.name)}</a></h3>
-          <p class="famcard__role">${esc(item.role)}</p>
-          <p>${esc(item.desc)}</p>
-        </li>`;
-})}
-      </ul>
-      <p class="sec__more">${moreLink(ctx, b.more)}</p>`
-    ),
 
   features: (ctx, b) =>
     section(
@@ -487,38 +465,24 @@ ${list(column.items, (item) => `              <li>${esc(item)}</li>`)}
       </div>
     </section>`,
 
-  showcase: (ctx, b) => {
-    const [primary, ...rest] = b.shots;
-    return section(
-      b,
-      `${sectionHead(b)}
-      <div class="product">
-        <div class="product__intro">
-          ${stateTag(b.product.tag)}
-          ${projectName(b.product)}
-          <p>${esc(b.product.desc)}</p>
-          ${b.product.link ? `<p class="product__more">${moreLink(ctx, b.product.link)}</p>` : ''}
-        </div>
-        ${shotFigure(ctx, primary, '(min-width: 1200px) 1120px, 94vw')}
-        ${rest.length ? shotGrid(ctx, rest) : ''}
-        <p class="product__note">${esc(b.disclaimer)}</p>
-      </div>
-      <article class="appcard appcard--wide">
-        <div class="appcard__text">
-          ${stateTag(b.second.tag, 'demo')}
-          ${projectName(b.second)}
-          <p>${esc(b.second.desc)}</p>
-        </div>
-        <a class="btn btn--ghost" href="${esc(resolve(ctx, b.second.link.to))}">${esc(b.second.link.label)}${icon('arrow', 18)}</a>
-      </article>`
-    );
-  },
-
-  shots: (ctx, b) =>
+  products: (ctx, b) =>
     section(
       b,
       `${sectionHead(b)}
-      ${shotGrid(ctx, b.shots)}
+      <div class="prods">
+${list(b.items, (item) => `        <article class="prod">
+          <div class="prod__text">
+            ${stateTag(item.tag, item.tone)}
+            ${projectName(item)}
+            <p>${esc(item.desc)}</p>
+            <ul class="ticks">
+${list(item.points, (point) => `              <li>${esc(point)}</li>`)}
+            </ul>
+            <p class="prod__more">${moreLink(ctx, item.link)}</p>
+          </div>
+          ${item.crop ? cropFigure(ctx, item) : figure(ctx, item.figure)}
+        </article>`)}
+      </div>
       <p class="product__note">${esc(b.disclaimer)}</p>`
     ),
 
@@ -608,11 +572,12 @@ ${list(b.items, (item) => `        <details>
       'sec--narrow'
     ),
 
-  statement: (ctx, b) => `    <section class="statement">
+  statement: (ctx, b) => `    <section class="statement"${b.id ? ` id="${esc(b.id)}"` : ''}>
       <div class="wrap">
         <p class="eyebrow">${esc(b.eyebrow)}</p>
         <h2>${esc(b.title)}</h2>
         <p>${esc(b.text)}</p>
+        ${b.more ? `<p class="statement__more">${moreLink(ctx, b.more)}</p>` : ''}
       </div>
     </section>`,
 
