@@ -79,8 +79,8 @@ test('each page has its sections and no duplicate IDs', () => {
   const sections = {
     '': ['model', 'principles', 'projects', 'status', 'contact'],
     'nova/': ['nexus', 'orbit', 'vista', 'aira', 'together', 'apps', 'faq', 'contact'],
-    'ordo/': ['why', 'screens', 'flow', 'on-nova', 'faq', 'contact'],
-    'luna/': ['problem', 'approach', 'stack', 'start', 'faq', 'contact'],
+    'ordo/': ['why', 'members', 'flow', 'status', 'stack', 'faq', 'contact'],
+    'luna/': ['problem', 'demo', 'start', 'stack', 'faq', 'contact'],
   };
   for (const [route, text] of html) {
     const ids = [...text.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
@@ -178,7 +178,9 @@ test('JSON-LD parses on every page and has the expected types', () => {
 
 test('public copy uses only published names', () => {
   /* Every all-caps word a visitor or crawler can read must be listed here. */
-  const allowed = new Set(['AIRA', 'BASE', 'ENGINE', 'LUNA', 'NOVA', 'ORDO', 'SPINE']);
+  const names = ['AIRA', 'BASE', 'ENGINE', 'LUNA', 'NOVA', 'ORDO', 'SPINE'];
+  const plainTerms = ['API', 'XML'];
+  const allowed = new Set([...names, ...plainTerms]);
   for (const [route, text] of everyPage()) {
     const copy = text
       .replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ' ')
@@ -218,11 +220,11 @@ test('the ORDO page says it is in development and that its images are design pre
   for (const [route, content] of [['ordo/', vi], ['en/ordo/', en]]) {
     const { blocks } = content.pages.ordo;
     const { note } = blocks.find((block) => block.type === 'hero');
-    const { disclaimer } = blocks.find((block) => block.type === 'shots');
+    const { disclaimer } = blocks.find((block) => block.type === 'rows');
     assert.ok(note && disclaimer, route);
     const text = unescapeHtml(html.get(route));
     assert.ok(text.includes(note), `${route}: development note`);
-    assert.ok(unescapeHtml(sectionOf(html.get(route), 'screens')).includes(disclaimer), `${route}: disclaimer`);
+    assert.ok(unescapeHtml(sectionOf(html.get(route), 'flow')).includes(disclaimer), `${route}: disclaimer`);
   }
 });
 

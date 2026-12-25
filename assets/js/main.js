@@ -88,7 +88,7 @@
 
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var targets = document.querySelectorAll(
-      '.sec__head, .fams > li, .feats > li, .stackbase, .product__intro, .shot, .appcard, .status, .family__text, .points > li, .steps > li, .faq, .cta__card'
+      '.sec__head, .fams > li, .feats > li, .row, .band, .board__col, .split__col, .planned, .product__intro, .shot, .appcard, .status, .family__text, .points > li, .steps > li, .faq, .cta__card'
     );
 
     var observer = new IntersectionObserver(

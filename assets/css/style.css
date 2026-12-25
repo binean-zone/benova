@@ -412,6 +412,11 @@ p {
   color: var(--ok);
 }
 
+.tag--idle {
+  background: var(--chrome);
+  color: var(--muted);
+}
+
 .fam {
   display: inline-grid;
   place-items: center;
@@ -733,6 +738,13 @@ p {
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
 }
 
 .hero h1 {
@@ -1370,55 +1382,23 @@ p {
   font-size: 1rem;
 }
 
-/* Stack của một dự án: ba nhóm ở hàng trên, nền tảng Nexus trải hết bề rộng bên dưới. */
-.stackbase {
-  margin-top: 1.25rem;
+/* Lưới thẻ dạng trơn: không khung, chỉ một nét kẻ trên, cho các ý ngắn. */
+.feats--plain {
+  gap: 2rem 2.5rem;
 }
 
-.stackbase__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
+.feats--plain .feat {
+  padding: 1.4rem 0 0;
+  border: 0;
+  border-top: 2px solid var(--line-2);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
-.stackbase__head h3 {
+.feats--plain .feat h3 {
   margin-top: 0;
-}
-
-.parts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: 1.35rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--line);
-}
-
-.part h4 {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.4;
-  font-weight: 750;
-  letter-spacing: 0.06em;
-  color: var(--ink);
-}
-
-.part__role {
-  margin-top: 0.3rem;
-  font-weight: 650;
-  color: var(--ink);
-}
-
-.part__role + p {
-  margin-top: 0.35rem;
-  font-size: 0.9375rem;
-}
-
-@media (max-width: 62rem) {
-  .parts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  font-size: 1.1875rem;
 }
 
 @media (max-width: 54rem) {
@@ -1427,7 +1407,309 @@ p {
   }
 }
 
-@media (max-width: 34rem) {
+/* Danh sách ý ngắn có chấm đầu dòng. */
+.ticks {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.ticks li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 0.9688rem;
+  line-height: 1.55;
+}
+
+.ticks li::before {
+  content: '';
+  position: absolute;
+  top: 0.58em;
+  left: 0.15rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--line-2);
+}
+
+/* Hàng minh họa: một ý, một mảnh giao diện đọc được. */
+.rows {
+  display: grid;
+  gap: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(1.75rem, 1rem + 3vw, 4rem);
+}
+
+.row:nth-child(even) .row__text {
+  order: 2;
+}
+
+.row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.row__num {
+  margin-right: 0.35rem;
+}
+
+.row__num {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.row h3 {
+  margin-top: 0.85rem;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.row h3 + p {
+  margin-top: 0.9rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.row > .planned {
+  display: grid;
+  align-content: center;
+  min-height: 12rem;
+}
+
+@media (max-width: 56rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row:nth-child(even) .row__text {
+    order: 0;
+  }
+}
+
+/* Chỗ dành cho phần chưa có: khung nét đứt, nói rõ sẽ bổ sung gì. */
+.planned {
+  padding: 1.25rem 1.4rem;
+  border: 1.5px dashed var(--line-2);
+  border-radius: var(--radius);
+}
+
+.planned__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.planned__label + p {
+  margin-top: 0.45rem;
+  font-size: 0.9688rem;
+  line-height: 1.6;
+}
+
+.planneds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+/* Bảng hiện trạng ba cột: đã chạy, đang làm, chưa có. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.board__col {
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.board__col .ticks {
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 56rem) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Sơ đồ stack của một dự án: giao diện, backend, nền tảng; AIRA đứng cạnh. */
+.stackfig {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15.5rem;
+  gap: 0.75rem;
+}
+
+.stackfig__main {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.band--here {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.band__name {
+  display: grid;
+  line-height: 1.3;
+}
+
+.band__name strong {
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.band__name span,
+.band__label {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.band--here .band__name span {
+  color: var(--accent-strong);
+}
+
+.band__desc {
+  font-size: 0.9688rem;
+  line-height: 1.55;
+}
+
+.band .tag {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.band--base,
+.stackfig__side {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+}
+
+.stackfig__side .tag {
+  justify-self: start;
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--bg-alt);
+}
+
+.part h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.part__role {
+  margin-top: 0.1rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.part__role + p {
+  flex: 1;
+  margin-top: 0.45rem;
+  font-size: 0.9063rem;
+  line-height: 1.5;
+}
+
+.part .tag {
+  align-self: flex-start;
+  margin-top: 0.8rem;
+  white-space: normal;
+}
+
+@media (max-width: 68rem) {
+  .band {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
+
+  .band .tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .band--base,
+  .stackfig__side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .band--base .tag,
+  .stackfig__side .tag {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 62rem) {
+  .stackfig {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 38rem) {
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .band .tag {
+    grid-column: auto;
+  }
+
   .parts {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1516,6 +1798,26 @@ p {
 
 .shot img {
   width: 100%;
+}
+
+/* Mảnh giao diện phóng to: không thanh trình duyệt, chỉ nhãn bản thiết kế. */
+.shot--crop .shot__frame {
+  padding: 0 1rem 1rem;
+}
+
+.shot--crop .shot__bar {
+  height: 2.6rem;
+  padding: 0;
+  border-bottom: 0;
+  background: none;
+}
+
+.shot--crop img {
+  display: block;
+  height: auto;
+  border: 1px solid #d5dce6;
+  border-radius: 0.6rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 28px rgba(15, 23, 42, 0.09);
 }
 
 .shot figcaption {
@@ -1783,6 +2085,63 @@ p {
   margin-top: 0.45rem;
 }
 
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.65rem 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.who--person {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.who--agent {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.who--machine {
+  background: var(--chrome);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+}
+
+.steps__by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.steps__by + h3 {
+  margin-top: 0.75rem;
+}
+
+.outcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 3rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.outcome svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--accent);
+}
+
 .steps h3 + p {
   margin-top: 0.4rem;
   font-size: 0.9688rem;
@@ -1868,6 +2227,54 @@ p {
   max-width: 42rem;
   margin-top: 1.25rem;
   font-size: 1.125rem;
+}
+
+/* Các cột trên nền tối, ví dụ ba loại thành viên của một đội. */
+.split__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.split__col {
+  padding: 1.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.split__col h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #ffffff;
+}
+
+.split__col h3 svg {
+  color: var(--accent);
+}
+
+.split__note {
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.split__note + p {
+  margin-top: 0.75rem;
+  line-height: 1.6;
+}
+
+.split__col .ticks {
+  margin-top: 1.1rem;
+}
+
+.split__col .ticks li::before {
+  background: var(--accent);
 }
 
 .cta {

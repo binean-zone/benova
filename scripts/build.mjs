@@ -18,7 +18,7 @@ import { dirname, join } from 'node:path';
 
 import vi from '../content/vi.mjs';
 import en from '../content/en.mjs';
-import { families, routes, shots, site } from '../content/shared.mjs';
+import { crops, families, routes, shots, site } from '../content/shared.mjs';
 import { icon, mark, orbitStage } from './figures.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -209,7 +209,7 @@ ${list(L.nav, (item) => {
 
 /* --------------------------------------------------------- thành phần --- */
 
-const fam = (key) => `<span class="fam fam--${key.toLowerCase()}" aria-hidden="true">${key}</span>`;
+const fam = (key, mark) => `<span class="fam fam--${key.toLowerCase()}" aria-hidden="true">${mark || key}</span>`;
 
 /** Nhãn nhóm của một thẻ; `name` thay tên nhóm khi dự án có tên riêng ở vị trí đó. */
 const famLabel = (item) =>
@@ -263,6 +263,46 @@ const shotFigure = (ctx, s, sizes) => {
         </figure>`;
 };
 
+/** Mảnh giao diện phóng to: một khoảnh khắc cụ thể, chữ đọc được. */
+const cropFigure = (ctx, s) => {
+  const meta = crops[s.crop];
+  if (!meta) throw new Error(`Không có mảnh giao diện "${s.crop}"`);
+  const base = `/assets/images/product/${meta.file}`;
+  return `<figure class="shot shot--crop">
+          <a class="shot__frame" href="${base}-1600.webp">
+            <span class="shot__bar" aria-hidden="true"><b>${esc(ctx.L.ui.preview)}</b></span>
+            <img src="${base}-800.webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="(min-width: 1200px) 640px, (min-width: 900px) 55vw, 94vw" width="${meta.width}" height="${meta.height}" alt="${esc(s.alt)}" loading="lazy" decoding="async">
+          </a>
+        </figure>`;
+};
+
+/** Chỗ dành cho phần chưa có: nói rõ sẽ bổ sung gì, không để trống. */
+const plannedBox = (ctx, text) => `<aside class="planned">
+          <p class="planned__label">${esc(ctx.L.ui.planned)}</p>
+          <p>${esc(text)}</p>
+        </aside>`;
+
+const plannedList = (ctx, items) =>
+  items && items.length
+    ? `<div class="planneds">
+${list(items, (text) => `        ${plannedBox(ctx, text)}`)}
+      </div>`
+    : '';
+
+/** Một thành phần trong sơ đồ stack: tên, vai trò, mô tả và trạng thái. */
+const band = (item, extra = '') =>
+  `<div class="band${item.here ? ' band--here' : ''}${extra}">
+            <p class="band__name"><strong>${esc(item.name)}</strong><span>${esc(item.role)}</span></p>
+            <p class="band__desc">${esc(item.desc)}</p>
+            ${item.state ? stateTag(item.state, item.tone) : ''}
+          </div>`;
+
+/** Nhãn cho biết loại thành viên nào làm bước này: con người, AI hay máy. */
+const whoTags = (item) =>
+  (item.by || [])
+    .map((m) => `<span class="who who--${esc(m.actor)}">${icon(m.actor, 16)}<span>${esc(m.who)}</span></span>`)
+    .join('');
+
 /** Lưới ảnh bản thiết kế, hai ảnh một hàng trên màn rộng. */
 const shotGrid = (ctx, items) => `<div class="shots">
 ${list(items, (s) => `        ${shotFigure(ctx, s, '(min-width: 1200px) 548px, (min-width: 800px) 46vw, 94vw')}`)}
@@ -270,9 +310,9 @@ ${list(items, (s) => `        ${shotFigure(ctx, s, '(min-width: 1200px) 548px, (
 
 /* ------------------------------------------------------------ hình vẽ --- */
 
-const layerBox = (key, role, items, name) =>
+const layerBox = (key, role, items, name, mark) =>
   `<div class="layer layer--${key.toLowerCase()}">
-              ${fam(key)}
+              ${fam(key, mark)}
               <div class="layer__text"><strong>${esc(name || families[key].name)}</strong><span>${esc(role)}</span></div>
               ${items ? chips(items) : ''}
             </div>`;
@@ -300,7 +340,7 @@ const bridgeFigure = (f) => `<figure class="bridge" aria-label="${esc(f.label)}"
             </div>
           </div>
           <div class="bridge__link bridge__link--two" aria-hidden="true"></div>
-          ${layerBox(f.link.key, f.link.role, null, f.link.name)}
+          ${layerBox(f.link.key, f.link.role, null, f.link.name, f.link.mark)}
           <div class="bridge__link" aria-hidden="true"></div>
           <div class="layer layer--core">
             <div class="layer__text"><strong>${esc(f.core.title)}</strong><span>${esc(f.core.note)}</span></div>
@@ -322,7 +362,10 @@ const BLOCKS = {
   hero: (ctx, b) => `    <section class="hero hero--${esc(b.figure.kind)}">
       <div class="wrap hero__in">
         <div class="hero__text">
-          <p class="eyebrow">${esc(b.eyebrow)}</p>
+          <div class="hero__meta">
+            <p class="eyebrow">${esc(b.eyebrow)}</p>
+            ${b.status ? stateTag(b.status.label, b.status.tone) : ''}
+          </div>
           <h1>${esc(b.title)} <span class="hero__accent">${esc(b.accent)}</span></h1>
           <p class="hero__lead">${esc(b.lead)}</p>
           <div class="actions">
@@ -358,9 +401,9 @@ ${list(b.items, (item) => {
     section(
       b,
       `${sectionHead(b)}
-      <ul class="feats${b.items.length === 4 ? ' feats--pairs' : ''}">
+      <ul class="feats${b.items.length === 4 ? ' feats--pairs' : ''}${b.style === 'plain' ? ' feats--plain' : ''}">
 ${list(b.items, (item) => `        <li class="feat">
-          ${item.key ? famLabel(item) : `<span class="feat__icon">${icon(item.icon, 22)}</span>`}
+          ${item.key ? famLabel(item) : item.icon ? `<span class="feat__icon">${icon(item.icon, 22)}</span>` : ''}
           <h3>${esc(item.title)}</h3>
           <p>${esc(item.desc)}</p>
         </li>`)}
@@ -371,28 +414,78 @@ ${list(b.items, (item) => `        <li class="feat">
     section(
       b,
       `${sectionHead(b)}
-      <ul class="feats">
-${list(b.items, (item) => `        <li class="feat">
-          ${famLabel(item)}
-          <h3>${esc(item.title)}</h3>
-          <p>${esc(item.desc)}</p>
-        </li>`)}
-      </ul>
-      <div class="feat stackbase">
-        <div class="stackbase__head">
-          ${famLabel(b.base)}
-          <h3>${esc(b.base.title)}</h3>
+      <div class="stackfig">
+        <div class="stackfig__main">
+${list(b.layers, (item) => `          ${band(item)}`)}
+          <div class="band band--base">
+            <p class="band__label">${esc(b.base.role)}</p>
+            <ul class="parts">
+${list(b.base.parts, (part) => `              <li class="part">
+                <h4>${esc(part.name)}</h4>
+                <p class="part__role">${esc(part.role)}</p>
+                <p>${esc(part.desc)}</p>
+                ${part.state ? stateTag(part.state, part.tone) : ''}
+              </li>`)}
+            </ul>
+          </div>
         </div>
-        <ul class="parts">
-${list(b.base.parts, (part) => `          <li class="part">
-            <h4>${esc(part.name)}</h4>
-            <p class="part__role">${esc(part.role)}</p>
-            <p>${esc(part.desc)}</p>
-          </li>`)}
-        </ul>
+        ${band(b.side, ' stackfig__side')}
       </div>
       ${b.note ? `<p class="product__note">${esc(b.note)}</p>` : ''}`
     ),
+
+  rows: (ctx, b) =>
+    section(
+      b,
+      `${sectionHead(b)}
+      <ol class="rows">
+${list(b.items, (item, i) => `        <li class="row">
+          <div class="row__text">
+            <p class="row__meta"><span class="row__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${whoTags(item)}</p>
+            <h3>${esc(item.title)}</h3>
+            <p>${esc(item.desc)}</p>
+          </div>
+          ${item.crop ? cropFigure(ctx, item) : plannedBox(ctx, item.planned)}
+        </li>`)}
+      </ol>
+      ${b.outcome ? `<p class="outcome">${icon('check', 18)}<span>${esc(b.outcome)}</span></p>` : ''}
+      ${b.disclaimer ? `<p class="product__note">${esc(b.disclaimer)}</p>` : ''}
+      ${plannedList(ctx, b.planned)}`
+    ),
+
+  board: (ctx, b) =>
+    section(
+      b,
+      `${sectionHead(b)}
+      <div class="board">
+${list(b.columns, (column) => `        <div class="board__col">
+          ${stateTag(column.title, column.tone)}
+          <ul class="ticks">
+${list(column.items, (item) => `            <li>${esc(item)}</li>`)}
+          </ul>
+        </div>`)}
+      </div>
+      ${b.note ? `<p class="sec__note">${esc(b.note)}</p>` : ''}
+      ${plannedList(ctx, b.planned)}`
+    ),
+
+  split: (ctx, b) => `    <section class="statement split"${b.id ? ` id="${esc(b.id)}"` : ''}>
+      <div class="wrap">
+        <p class="eyebrow">${esc(b.eyebrow)}</p>
+        <h2>${esc(b.title)}</h2>
+        ${b.text ? `<p>${esc(b.text)}</p>` : ''}
+        <div class="split__cols">
+${list(b.columns, (column) => `          <div class="split__col">
+            <h3>${icon(column.icon, 20)}<span>${esc(column.title)}</span></h3>
+            ${column.note ? `<p class="split__note">${esc(column.note)}</p>` : ''}
+            ${column.desc ? `<p>${esc(column.desc)}</p>` : ''}
+            ${column.items ? `<ul class="ticks">
+${list(column.items, (item) => `              <li>${esc(item)}</li>`)}
+            </ul>` : ''}
+          </div>`)}
+        </div>
+      </div>
+    </section>`,
 
   showcase: (ctx, b) => {
     const [primary, ...rest] = b.shots;
@@ -442,7 +535,8 @@ ${list(b.rows, (row) => `        <li>
           ${stateTag(row.state, row.tone)}
         </li>`)}
       </ul>
-      <p class="sec__note">${esc(b.note)}</p>`
+      ${b.note ? `<p class="sec__note">${esc(b.note)}</p>` : ''}
+      ${plannedList(ctx, b.planned)}`
     ),
 
   family: (ctx, b) => {
@@ -476,10 +570,13 @@ ${list(b.points, (point) => `            <li>
       <ol class="steps">
 ${list(b.items, (item, i) => `        <li>
           <span class="steps__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          ${item.by ? `<p class="steps__by">${whoTags(item)}</p>` : ''}
           <h3>${esc(item.title)}</h3>
           <p>${esc(item.desc)}</p>
         </li>`)}
-      </ol>`
+      </ol>
+      ${b.outcome ? `<p class="outcome">${icon('check', 18)}<span>${esc(b.outcome)}</span></p>` : ''}
+      ${plannedList(ctx, b.planned)}`
     ),
 
   apps: (ctx, b) =>

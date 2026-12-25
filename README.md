@@ -61,7 +61,10 @@ danh sách `blocks`. `scripts/build.mjs` dựng từng khối theo `type`:
 | `features` | Lưới thẻ có icon hoặc nhãn nhóm |
 | `showcase` | Dự án thứ nhất kèm ảnh bản thiết kế, và thẻ cho dự án thứ hai |
 | `shots` | Lưới ảnh bản thiết kế kèm ghi chú rằng đó chưa phải sản phẩm đã phát hành |
-| `stack` | Stack của một dự án: thẻ cho các nhóm ở trên, các thành phần của Nexus bên dưới |
+| `stack` | Sơ đồ thành phần của một dự án: giao diện, backend, nền tảng và AIRA, có thể kèm trạng thái |
+| `rows` | Các bước đánh số, mỗi bước một mảnh giao diện phóng to (`crop`) và nhãn loại thành viên làm bước đó (`by`) |
+| `board` | Bảng hiện trạng ba cột: đã chạy, đang làm, chưa có |
+| `split` | Các cột trên nền tối, ví dụ ba loại thành viên của một đội |
 | `status` | Bảng hiện trạng từng phần |
 | `family` | Một mục chi tiết cho một nhóm: các điểm chính, trạng thái, có thể kèm ảnh |
 | `steps` | Danh sách bước có đánh số |
@@ -102,6 +105,9 @@ của nó.
 hành. Ảnh được xuất bằng tay từ nguồn thiết kế lưu ngoài repository, ở bề rộng 2160 và 1080 điểm ảnh,
 cộng một ảnh cho điện thoại. Ảnh nào cũng được hiển thị kèm nhãn “Bản thiết kế”. Muốn thay ảnh thì
 xuất file mới với đúng tên cũ. Nếu tỉ lệ khung đổi, sửa `width`/`height` trong `shots`.
+
+Các file `crop-*.webp` là mảnh cắt từ cùng những bản thiết kế đó, phóng to để đọc được chữ, ở bề rộng
+1600 và 800 điểm ảnh; cỡ gốc của từng mảnh nằm ở `crops` trong `content/shared.mjs`.
 
 ### Ảnh chia sẻ
 
@@ -163,8 +169,12 @@ Danh sách mẫu trong script đã mã hoá; không thêm tên thật vào scrip
 - Hai dự án trên NOVA, mỗi dự án một trang: ORDO là quản lý công việc cho đội ngũ người và AI, LUNA
   là hiện đại hóa hệ thống lõi bảo hiểm. Bản trình diễn của LUNA chạy trên Aster, phần mềm mẫu đi
   kèm. ORDO đang phát triển; trang ORDO chỉ có bản thiết kế và nói rõ điều đó.
-- Mỗi dự án đứng ở vị trí Orbit trong stack của mình. Trang LUNA nêu đủ stack: LUNA, Vista, AIRA và
-  bốn thành phần của Nexus là SPINE, BASE, ENGINE và AS.
+- Trang dự án chỉ giới thiệu sản phẩm, không nhắc lại mô hình NOVA. Mục thành phần ở cuối trang liệt
+  kê stack của dự án: backend (ORDO hoặc LUNA), Vista, AIRA, SPINE, BASE, ENGINE và AS.
+- ORDO có ba loại thành viên: con người, AI và máy. Máy là các bước tự động cho cùng một kết quả mỗi
+  lần, rẻ nhất; trang không dùng tên nội bộ cho loại thành viên.
+- Mỗi trang kể một mạch thẳng, không nói lại một ý ở nhiều mục. Nội dung dựa trên dữ kiện thật: phần
+  nào chưa có thì ghi trong ô "Sẽ bổ sung" (`planned`) thay vì viết như đã có.
 - Nói đúng hiện trạng: đang phát triển, có bản trình diễn, chưa có sản phẩm phát hành thương mại.
   Trạng thái từng phần nằm ở mục `#status` của trang chủ; cập nhật tháng ghi trong ghi chú của mục đó.
   Không biến định hướng thành tính năng đã có.
