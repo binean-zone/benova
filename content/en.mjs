@@ -1,194 +1,436 @@
-import { brandName, emails, mail, planetVisuals, siteUrl, themeColor } from './shared.mjs';
-import modelPage from './nova-en.mjs';
-import echelonPage from './echelon-en.mjs';
-import evaPage from './eva-en.mjs';
-import nexusPage from './nexus-en.mjs';
-import orbitPage from './orbit-en.mjs';
-
+/**
+ * English CONTENT SOURCE for all three pages: home, NOVA and insurance core.
+ *
+ * Each page is a list of blocks (`blocks`); `scripts/build.mjs` renders each
+ * block by its `type`. Links are written with `to`: a page name (`nova`), a
+ * page with a section (`home#status`) or a section on the current page
+ * (`#contact`).
+ * When you edit this file, edit `vi.mjs` too: the build stops if the two
+ * versions differ in structure.
+ */
 export default {
-  modelPage, echelonPage, evaPage, nexusPage, orbitPage,
-  locale: { code: 'en', label: 'English', short: 'EN', path: 'en/' },
-  brand: { name: brandName, tagline: 'Modernize step by step. Preserve business value.', emails },
+  locale: { code: 'en', path: 'en/', label: 'English', short: 'EN', og: 'en_US' },
+
   ui: {
-    skipToContent: 'Skip to content',
+    skip: 'Skip navigation',
     mainNav: 'Main navigation',
-    toggleTheme: 'Switch between light and dark',
-    headerCta: 'Assess with NOVA',
+    footerNav: 'Footer links',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    answersPrefix: 'Addresses',
-    contactTitle: 'Contact',
-    contactNote: 'Connect with Binean by email.',
-    companyLine: 'A product of',
-    languageNav: 'Choose language',
+    theme: 'Switch between light and dark',
+    language: 'Choose language',
+    homeLink: 'Binean, go to the home page',
+    contact: 'Contact',
+    preview: 'Design preview',
+    scroll: 'Swipe sideways to see the whole screen.',
+    people: 'People',
+    applications: 'Applications',
   },
-  notice: {
-    text: 'NOVA is completing its first focus on Orbit–Vista integration. Discuss a suitable assessment scope with Binean.',
-    linkLabel: 'Discuss scope',
-  },
-  seo: {
-    title: 'BENOVA — NOVA: Modernize the insurance core',
-    description: 'NOVA brings together four solution families: Nexus, Orbit, Vista and Add-ons. Start with one insurance business function, evaluate it within an agreed scope and decide the next step.',
-    keywords: 'BENOVA, NOVA, insurance core modernization, Nexus, Orbit, Vista, Add-ons, Aster, Binean',
-    url: siteUrl,
-    themeColor,
-  },
+
   nav: [
-    { label: 'Your challenges', href: '#problem' },
-    { label: 'Value', href: '#benefits' },
-    { label: 'The model', href: '#ecosystem' },
-    { label: 'Get started', href: '#adoption' },
-    { label: 'NOVA model', href: 'nova/' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'NOVA model', to: 'nova' },
+    { label: 'Applications', to: 'home#applications' },
+    { label: 'Insurance core', to: 'insurance' },
+    { label: 'Status', to: 'home#status' },
   ],
-  hero: {
-    eyebrow: 'NOVA · Insurance core modernization',
-    headline: ['Modernize the insurance core.', 'Step by step, under control.'],
-    sub: 'NOVA combines four solution families — Nexus, Orbit, Vista and Add-ons — so an insurer can start with one insurance business function, evaluate it within an agreed scope and decide the next step.',
-    primaryCta: { label: 'Assess one insurance business function', href: '#contact' },
-    secondaryCta: { label: 'Explore the model', href: '#ecosystem' },
-    note: 'The first focus is Orbit–Vista integration. Readiness is confirmed per capability and per deployment environment.',
-    principles: [
-      { title: 'Preserve accumulated value', desc: 'Build on the business logic and data already in service instead of replacing everything.' },
-      { title: 'Keep existing connections', desc: 'Add modern integration while limiting deep changes to the core.' },
-      { title: 'Keep transaction outcomes visible', desc: 'Unclear transactions are reported for reconciliation instead of being resent automatically.' },
-    ],
-    core: { key: 'B' },
-    satellites: [
-      { key: 'N', name: 'Nexus', desc: 'Development and operations tools', ...planetVisuals.N },
-      { key: 'O', name: 'Orbit', desc: 'Connect and coordinate existing capabilities', ...planetVisuals.O },
-      { key: 'V', name: 'Vista', desc: 'One consistent workspace', ...planetVisuals.V },
-      { key: 'A', name: 'Add-ons', desc: 'Complementary capabilities and direction', ...planetVisuals.A },
-    ],
-  },
-  problem: {
-    id: 'problem',
-    eyebrow: 'Your business needs',
-    title: 'Move the core forward. Preserve business value.',
-    lead: 'Insurance core modernization involves business logic, data and the way teams operate. Start by identifying what needs to change and which connections need to remain.',
-    pains: [
-      { icon: '💸', title: 'Accumulated business value', desc: 'Business rules, data and operational knowledge need to keep serving the business throughout modernization.' },
-      { icon: '👤', title: 'Connected applications', desc: 'A core change can require updates to front ends and integrated systems. Its impact needs to be understood.' },
-      { icon: '🖥️', title: 'Inconsistent user experience', desc: 'Menus, forms and data tables differ between business functions, forcing users to relearn how to work.' },
-      { icon: '⚠️', title: 'Controlled transitions', desc: 'Each change needs a defined scope, accountable owners and acceptance criteria; transactions with an unclear outcome must be visible for reconciliation.' },
-    ],
-    bridge: 'NOVA is designed for this approach: preserve the value that matters, introduce new capabilities and verify each step.',
-  },
-  ecosystem: {
-    id: 'ecosystem',
-    eyebrow: 'Four solution families',
-    title: 'Four solution families. Orbit–Vista at the centre.',
-    lead: 'Orbit connects and coordinates existing business capabilities, opening modern ways to use them with limited deep changes to the core. Vista provides one consistent workspace. Together they form the central axis and first delivery focus; Nexus and Add-ons belong to the same model.',
-    coreLabel: 'Central axis · first delivery focus',
-    coreNote: 'Orbit · Vista',
-    supportLabel: 'Also part of the NOVA model',
-    supportNote: 'Nexus · Add-ons',
-    core: [
+
+  footer: {
+    blurb: 'Binean develops NOVA, an architecture model for business software.',
+    columns: [
       {
-        key: 'O', name: 'Orbit', role: 'Connect and coordinate business capabilities',
-        status: 'First focus', icon: '🛰️', emphasis: true,
-        desc: 'Orbit connects existing business capabilities, coordinates processing flows and opens modern ways to use them with limited deep changes to the core. The Aster demonstration software ships with the Orbit family to show a flow without using a running system.',
-        features: ['Connect capabilities from existing systems', 'Coordinate multi-step business flows', 'Report unclear transactions for reconciliation'],
-        link: { label: 'Explore Orbit', href: 'orbit/' },
+        title: 'NOVA model',
+        links: [
+          { label: 'Overview', to: 'nova' },
+          { label: 'Nexus', to: 'nova#nexus' },
+          { label: 'Orbit', to: 'nova#orbit' },
+          { label: 'Vista', to: 'nova#vista' },
+          { label: 'Add-ons', to: 'nova#addons' },
+        ],
       },
       {
-        key: 'V', name: 'Vista', role: 'One consistent workspace',
-        status: 'First focus', icon: '🖥️', emphasis: true,
-        desc: 'Vista brings business capabilities to users in one consistent workspace: menus, tabs, forms and data tables follow the same way of working.',
-        features: ['Menus, tabs and working tables', 'Consistent forms and actions', 'Consistent number, currency and date formats'],
-        link: { label: 'View the NOVA model', href: 'nova/#families' },
+        title: 'Applications',
+        links: [
+          { label: 'Work management', to: 'home#applications' },
+          { label: 'Insurance core', to: 'insurance' },
+          { label: 'Status', to: 'home#status' },
+        ],
       },
     ],
-    supporting: [
-      {
-        key: 'N', name: 'Nexus', role: 'Development and operations tools',
-        status: 'In development', icon: '🛠️', emphasis: false,
-        desc: 'The development and operations family: build, environments, test data and shared administration. Its intended scope extends to DevOps, batch and daily operational tasks.',
-        features: ['Build and shared administration', 'Environments and test data'],
-        link: { label: 'Explore Nexus', href: 'nexus/' },
-      },
-      {
-        key: 'A', name: 'Add-ons', role: 'Complementary capabilities',
-        status: 'Long-term direction', icon: '✨', emphasis: false,
-        desc: 'Complementary directions around the Orbit–Vista axis, including AIRA and AIRAS.',
-        features: ['Complementary directions around Orbit–Vista', 'AIRA and AIRAS'],
-        link: { label: 'View the NOVA model', href: 'nova/#families' },
-      },
-    ],
+    contactTitle: 'Contact',
+    copyright: '© 2026 Binean.',
+    privacy: 'This site uses no advertising cookies or analytics tools. Your theme choice is saved in your browser.',
   },
-  strategy: {
-    id: 'adoption',
-    eyebrow: 'How to get started',
-    title: 'Assess one insurance business function before expanding.',
-    lead: 'Agree on what needs to be demonstrated, how to measure it and the conditions for delivery. Assessment results provide a basis for choosing the next investment scope.',
-    steps: [
-      { num: '01', title: 'Establish the current state', desc: 'Choose the insurance business function, the core system and connected applications, then identify the priority problem.' },
-      { num: '02', title: 'Define the assessment', desc: 'Agree on compatibility requirements, test data, measurement methods and acceptance criteria.' },
-      { num: '03', title: 'Verify the results', desc: 'Compare business results, performance and operational effort with the current state for the same scope.' },
-      { num: '04', title: 'Recommend the next step', desc: 'Identify what can proceed or needs further verification, with requirements and an indicative investment scope.' },
-    ],
-    caption: 'Our engagement journey: start with one insurance business function and expand on evaluated value.',
-    diagram: {
-      alt: 'The engagement journey from business needs to results: share needs, choose scope, evaluate and expand.',
-      banner: 'Growing value, aligned with business priorities',
-      channels: ['Your needs', 'customers · teams'],
-      facade: ['BENOVA', 'Working', 'with your business'],
-      legacy: ['Existing value', 'business logic and data already in service'],
-      modern: ['New possibilities', 'integration · experience · operations'],
-      target: ['LASTING', 'value'],
-      phases: ['01 Current state', '02 Scope', '03 Verify', '04 Roadmap'],
-    },
-  },
-  benefits: {
-    id: 'benefits',
-    eyebrow: 'Intended value',
-    title: 'Focused change. Evidence for each decision.',
-    lead: 'NOVA is evaluated through its ability to preserve connections, build on business capabilities and improve how systems serve the organization.',
-    items: [
-      { icon: '💸', title: 'Preserve accumulated business value', answers: 'Accumulated business value', desc: 'Expand access to existing business capabilities while limiting changes to proven core programs.' },
-      { icon: '👤', title: 'Add modern integration, keep existing ways', answers: 'Connected applications', desc: 'Current applications and new channels can share one integration layer; compatibility is assessed per system.' },
-      { icon: '🛡️', title: 'Make unclear transactions visible', answers: 'Controlled transitions', desc: 'When a transaction outcome is unclear, the system reports it for reconciliation instead of resending it automatically.' },
-      { icon: '🖥️', title: 'Unify the working experience', answers: 'Inconsistent user experience', desc: 'Menus, forms, data tables and actions follow the same way of working across business functions.' },
-    ],
-    note: 'Benefits are evaluated for each scope. Costs, security, licensing and operational requirements are agreed before deployment.',
-  },
-  cta: {
-    id: 'contact',
-    title: 'Choose one insurance business function to start with NOVA.',
-    lead: 'Share your core system, the applications that need to stay connected and your goals. Binean will help define an appropriate assessment scope.',
-    deliverablesLabel: 'Three areas to clarify when defining scope',
-    deliverables: [
-      { title: 'Business scope', desc: 'The core system, applications and connections to preserve.' },
-      { title: 'Verification criteria', desc: 'Business results, performance and operations.' },
-      { title: 'The next step', desc: 'Delivery requirements and an indicative investment scope.' },
-    ],
-    primary: { label: 'Request an insurance business assessment', href: `${mail}?subject=${encodeURIComponent('NOVA - Insurance business assessment')}&body=${encodeURIComponent('Insurance business function to assess:\nExisting core system:\nApplications or channels that need to stay connected:\nImprovement goals:\nContact details:')}` },
-    secondary: { label: 'View the NOVA model', href: 'nova/' },
-    note: 'Start the conversation by email. Scope, readiness and assessment conditions will be confirmed before work begins.',
-  },
+
   notFound: {
     title: 'Page not found',
     desc: 'The address you opened does not exist or has changed.',
-    home: 'Back to home',
+    home: 'Go to the home page',
   },
-  footer: {
-    blurb: 'Modernize the insurance core step by step while preserving business value. Expand according to priorities and evaluated results.',
-    columns: [
-      { title: 'Products', links: [
-        { label: 'NOVA', href: 'nova/' },
-        { label: 'Nexus', href: 'nexus/' },
-        { label: 'Orbit', href: 'orbit/' },
-        { label: 'Vista', href: 'nova/#families' },
-        { label: 'Add-ons', href: 'nova/#families' },
-      ] },
-      { title: 'Explore', links: [
-        { label: 'Your needs', href: '#problem' },
-        { label: 'Get started', href: '#adoption' },
-        { label: 'Benefits', href: '#benefits' },
-        { label: 'Contact', href: '#contact' },
-      ] },
-    ],
-    legal: [],
-    copyright: '© 2026 BENOVA. All rights reserved.',
+
+  pages: {
+    /* ------------------------------------------------------------ home -- */
+    home: {
+      seo: {
+        title: 'Binean — NOVA, an architecture for business software',
+        description: 'NOVA, Binean’s architecture model, splits business software into four independent families: platform, application backend, interface and AI extensions.',
+        social: 'Four independent families: platform, application backend, interface and AI extensions.',
+      },
+      blocks: [
+        {
+          type: 'hero',
+          eyebrow: 'Binean · The NOVA architecture model',
+          title: 'An architecture for business software.',
+          accent: 'Clear layers. Controlled steps.',
+          lead: 'NOVA splits business software into four independent families: platform, application backend, interface and AI extensions. Each family is designed to change at its own pace, without pulling the whole system along.',
+          actions: [
+            { label: 'Explore the NOVA model', to: 'nova' },
+            { label: 'See the applications in progress', to: '#applications' },
+          ],
+          note: 'NOVA is in development. The status of each part is listed near the bottom of this page.',
+          figure: {
+            kind: 'orbit',
+            label: 'NOVA diagram: Binean at the center, with the four families Nexus, Orbit, Vista and Add-ons orbiting around it.',
+            nodes: [
+              { key: 'N', role: 'Platform' },
+              { key: 'O', role: 'Application backend' },
+              { key: 'V', role: 'Interface' },
+              { key: 'A', role: 'AI extensions' },
+            ],
+          },
+        },
+        {
+          type: 'families',
+          id: 'model',
+          eyebrow: 'NOVA model',
+          title: 'Four letters, four responsibilities.',
+          lead: 'N, O, V and A are the four families of the model. Every business application is built from all four, and each family holds one responsibility.',
+          items: [
+            { key: 'N', role: 'Platform', desc: 'The core shared by every application: data and screen definitions, workflow coordination, sign-in and permissions.' },
+            { key: 'O', role: 'Application backend', desc: 'A dedicated backend for each application: it serves business functions to the interface and connects to existing systems.' },
+            { key: 'V', role: 'Independent frontend', desc: 'One workspace for every application, with the same way of using menus, tabs, forms and data tables.' },
+            { key: 'A', role: 'AI extensions', desc: 'AIRA brings AI agents into the work as members of the team, within their assigned scope.' },
+          ],
+          more: { label: 'Read about the NOVA model', to: 'nova' },
+        },
+        {
+          type: 'features',
+          id: 'principles',
+          tone: 'alt',
+          eyebrow: 'Design principles',
+          title: 'Designed to stay under control.',
+          lead: 'Three principles apply to every application built on NOVA.',
+          items: [
+            { icon: 'layers', title: 'Change one layer at a time', desc: 'The interface, backend and platform are separate, so each part can be changed and tested on its own.' },
+            { icon: 'flow', title: 'A clear result at every step', desc: 'A workflow moves step by step, and each state is recorded. When a step cannot continue, the work goes to the right person.' },
+            { icon: 'decide', title: 'People decide', desc: 'AI agents work within their assigned scope. People approve plans, answer questions and make the call when work is blocked.' },
+          ],
+        },
+        {
+          type: 'showcase',
+          id: 'applications',
+          eyebrow: 'Applications on NOVA',
+          title: 'Two applications, one architecture.',
+          lead: 'Both share the same platform, the same workspace and the same approach to control.',
+          product: {
+            tag: 'In development',
+            name: 'Work management for teams of people and AI agents',
+            desc: 'A work topic is split into small units. AI agents carry them out and review each other. People approve plans, answer questions and make the call when work is blocked.',
+          },
+          shots: [
+            {
+              shot: 'home',
+              title: 'Work waiting for you',
+              caption: 'Three kinds of work that need a person: decisions, approvals and answers. On the right are the AI members at work.',
+              alt: 'Design preview of the home screen: a list of items waiting for the user to decide, approve and answer, the running topics and the AI members on duty.',
+            },
+            {
+              shot: 'flow',
+              title: 'The flow of a topic',
+              caption: 'Each unit goes through preparation, execution, gates and independent review. Time and cost are recorded.',
+              alt: 'Design preview of the workflow screen: a diagram of units with the state of each step and a detail panel for one step.',
+            },
+            {
+              shot: 'thread',
+              title: 'Decide inside the conversation',
+              caption: 'The result of each work round and the reviewer’s comments sit in one thread. The decision form is right at the end.',
+              alt: 'Design preview of a topic’s conversation screen: messages from AI members, the review verdict and a decision form.',
+            },
+          ],
+          disclaimer: 'These images are design previews of the interface with sample data, not a released product.',
+          second: {
+            tag: 'First application · Demonstration available',
+            name: 'Insurance core modernization',
+            desc: 'Keep the business functions and data already in service, add new ways to connect and a new workspace, then migrate each business function when conditions are met.',
+            link: { label: 'View the solution', to: 'insurance' },
+          },
+        },
+        {
+          type: 'status',
+          id: 'status',
+          tone: 'alt',
+          eyebrow: 'Status',
+          title: 'Where things stand, stated plainly.',
+          lead: 'NOVA is in development. The table below shows the status of each part as of the latest update.',
+          rows: [
+            { name: 'The four NOVA families', desc: 'Platform, application backend, interface and AI extensions. The platform is the current focus.', state: 'In development', tone: 'progress' },
+            { name: 'Work management for teams of people and AI agents', desc: 'Being built on NOVA. The images on this site are design previews of the target.', state: 'In development', tone: 'progress' },
+            { name: 'Insurance core modernization', desc: 'A demonstration runs on sample software. Readiness for a specific system is confirmed through an assessment.', state: 'Demonstration available', tone: 'demo' },
+          ],
+          note: 'No product has been released commercially. Updated December 2026.',
+        },
+        {
+          type: 'cta',
+          id: 'contact',
+          title: 'Talk to Binean.',
+          lead: 'Would you like to learn more about the NOVA model, see the demonstration or discuss a specific problem? Send us an email.',
+          action: { label: 'Email Binean', subject: 'Binean - A conversation about NOVA', body: 'I am interested in:\nMy organization and role:\nProblem or question:\n' },
+          note: 'First conversations take place by email.',
+        },
+      ],
+    },
+
+    /* ------------------------------------------------------------ nova -- */
+    nova: {
+      seo: {
+        title: 'NOVA — Binean’s architecture model',
+        description: 'NOVA has four families: Nexus is the platform, Orbit the application backend, Vista the independent frontend, and Add-ons brings AI agents into work.',
+        social: 'Nexus, Orbit, Vista and Add-ons: four families in one model.',
+      },
+      blocks: [
+        {
+          type: 'hero',
+          eyebrow: 'NOVA model',
+          title: 'Four families, one model.',
+          accent: 'One responsibility each.',
+          lead: 'NOVA is Binean’s architecture model. It defines what belongs to the platform, what belongs to the application, what belongs to the interface and where AI agents take part.',
+          actions: [
+            { label: 'See the four families', to: '#nexus' },
+            { label: 'Frequently asked questions', to: '#faq' },
+          ],
+          figure: {
+            kind: 'layers',
+            label: 'Diagram of the NOVA layers: people work in Vista, with the Orbit application backend and the Nexus platform below; Add-ons brings AI agents into the same workflow.',
+            people: 'People',
+            agents: 'AI agents',
+            rows: [
+              { key: 'V', role: 'Independent frontend', chips: ['One workspace'] },
+              { key: 'O', role: 'Application backend', chips: ['Work management', 'Insurance core'] },
+              { key: 'N', role: 'Platform', chips: ['Data and screens', 'Workflows', 'Sign-in'] },
+            ],
+            side: { key: 'A', role: 'AI extensions', chips: ['AIRA'] },
+          },
+        },
+        {
+          type: 'family',
+          id: 'nexus',
+          key: 'N',
+          role: 'Platform',
+          title: 'The core that every application shares.',
+          lead: 'Nexus holds what every application needs, so that no application has to build it again.',
+          points: [
+            { title: 'One way to define data and screens', desc: 'Data types, forms and tables are defined once and read the same way by the backend and the interface.' },
+            { title: 'Multi-step workflows', desc: 'Work moves through each step with a clear state. A step that needs a person waits for the right one.' },
+            { title: 'One sign-in', desc: 'Binean ID grants access to every application. Passwords go only to Binean ID, never to an application.' },
+          ],
+          state: 'In development · current focus',
+          shot: {
+            shot: 'signin',
+            caption: 'Design preview of the Binean ID sign-in page.',
+            alt: 'Design preview of the Binean ID sign-in page with username and password fields.',
+          },
+        },
+        {
+          type: 'family',
+          id: 'orbit',
+          key: 'O',
+          tone: 'alt',
+          role: 'Application backend',
+          title: 'One backend per application, on a shared platform.',
+          lead: 'Orbit serves business functions to the interface and works with the organization’s existing systems.',
+          points: [
+            { title: 'Connects to existing systems', desc: 'A new application can use the programs and data already in service. Compatibility is assessed for each system.' },
+            { title: 'Returns data, results and screen definitions', desc: 'The backend states what needs to be shown. The interface renders it the same way every time.' },
+            { title: 'A clear boundary with the source business logic', desc: 'Permissions and business rules stay with the system responsible for them.' },
+          ],
+          state: 'In development · already serves the insurance demonstration',
+        },
+        {
+          type: 'family',
+          id: 'vista',
+          key: 'V',
+          role: 'Independent frontend',
+          title: 'One workspace for every application.',
+          lead: 'Vista is not tied to any one application. Users learn it once and find it again in every business function.',
+          points: [
+            { title: 'The same working frame', desc: 'The navigation bar, panes and tabs are the same in every application.' },
+            { title: 'Screens built from definitions', desc: 'Forms and data tables are built from definitions sent by the backend, using one set of components.' },
+            { title: 'Consistent formats', desc: 'Numbers, money and dates follow the same conventions on every screen.' },
+          ],
+          state: 'In development · shared by both applications',
+          shot: {
+            shot: 'thread',
+            caption: 'Design preview of the Vista working frame: navigation on the left, content in the middle, details on the right.',
+            alt: 'Design preview of the three-pane Vista working frame with a topic list, a conversation thread and a detail panel.',
+          },
+        },
+        {
+          type: 'family',
+          id: 'addons',
+          key: 'A',
+          tone: 'alt',
+          role: 'AI extensions',
+          title: 'AI agents are members of the team.',
+          lead: 'AIRA is the first NOVA extension. It brings AI agents into the same workflow as people, with clearly assigned positions and scope.',
+          points: [
+            { title: 'Work within an assigned scope', desc: 'Each AI member takes on work according to its position in the organization.' },
+            { title: 'Runs on the organization’s infrastructure', desc: 'AIRA is designed to run close to the organization’s source code and data.' },
+            { title: 'People keep the decisions', desc: 'People approve plans, answer questions and make the call when work is blocked.' },
+          ],
+          state: 'In development',
+        },
+        {
+          type: 'steps',
+          id: 'together',
+          eyebrow: 'Working together',
+          title: 'How a piece of work moves through NOVA.',
+          lead: 'The four families are separate but serve one flow.',
+          items: [
+            { title: 'The user works in Vista', desc: 'Every business function opens in the same workspace.' },
+            { title: 'The application backend processes it', desc: 'Orbit carries out the business function and calls existing systems when needed.' },
+            { title: 'The platform coordinates', desc: 'Nexus moves the work through each step and records the result.' },
+            { title: 'Work returns to the right person', desc: 'A step that needs a decision is assigned to a person or an AI agent within their scope.' },
+          ],
+        },
+        {
+          type: 'apps',
+          id: 'apps',
+          tone: 'alt',
+          eyebrow: 'Applications on NOVA',
+          title: 'The model is proven through applications.',
+          items: [
+            { tag: 'In development', name: 'Work management for teams of people and AI agents', desc: 'People and AI agents complete work together through one controlled process.', link: { label: 'View the design preview', to: 'home#applications' } },
+            { tag: 'Demonstration available', name: 'Insurance core modernization', desc: 'Extend the existing core system and migrate each business function when conditions are met.', link: { label: 'View the solution', to: 'insurance' } },
+          ],
+        },
+        {
+          type: 'faq',
+          id: 'faq',
+          eyebrow: 'Questions and answers',
+          title: 'Frequently asked questions.',
+          items: [
+            { q: 'Is NOVA a product or an architecture?', a: 'NOVA is an architecture model. The products are the applications built on it; the first two are introduced on the home page.' },
+            { q: 'Is NOVA only for insurance?', a: 'No. Insurance is the first application. The model is not tied to any industry.' },
+            { q: 'Do all four families have to be used together?', a: 'The four families are designed to be separate. The scope of adoption is set for each specific problem.' },
+            { q: 'What can AI agents decide on their own?', a: 'AI agents work within their assigned scope. People approve plans, answer questions and make the call when work is blocked.' },
+            { q: 'Can it be used today?', a: 'NOVA is in development and no product has been released commercially. The status of each part is listed on the home page.' },
+          ],
+        },
+        {
+          type: 'cta',
+          id: 'contact',
+          title: 'Talk about the NOVA model.',
+          lead: 'Share your problem. Together we will look at where the model fits and where it does not yet.',
+          action: { label: 'Email Binean', subject: 'Binean - A conversation about the NOVA model', body: 'I am interested in:\nMy organization and role:\nProblem or question:\n' },
+          note: 'First conversations take place by email.',
+        },
+      ],
+    },
+
+    /* ------------------------------------------------------- insurance -- */
+    insurance: {
+      seo: {
+        title: 'Insurance core modernization — Binean',
+        description: 'Keep live business functions and data, add new ways to connect and a new workspace, then migrate each insurance function when conditions are met.',
+        social: 'Keep running business functions in service. Migrate each one when conditions are met.',
+      },
+      blocks: [
+        {
+          type: 'hero',
+          eyebrow: 'Applications on NOVA · Insurance',
+          title: 'Modernize the insurance core system.',
+          accent: 'Step by step, under control.',
+          lead: 'Keep the business functions and data already in service. Add new ways to connect and a new workspace. Migrate each business function when conditions are met.',
+          actions: [
+            { label: 'Propose a business function assessment', to: '#contact' },
+            { label: 'See the approach', to: '#approach' },
+          ],
+          note: 'A demonstration runs on sample software. Readiness for a specific system is confirmed through an assessment.',
+          figure: {
+            kind: 'bridge',
+            label: 'Diagram of the approach: the existing core system stays as it is, Orbit connects to it and Vista brings business functions to users; current applications keep their familiar integration.',
+            core: { title: 'Existing core system', chips: ['Business functions', 'Data'], note: 'Stays as is' },
+            link: { key: 'O', role: 'Connect and coordinate' },
+            top: { key: 'V', role: 'New workspace' },
+            existing: { title: 'Current applications', note: 'Keep their familiar integration' },
+          },
+        },
+        {
+          type: 'features',
+          id: 'problem',
+          eyebrow: 'The challenge',
+          title: 'The core system needs to move forward. Its business value needs to be kept.',
+          lead: 'Renewing an insurance core system touches business functions, data and the way teams operate.',
+          items: [
+            { icon: 'vault', title: 'Accumulated value', desc: 'Years of business rules, data and operating experience cannot be rewritten in one pass.' },
+            { icon: 'plug', title: 'Connections already running', desc: 'A change in the core affects the interface and integrated systems. The scope of impact needs to be known in advance.' },
+            { icon: 'layout', title: 'An inconsistent experience', desc: 'Each business function has its own style of menus, forms and data tables, so users have to relearn again and again.' },
+          ],
+        },
+        {
+          type: 'features',
+          id: 'approach',
+          tone: 'alt',
+          eyebrow: 'Approach',
+          title: 'Extend first, migrate later.',
+          lead: 'The core system remains responsible for permissions and business rules. New parts are added alongside it, one layer at a time.',
+          items: [
+            { key: 'O', title: 'Connect to the existing core', desc: 'Orbit works with the current programs and data and coordinates the steps of a business function. Current applications keep their familiar integration.' },
+            { key: 'V', title: 'One workspace', desc: 'Vista brings business functions into one way of working: menus, tabs, forms and data tables. It can run in parallel with the current interface.' },
+            { icon: 'tool', title: 'Tools for development and operations teams', desc: 'Build programs, refresh environments and prepare test data with one set of tools.' },
+          ],
+        },
+        {
+          type: 'statement',
+          eyebrow: 'Operating principle',
+          title: 'A transaction with an unclear outcome is not silently resent.',
+          text: 'When the outcome of a transaction is unclear, the system stops and alerts the operations team to reconcile it. A timeout does not mean the transaction was rolled back.',
+        },
+        {
+          type: 'steps',
+          id: 'start',
+          tone: 'alt',
+          eyebrow: 'How to start',
+          title: 'Start with one business function.',
+          lead: 'Agree on what needs to be demonstrated and how to measure it before expanding.',
+          items: [
+            { title: 'Clarify the current state', desc: 'Choose one insurance business function, the core system and the connected applications; identify the priority problem.' },
+            { title: 'Fix the assessment scope', desc: 'Agree on the compatibility to preserve, test data, measurement method and acceptance criteria.' },
+            { title: 'Verify the results', desc: 'Compare business results, performance and operating effort with the current state over the same scope.' },
+            { title: 'Decide the next step', desc: 'Identify what can be deployed or needs further verification, with conditions and expected investment.' },
+          ],
+        },
+        {
+          type: 'faq',
+          id: 'faq',
+          eyebrow: 'Questions and answers',
+          title: 'What to clarify before you start.',
+          items: [
+            { q: 'Does the whole core system have to be replaced from the start?', a: 'No. You can start by having Orbit work with the existing programs and data, after a compatibility check. Each business function is migrated when conditions are met, with its own scope and testing.' },
+            { q: 'Does Vista replace the current interface right away?', a: 'It does not have to. You can start with one group of functions and run it in parallel with the current interface.' },
+            { q: 'What does the demonstration run on?', a: 'On Aster, the sample software that comes with it, so a complete flow can be viewed without touching a system in service. An assessment on a real system still requires a compatibility review and an agreed test scope.' },
+            { q: 'What does starting with one business function mean?', a: 'Choose a specific function, then agree on the current state, acceptance criteria and the connections to keep. The assessment results are the basis for deciding whether to expand or verify further.' },
+            { q: 'What needs to be prepared for an assessment?', a: 'A business function to assess, information about the core system and connected applications, the goals to reach and test data you are permitted to use. Costs, security and operating conditions are agreed before work starts.' },
+          ],
+        },
+        {
+          type: 'cta',
+          id: 'contact',
+          title: 'Choose one insurance business function to start with.',
+          lead: 'Share the core system you use, the applications that need to stay connected and the goals to reach. Binean will work with you to define the assessment scope.',
+          action: { label: 'Propose a business function assessment', subject: 'Binean - Assessment of an insurance business function', body: 'Insurance business function to assess:\nExisting core system:\nApplications or channels that need to stay connected:\nImprovement goals:\nContact details:\n' },
+          note: 'First conversations take place by email. The assessment scope and conditions are confirmed before work begins.',
+        },
+      ],
+    },
   },
 };

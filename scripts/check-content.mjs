@@ -1,38 +1,35 @@
 /**
- * So cấu trúc hai bản ngôn ngữ.
+ * So cấu trúc hai bản ngôn ngữ và kiểm mọi liên kết trong nội dung.
  *
  *   node scripts/check-content.mjs
  *
  * Vì sao cần: sửa vi.mjs mà quên en.mjs thì trang VẪN build được và VẪN deploy
- * được — chỉ có nội dung là lệch, và không ai thấy cho tới khi khách hàng mở
- * bản tiếng Anh. Script này biến lỗi âm thầm đó thành lỗi build.
+ * được, chỉ có nội dung là lệch, và không ai thấy cho tới khi có người mở bản
+ * tiếng Anh. Script này biến lỗi âm thầm đó thành lỗi build.
  *
  * So hình dạng, không so chữ: cùng tập khoá ở mọi tầng, cùng độ dài mảng, cùng
- * kiểu dữ liệu. Riêng những trường không được dịch (href, id, key, màu, icon)
- * thì so cả giá trị.
+ * kiểu dữ liệu. Những trường mang ý nghĩa kỹ thuật thì so cả giá trị.
  */
 import vi from '../content/vi.mjs';
 import en from '../content/en.mjs';
+import { families, routes, shots } from '../content/shared.mjs';
 
-/* Trường mang ý nghĩa kỹ thuật, hai ngôn ngữ phải giống hệt nhau. href KHÔNG
-   nằm ở đây: anchor được bản địa hoá theo từng trang (#van-de và #problem), và
-   tiêu đề email cũng viết theo ngôn ngữ. Tính đúng đắn của href được kiểm bằng
-   phép kiểm anchor ở cuối file. */
-const IDENTICAL = new Set(['key', 'color', 'ring', 'icon', 'num', 'name']);
-/** Trường đương nhiên khác nhau giữa hai ngôn ngữ. */
-const SKIP = new Set(['locale', 'seo', 'id', 'nav']);
+/** Trường kỹ thuật: hai ngôn ngữ phải giống hệt nhau. */
+const IDENTICAL = new Set(['type', 'id', 'key', 'icon', 'shot', 'kind', 'tone', 'to']);
+/** Giới hạn độ dài để công cụ tìm kiếm không cắt cụt. */
+const LIMITS = { title: 60, description: 155 };
 
 const problems = [];
 
-const walk = (a, b, path = '') => {
-  const at = Array.isArray(a) ? 'array' : a === null ? 'null' : typeof a;
-  const bt = Array.isArray(b) ? 'array' : b === null ? 'null' : typeof b;
+const kindOf = (value) => (Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value);
 
+const walk = (a, b, path) => {
+  const at = kindOf(a);
+  const bt = kindOf(b);
   if (at !== bt) {
     problems.push(`${path}: vi là ${at}, en là ${bt}`);
     return;
   }
-
   if (at === 'array') {
     if (a.length !== b.length) {
       problems.push(`${path}: vi có ${a.length} phần tử, en có ${b.length}`);
@@ -41,119 +38,92 @@ const walk = (a, b, path = '') => {
     a.forEach((item, i) => walk(item, b[i], `${path}[${i}]`));
     return;
   }
-
   if (at !== 'object') return;
 
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
-  for (const key of keys) {
-    if (!path && SKIP.has(key)) continue;
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
     const next = path ? `${path}.${key}` : key;
-
     if (!(key in a)) {
       problems.push(`${next}: chỉ có ở en`);
-      continue;
-    }
-    if (!(key in b)) {
+    } else if (!(key in b)) {
       problems.push(`${next}: chỉ có ở vi`);
-      continue;
-    }
-    if (IDENTICAL.has(key) && a[key] !== b[key]) {
+    } else if (IDENTICAL.has(key) && kindOf(a[key]) === 'string' && a[key] !== b[key]) {
       problems.push(`${next}: phải giống nhau nhưng vi="${a[key]}" còn en="${b[key]}"`);
-      continue;
+    } else {
+      walk(a[key], b[key], next);
     }
-    walk(a[key], b[key], next);
   }
 };
 
-walk(vi, en);
+/* `locale` đương nhiên khác nhau giữa hai ngôn ngữ. */
+const { locale: viLocale, ...viRest } = vi;
+const { locale: enLocale, ...enRest } = en;
+walk(viRest, enRest, '');
 
-/* Mọi anchor trong trang — nav, nút hero, link footer — phải trỏ tới một id có
-   thật của chính bản ngôn ngữ đó. Đây mới là phép kiểm đúng cho href, thay vì
-   đòi hai ngôn ngữ dùng chung một chuỗi. */
-const collectAnchors = (value, path, out) => {
+/** Gom mọi giá trị của một khoá trong một cây nội dung. */
+const collect = (value, name, out = []) => {
   if (Array.isArray(value)) {
-    value.forEach((item, i) => collectAnchors(item, `${path}[${i}]`, out));
+    value.forEach((item) => collect(item, name, out));
   } else if (value && typeof value === 'object') {
     for (const [key, child] of Object.entries(value)) {
-      if (key === 'href' && typeof child === 'string' && child.startsWith('#')) {
-        out.push({ path, anchor: child.slice(1) });
-      } else {
-        collectAnchors(child, path ? `${path}.${key}` : key, out);
-      }
+      if (key === name && typeof child === 'string') out.push(child);
+      else collect(child, name, out);
     }
   }
-};
-
-/* Mỗi trang có không gian id riêng, nên anchor phải được kiểm theo đúng trang
-   chứa nó. */
-const pageIds = {
-  home: (c) =>
-    ['problem', 'ecosystem', 'strategy', 'benefits', 'cta']
-      .map((section) => c[section]?.id)
-      .filter(Boolean),
-  echelon: (c) =>
-    [
-      ...(c.echelonPage?.sections || []).map((s) => s.id),
-      c.echelonPage?.fit?.id,
-      c.echelonPage?.status?.id,
-    ].filter(Boolean),
-  eva: (c) =>
-    ['problem', 'model', 'value', 'applications', 'benova', 'cta']
-      .map((section) => c.evaPage?.[section]?.id)
-      .filter(Boolean),
-  nexus: (c) =>
-    ['placement', 'capabilities', 'flows', 'architecture', 'developer', 'status', 'cta']
-      .map((section) => c.nexusPage?.[section]?.id)
-      .filter(Boolean),
-  orbit: (c) =>
-    ['hybrid', 'journey', 'example', 'agent', 'status', 'cta']
-      .map((section) => c.orbitPage?.[section]?.id)
-      .filter(Boolean),
-  model: (c) =>
-    ['architecture', 'axis', 'families', 'value', 'adoption', 'readiness', 'cta']
-      .map((section) => c.modelPage?.[section]?.id)
-      .filter(Boolean),
+  return out;
 };
 
 for (const [code, content] of [
   ['vi', vi],
   ['en', en],
 ]) {
-  const { modelPage, echelonPage, evaPage, nexusPage, orbitPage, ...home } = content;
+  /* Mỗi trang có không gian id riêng. Trang NOVA còn mang id của bốn nhóm. */
+  const idsOf = Object.fromEntries(
+    Object.entries(content.pages).map(([name, page]) => [name, new Set(collect(page.blocks, 'id'))])
+  );
 
-  for (const [page, tree, requireUsed] of [
-    ['home', home, true],
-    ['echelon', { echelonPage }, false],
-    ['eva', { evaPage }, true],
-    ['nexus', { nexusPage }, false],
-    ['orbit', { orbitPage }, false],
-    ['model', { modelPage }, false],
-  ]) {
-    const ids = new Set(pageIds[page](content));
-    const anchors = [];
-    collectAnchors(tree, '', anchors);
+  for (const page of Object.keys(routes)) {
+    if (!content.pages[page]) problems.push(`${code}: thiếu trang "${page}"`);
+  }
+  for (const family of Object.values(families)) {
+    if (!idsOf.nova?.has(family.anchor)) problems.push(`${code}/nova: thiếu mục #${family.anchor}`);
+  }
 
-    for (const { path, anchor } of anchors) {
-      if (!ids.has(anchor)) {
-        problems.push(`${code}/${page}: ${path} trỏ tới #${anchor} không tồn tại`);
+  const check = (to, where, currentPage) => {
+    const [target, hash] = to.startsWith('#') ? [currentPage, to.slice(1)] : to.split('#');
+    if (!target) {
+      problems.push(`${code}/${where}: "${to}" chỉ dùng được bên trong một trang`);
+    } else if (!(target in routes)) {
+      problems.push(`${code}/${where}: "${to}" trỏ tới trang không có`);
+    } else if (hash && !idsOf[target]?.has(hash)) {
+      problems.push(`${code}/${where}: "${to}" trỏ tới mục #${hash} không tồn tại`);
+    }
+  };
+
+  for (const [name, page] of Object.entries(content.pages)) {
+    for (const to of collect(page.blocks, 'to')) check(to, name, name);
+    for (const shot of collect(page.blocks, 'shot')) {
+      if (!(shot in shots)) problems.push(`${code}/${name}: không có ảnh "${shot}"`);
+    }
+    if (!idsOf[name].has('contact')) problems.push(`${code}/${name}: thiếu khối liên hệ #contact`);
+    for (const [field, limit] of Object.entries(LIMITS)) {
+      const length = page.seo?.[field]?.length ?? 0;
+      if (!length || length > limit) {
+        problems.push(`${code}/${name}: seo.${field} dài ${length} ký tự, cần từ 1 đến ${limit}`);
       }
     }
+  }
 
-    /* Echelon cố ý không liệt kê hết mọi section trong nav. */
-    if (requireUsed) {
-      const used = new Set(anchors.map((a) => a.anchor));
-      for (const id of ids) {
-        if (!used.has(id)) problems.push(`${code}/${page}: section #${id} không có link nào trỏ tới`);
-      }
-    }
+  /* Menu và footer xuất hiện trên mọi trang nên không được dùng `#mục` trần. */
+  for (const to of [...collect(content.nav, 'to'), ...collect(content.footer, 'to')]) {
+    check(to, 'nav/footer', '');
   }
 }
 
 if (problems.length) {
-  console.error('✗ Hai bản ngôn ngữ lệch nhau:\n');
-  for (const p of problems) console.error(`  · ${p}`);
-  console.error(`\n${problems.length} vấn đề. Sửa content/vi.mjs hoặc content/en.mjs cho khớp.`);
+  console.error('✗ Nội dung chưa khớp:\n');
+  for (const problem of problems) console.error(`  · ${problem}`);
+  console.error(`\n${problems.length} vấn đề. Sửa content/vi.mjs hoặc content/en.mjs.`);
   process.exit(1);
 }
 
-console.log('✓ vi và en khớp cấu trúc');
+console.log('✓ vi và en khớp cấu trúc, mọi liên kết trong nội dung đều có đích');

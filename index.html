@@ -1,562 +1,347 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BENOVA — NOVA: Hiện đại hóa hệ thống lõi bảo hiểm</title>
-  <meta name="description" content="NOVA gồm bốn nhóm giải pháp Nexus, Orbit, Vista và Add-ons. Bắt đầu từ một nghiệp vụ bảo hiểm, đánh giá trong phạm vi đã thống nhất rồi quyết định bước tiếp theo." />
-  <meta name="keywords" content="BENOVA, NOVA, hiện đại hóa hệ thống lõi bảo hiểm, Nexus, Orbit, Vista, Add-ons, Aster, Binean" />
-  <meta name="theme-color" content="#0A192F" />
-  <link rel="canonical" href="https://binean.com/" />
-  <link rel="alternate" hreflang="vi" href="https://binean.com/" />
-  <link rel="alternate" hreflang="en" href="https://binean.com/en/" />
-  <link rel="alternate" hreflang="x-default" href="https://binean.com/" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binean — NOVA, kiến trúc cho phần mềm nghiệp vụ</title>
+  <meta name="description" content="Binean phát triển NOVA, mô hình kiến trúc tách phần mềm nghiệp vụ thành bốn nhóm độc lập: nền tảng, backend ứng dụng, giao diện và phần mở rộng AI.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a121e">
+  <link rel="canonical" href="https://binean.com/">
+  <link rel="alternate" hreflang="vi" href="https://binean.com/">
+  <link rel="alternate" hreflang="en" href="https://binean.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://binean.com/">
 
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="BENOVA" />
-  <meta property="og:title" content="BENOVA — NOVA: Hiện đại hóa hệ thống lõi bảo hiểm" />
-  <meta property="og:description" content="NOVA gồm bốn nhóm giải pháp Nexus, Orbit, Vista và Add-ons. Bắt đầu từ một nghiệp vụ bảo hiểm, đánh giá trong phạm vi đã thống nhất rồi quyết định bước tiếp theo." />
-  <meta property="og:url" content="https://binean.com/" />
-  <meta property="og:image" content="https://binean.com/assets/images/og-benova-vi.png" />
-  <meta property="og:locale" content="vi" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="BENOVA — NOVA: Hiện đại hóa hệ thống lõi bảo hiểm" />
-  <meta name="twitter:description" content="NOVA gồm bốn nhóm giải pháp Nexus, Orbit, Vista và Add-ons. Bắt đầu từ một nghiệp vụ bảo hiểm, đánh giá trong phạm vi đã thống nhất rồi quyết định bước tiếp theo." />
-  <meta name="twitter:image" content="https://binean.com/assets/images/og-benova-vi.png" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Binean">
+  <meta property="og:title" content="Binean — NOVA, kiến trúc cho phần mềm nghiệp vụ">
+  <meta property="og:description" content="Binean phát triển NOVA, mô hình kiến trúc tách phần mềm nghiệp vụ thành bốn nhóm độc lập: nền tảng, backend ứng dụng, giao diện và phần mở rộng AI.">
+  <meta property="og:url" content="https://binean.com/">
+  <meta property="og:image" content="https://binean.com/assets/images/og-binean-vi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Binean: Kiến trúc cho phần mềm nghiệp vụ. Rõ từng lớp. Kiểm soát từng bước.">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Binean — NOVA, kiến trúc cho phần mềm nghiệp vụ">
+  <meta name="twitter:description" content="Binean phát triển NOVA, mô hình kiến trúc tách phần mềm nghiệp vụ thành bốn nhóm độc lập: nền tảng, backend ứng dụng, giao diện và phần mở rộng AI.">
+  <meta name="twitter:image" content="https://binean.com/assets/images/og-binean-vi.png">
 
-  <link rel="icon" href="assets/images/favicon.ico" sizes="any" />
-  <link rel="apple-touch-icon" href="assets/images/binean.svg" />
-  <!-- Font tự host: trang không gọi ra máy chủ ngoài nào. Nạp trước hai file
-       chắc chắn cần để chữ không nhảy font giữa chừng. -->
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-vietnamese.woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/fonts.css?v=39eccc4f5cac" />
-  <link rel="stylesheet" href="assets/css/style.css?v=facdf7d3e29e" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BENOVA","applicationCategory":"BusinessApplication","description":"NOVA gồm bốn nhóm giải pháp Nexus, Orbit, Vista và Add-ons. Bắt đầu từ một nghiệp vụ bảo hiểm, đánh giá trong phạm vi đã thống nhất rồi quyết định bước tiếp theo.","url":"https://binean.com/","publisher":{"@type":"Organization","name":"BENOVA","email":"binean.enova@gmail.com"}}</script>
+  <link rel="icon" href="/assets/images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/images/binean.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-vietnamese.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=39eccc4f5cac">
+  <link rel="stylesheet" href="/assets/css/style.css?v=e549131ebbd1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://binean.com/#organization","name":"Binean","url":"https://binean.com/","logo":"https://binean.com/assets/images/binean-512.png"},{"@type":"WebSite","@id":"https://binean.com/#website","url":"https://binean.com/","name":"Binean","publisher":{"@id":"https://binean.com/#organization"},"inLanguage":["vi","en"]},{"@type":"WebPage","@id":"https://binean.com/#webpage","url":"https://binean.com/","name":"Binean — NOVA, kiến trúc cho phần mềm nghiệp vụ","description":"Binean phát triển NOVA, mô hình kiến trúc tách phần mềm nghiệp vụ thành bốn nhóm độc lập: nền tảng, backend ứng dụng, giao diện và phần mở rộng AI.","inLanguage":"vi","isPartOf":{"@id":"https://binean.com/#website"},"about":{"@id":"https://binean.com/#organization"}}]}</script>
   <script>
-    // Áp dụng theme trước khi paint để tránh nhấp nháy màu.
     (function () {
-      var theme = null;
+      var root = document.documentElement;
+      root.classList.add('js');
       try {
-        theme = localStorage.getItem('benova-theme');
+        var theme = localStorage.getItem('binean-theme');
+        if (theme !== 'light' && theme !== 'dark') return;
+        root.setAttribute('data-theme', theme);
+        var color = theme === 'light' ? '#ffffff' : '#0a121e';
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
       } catch (e) {}
-      if (!theme && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
-      if (theme) document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
 </head>
-<body class="home-page">
-  <div class="site-notice" role="status">
-    <div class="shell notice-inner">
-      <span class="notice-dot" aria-hidden="true"></span>
-      <p>NOVA đang hoàn thiện trọng tâm tích hợp Orbit–Vista. Trao đổi cùng Binean để xác định phạm vi đánh giá phù hợp.</p>
-      <a href="mailto:binean.enova@gmail.com?subject=BENOVA%20-%20Lien%20he">Trao đổi phạm vi</a>
-    </div>
-  </div>
-  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
-  <header class="site-header" id="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="BENOVA">
-        <span class="brand-mark" aria-hidden="true">
-          <img class="logo-dark" src="assets/images/binean-dark.svg" alt="" width="60" height="60" />
-          <img class="logo-light" src="assets/images/binean.svg" alt="" width="60" height="60" />
-        </span>
-        <span class="brand-name">BENOVA</span>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
-        <ul>
-          <li><a href="#van-de">Bài toán</a></li>
-          <li><a href="#loi-ich">Giá trị</a></li>
-          <li><a href="#kien-truc">Mô hình</a></li>
-          <li><a href="#trien-khai">Cách bắt đầu</a></li>
-          <li><a href="nova/">Mô hình NOVA</a></li>
-          <li><a href="#lien-he">Liên hệ</a></li>
+<body>
+  <a class="skip" href="#main">Bỏ qua điều hướng</a>
+  <header class="hdr" id="site-header">
+    <div class="wrap hdr__in">
+      <a class="brand" href="/" aria-label="Binean, về trang chủ"><svg class="mark" width="30" height="30" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="30" fill="#0d9488"/><path fill="#fff" transform="translate(10.3 49.6) scale(.6)" d="M42.87-49.32Q42.87-55.03 40.41-57.57Q37.94-60.11 32.28-60.11L25.49-60.11L25.49-37.30L32.67-37.30Q37.89-37.30 40.38-40.04Q42.87-42.77 42.87-49.32M47.80-19.09Q47.80-25.59 44.56-28.76Q41.31-31.93 33.94-31.93L25.49-31.93L25.49-5.37Q32.52-5.08 36.57-5.08Q42.29-5.08 45.04-8.54Q47.80-12.01 47.80-19.09M14.45 0L1.66 0L1.66-3.56L10.11-4.88L10.11-60.64L1.66-61.91L1.66-65.48L33.45-65.48Q46.48-65.48 52.69-61.99Q58.89-58.50 58.89-50.68Q58.89-44.82 55.22-40.58Q51.56-36.33 45.41-35.01Q54.54-34.08 59.23-30.05Q63.92-26.03 63.92-19.09Q63.92-9.57 56.88-4.64Q49.85 0.29 36.72 0.29"/></svg><span class="brand__name">Binean</span></a>
+      <button class="hdr__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-label-open="Mở menu" data-label-close="Đóng menu">
+        <span class="hdr__toggle-open"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></span><span class="hdr__toggle-close"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav__list">
+          <li><a href="/nova/">Mô hình NOVA</a></li>
+          <li><a href="#applications">Ứng dụng</a></li>
+          <li><a href="/insurance/">Lõi bảo hiểm</a></li>
+          <li><a href="#status">Hiện trạng</a></li>
         </ul>
+        <div class="nav__tools">
+          <div class="lang" role="group" aria-label="Chọn ngôn ngữ">
+            <a href="/" lang="vi" hreflang="vi" title="Tiếng Việt" aria-current="true">VI</a>
+            <a href="/en/" lang="en" hreflang="en" title="English">EN</a>
+          </div>
+          <button class="iconbtn" id="theme-toggle" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+            <span class="theme-light"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></span><span class="theme-dark"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1 1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/></svg></span>
+          </button>
+          <a class="btn btn--primary btn--sm" href="#contact">Liên hệ</a>
+        </div>
       </nav>
-
-      <div class="header-actions">
-        <nav class="lang-switch" aria-label="Chọn ngôn ngữ">
-          <a
-            href="./"
-            lang="vi"
-            hreflang="vi"
-            title="Tiếng Việt"
-            aria-current="page"
-          >VI</a>
-          <a
-            href="en/"
-            lang="en"
-            hreflang="en"
-            title="English"
-          >EN</a>
-        </nav>
-        <button
-          class="theme-toggle"
-          id="theme-toggle"
-          type="button"
-          aria-label="Đổi giao diện sáng/tối"
-          title="Đổi giao diện sáng/tối"
-        >
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.5" />
-            <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1" />
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
-          </svg>
-        </button>
-        <a class="btn btn-primary btn-sm header-cta" href="#lien-he">Đánh giá cùng NOVA</a>
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Mở menu"
-          data-label-open="Mở menu"
-          data-label-close="Đóng menu"
-        >
-          <span></span><span></span><span></span>
-        </button>
-      </div>
     </div>
   </header>
-
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-grid-lines" aria-hidden="true"></div>
-      <div class="shell hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow reveal">NOVA · Hiện đại hóa hệ thống lõi bảo hiểm</p>
-          <h1 class="hero-title reveal">
-            <span>Hiện đại hóa hệ thống lõi bảo hiểm.</span>
-            <span class="grad">Từng bước, có kiểm soát.</span>
-          </h1>
-          <p class="hero-sub reveal">NOVA kết hợp bốn nhóm giải pháp — Nexus, Orbit, Vista và Add-ons — để doanh nghiệp bắt đầu từ một nghiệp vụ bảo hiểm cụ thể, đánh giá trong phạm vi đã thống nhất rồi quyết định bước tiếp theo.</p>
-          <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#lien-he">Đánh giá một nghiệp vụ bảo hiểm</a>
-            <a class="btn btn-ghost" href="#kien-truc">Khám phá mô hình</a>
+    <section class="hero hero--orbit">
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <p class="eyebrow">Binean · Mô hình kiến trúc NOVA</p>
+          <h1>Kiến trúc cho phần mềm nghiệp vụ. <span class="hero__accent">Rõ từng lớp. Kiểm soát từng bước.</span></h1>
+          <p class="hero__lead">NOVA tách phần mềm nghiệp vụ thành bốn nhóm độc lập: nền tảng, backend ứng dụng, giao diện và phần mở rộng AI. Mỗi nhóm được thiết kế để thay đổi theo nhịp riêng, không kéo theo cả hệ thống.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="/nova/">Xem mô hình NOVA<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost" href="#applications">Xem ứng dụng đang xây</a>
           </div>
-          <p class="hero-note reveal">Trọng tâm đầu tiên là tích hợp Orbit–Vista. Mức sẵn sàng được xác nhận theo từng năng lực và môi trường triển khai.</p>
+          <p class="hero__note">NOVA đang được phát triển. Hiện trạng từng phần được ghi rõ ở cuối trang.</p>
         </div>
-
-        <div class="hero-visual reveal" aria-hidden="true">
-          <div class="orbit-stage">
-            <div class="starfield">
-            <i style="--x:88.71%; --y:63.11%; --s:1.99px; --tw:6.18s; --td:3.94s"></i>
-            <i style="--x:12.67%; --y:58.41%; --s:1.20px; --tw:5.97s; --td:4.51s"></i>
-            <i style="--x:70.50%; --y:98.91%; --s:1.26px; --tw:4.40s; --td:3.26s"></i>
-            <i style="--x:21.29%; --y:17.19%; --s:1.82px; --tw:6.23s; --td:4.31s"></i>
-            <i style="--x:13.15%; --y:42.65%; --s:1.10px; --tw:4.60s; --td:3.81s"></i>
-            <i style="--x:24.48%; --y:64.98%; --s:1.94px; --tw:6.36s; --td:1.11s"></i>
-            <i style="--x:7.85%; --y:52.69%; --s:0.83px; --tw:6.80s; --td:2.41s"></i>
-            <i style="--x:27.61%; --y:9.70%; --s:2.10px; --tw:3.96s; --td:4.42s"></i>
-            <i style="--x:23.54%; --y:0.65%; --s:1.00px; --tw:3.51s; --td:1.87s"></i>
-            <i style="--x:96.36%; --y:44.43%; --s:1.21px; --tw:6.44s; --td:2.05s"></i>
-            <i style="--x:55.90%; --y:54.55%; --s:1.90px; --tw:3.39s; --td:4.37s"></i>
-            <i style="--x:48.76%; --y:1.84%; --s:1.26px; --tw:5.82s; --td:4.19s"></i>
-            <i style="--x:48.03%; --y:58.37%; --s:2.07px; --tw:3.99s; --td:1.99s"></i>
-            <i style="--x:7.02%; --y:46.28%; --s:0.82px; --tw:5.48s; --td:4.08s"></i>
-            <i style="--x:87.45%; --y:25.13%; --s:1.15px; --tw:4.23s; --td:1.42s"></i>
-            <i style="--x:31.40%; --y:50.24%; --s:2.17px; --tw:3.87s; --td:4.72s"></i>
-            <i style="--x:13.82%; --y:40.67%; --s:1.63px; --tw:4.76s; --td:3.68s"></i>
-            <i style="--x:56.74%; --y:13.11%; --s:1.92px; --tw:6.84s; --td:1.93s"></i>
-            <i style="--x:8.85%; --y:96.97%; --s:1.97px; --tw:5.23s; --td:4.29s"></i>
-            <i style="--x:61.88%; --y:4.03%; --s:2.28px; --tw:6.68s; --td:3.57s"></i>
-            <i style="--x:43.75%; --y:83.29%; --s:2.30px; --tw:4.52s; --td:1.88s"></i>
-            <i style="--x:10.21%; --y:40.62%; --s:1.75px; --tw:3.35s; --td:0.58s"></i>
-            <i style="--x:4.73%; --y:65.79%; --s:1.74px; --tw:6.50s; --td:0.94s"></i>
-            <i style="--x:74.42%; --y:56.79%; --s:1.03px; --tw:6.68s; --td:3.09s"></i>
-            <i style="--x:41.09%; --y:41.87%; --s:1.28px; --tw:6.01s; --td:1.47s"></i>
-            <i style="--x:13.73%; --y:49.20%; --s:1.90px; --tw:5.10s; --td:2.24s"></i>
-            <i style="--x:20.43%; --y:37.40%; --s:0.90px; --tw:5.70s; --td:0.92s"></i>
-            <i style="--x:14.92%; --y:52.94%; --s:0.95px; --tw:6.57s; --td:1.80s"></i>
-            <i style="--x:75.81%; --y:19.01%; --s:2.34px; --tw:5.84s; --td:4.98s"></i>
-            <i style="--x:18.89%; --y:3.83%; --s:2.20px; --tw:4.64s; --td:2.66s"></i>
-            <i style="--x:39.46%; --y:63.03%; --s:2.22px; --tw:5.94s; --td:4.46s"></i>
-            <i style="--x:84.84%; --y:25.25%; --s:2.38px; --tw:5.49s; --td:0.09s"></i>
-            <i style="--x:59.78%; --y:85.00%; --s:2.36px; --tw:5.17s; --td:0.35s"></i>
-            <i style="--x:25.85%; --y:92.25%; --s:1.73px; --tw:3.73s; --td:3.24s"></i>
-            <i style="--x:99.93%; --y:47.37%; --s:1.21px; --tw:4.16s; --td:0.12s"></i>
-            <i style="--x:32.32%; --y:82.39%; --s:0.95px; --tw:6.52s; --td:2.33s"></i>
-            <i style="--x:29.06%; --y:15.71%; --s:1.12px; --tw:4.34s; --td:0.87s"></i>
-            <i style="--x:0.58%; --y:76.94%; --s:1.00px; --tw:3.77s; --td:1.95s"></i>
-            <i style="--x:44.23%; --y:88.21%; --s:0.88px; --tw:4.04s; --td:1.18s"></i>
-            <i style="--x:23.02%; --y:81.07%; --s:1.82px; --tw:3.18s; --td:2.40s"></i>
-            <i style="--x:78.99%; --y:68.54%; --s:2.23px; --tw:6.53s; --td:4.86s"></i>
-            <i style="--x:6.31%; --y:37.43%; --s:1.09px; --tw:6.40s; --td:2.23s"></i>
-            </div>
-            <div class="orbit-corona"></div>
-            <div class="orbit-flare"></div>
-            <div class="orbit-scene">
-              <div class="orbit-core">
-                <span class="core-name">B</span>
-              </div>
-              <ul class="orbit-sats">
-            <li
-              class="sat-plane"
-              style="--rf:0.2800; --node:-26deg; --incl:-9deg; --dur:19s; --delay:0.00s; --static-a:0.00deg; --c:#fbbf24; --ps:1"
-            >
-              <span class="sat">
-                <span class="sat-pos">
-                  <span class="sat-chip">
-                    <span
-                      class="sat-body"
-                      title="Nexus — Công cụ phát triển và vận hành"
-                    >
-                      <span class="sat-key">N</span>
-                    </span>
-                  </span>
-                </span>
-              </span>
-            </li>
-            <li
-              class="sat-plane"
-              style="--rf:0.3533; --node:12deg; --incl:6deg; --dur:27s; --delay:-10.31s; --static-a:137.51deg; --c:#a78bfa; --ps:1.2"
-            >
-              <span class="sat">
-                <span class="sat-pos">
-                  <span class="sat-chip">
-                    <span
-                      class="sat-body sat-ringed"
-                      title="Orbit — Kết nối và điều phối năng lực hiện có"
-                    >
-                      <span class="sat-key">O</span>
-                    </span>
-                  </span>
-                </span>
-              </span>
-            </li>
-            <li
-              class="sat-plane"
-              style="--rf:0.4267; --node:-7deg; --incl:-3deg; --dur:36s; --delay:-27.50s; --static-a:275.02deg; --c:var(--vista); --ps:1.14"
-            >
-              <span class="sat">
-                <span class="sat-pos">
-                  <span class="sat-chip">
-                    <span
-                      class="sat-body"
-                      title="Vista — Không gian làm việc thống nhất"
-                    >
-                      <span class="sat-key">V</span>
-                    </span>
-                  </span>
-                </span>
-              </span>
-            </li>
-            <li
-              class="sat-plane"
-              style="--rf:0.5000; --node:31deg; --incl:11deg; --dur:45s; --delay:-6.57s; --static-a:52.52deg; --c:#2dd4bf; --ps:0.94"
-            >
-              <span class="sat">
-                <span class="sat-pos">
-                  <span class="sat-chip">
-                    <span
-                      class="sat-body"
-                      title="Add-ons — Năng lực bổ sung và định hướng"
-                    >
-                      <span class="sat-key">A</span>
-                    </span>
-                  </span>
-                </span>
-              </span>
-            </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="shell hero-principles">
-        <div class="hero-principle">
-          <span class="principle-index" aria-hidden="true">01</span>
-          <div><h2>Giữ giá trị đã tích lũy</h2><p>Khai thác nghiệp vụ và dữ liệu đang vận hành thay vì thay thế toàn bộ.</p></div>
-        </div>
-        <div class="hero-principle">
-          <span class="principle-index" aria-hidden="true">02</span>
-          <div><h2>Kết nối theo cách hiện có</h2><p>Bổ sung cách kết nối hiện đại, hạn chế thay đổi sâu trong lõi.</p></div>
-        </div>
-        <div class="hero-principle">
-          <span class="principle-index" aria-hidden="true">03</span>
-          <div><h2>Kiểm soát giao dịch rõ ràng</h2><p>Giao dịch chưa rõ kết quả được báo để đối soát thay vì tự gửi lại.</p></div>
+        <div class="hero__figure">
+        <svg class="orbit" viewBox="0 0 520 470" role="img" aria-label="Sơ đồ NOVA: Binean ở giữa, bốn nhóm Nexus, Orbit, Vista và Add-ons quay quanh.">
+      <defs>
+        <radialGradient id="orbit-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#0d9488" stop-opacity=".24"/>
+          <stop offset="1" stop-color="#0d9488" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="260" cy="232" r="170" fill="url(#orbit-glow)"/>
+      <ellipse class="orbit__ring orbit__ring--faint" cx="260" cy="232" rx="256" ry="170" transform="rotate(-12 260 232)"/>
+      <ellipse class="orbit__ring" cx="260" cy="232" rx="236" ry="150" transform="rotate(-12 260 232)"/>
+      <ellipse class="orbit__ring" cx="260" cy="232" rx="150" ry="92" transform="rotate(-12 260 232)"/>
+      <circle class="orbit__speck" cx="492.8" cy="198.5" r="2.4"/><circle class="orbit__speck" cx="338.5" cy="365.3" r="2.4"/><circle class="orbit__speck" cx="29.5" cy="238.7" r="2.4"/><circle class="orbit__speck" cx="197" cy="93.5" r="2.4"/><circle class="orbit__speck" cx="360.1" cy="150.3" r="2.4"/><circle class="orbit__speck" cx="222.8" cy="327.1" r="2.4"/><circle class="orbit__speck" cx="121.5" cy="217.3" r="2.4"/>
+      <circle class="orbit__core-ring" cx="260" cy="232" r="60"/>
+      <circle cx="260" cy="232" r="48" fill="#0d9488"/>
+      <path fill="#fff" transform="translate(228.5 263.3) scale(.96)" d="M42.87-49.32Q42.87-55.03 40.41-57.57Q37.94-60.11 32.28-60.11L25.49-60.11L25.49-37.30L32.67-37.30Q37.89-37.30 40.38-40.04Q42.87-42.77 42.87-49.32M47.80-19.09Q47.80-25.59 44.56-28.76Q41.31-31.93 33.94-31.93L25.49-31.93L25.49-5.37Q32.52-5.08 36.57-5.08Q42.29-5.08 45.04-8.54Q47.80-12.01 47.80-19.09M14.45 0L1.66 0L1.66-3.56L10.11-4.88L10.11-60.64L1.66-61.91L1.66-65.48L33.45-65.48Q46.48-65.48 52.69-61.99Q58.89-58.50 58.89-50.68Q58.89-44.82 55.22-40.58Q51.56-36.33 45.41-35.01Q54.54-34.08 59.23-30.05Q63.92-26.03 63.92-19.09Q63.92-9.57 56.88-4.64Q49.85 0.29 36.72 0.29"/>
+      <g class="orbit__node orbit__node--n">
+        <circle class="orbit__halo" cx="377.5" cy="86.2" r="30"/>
+        <circle class="orbit__planet" cx="377.5" cy="86.2" r="21"/>
+        <text class="orbit__letter" x="377.5" y="92.2" text-anchor="middle">N</text>
+        <text class="orbit__name" x="377.5" y="133.2" text-anchor="middle">Nexus</text>
+        <text class="orbit__role" x="377.5" y="152.2" text-anchor="middle">Nền tảng</text>
+      </g>
+      <g class="orbit__node orbit__node--o">
+        <circle class="orbit__halo" cx="97.3" cy="361" r="30"/>
+        <circle class="orbit__planet" cx="97.3" cy="361" r="21"/>
+        <text class="orbit__letter" x="97.3" y="367" text-anchor="middle">O</text>
+        <text class="orbit__name" x="97.3" y="408" text-anchor="middle">Orbit</text>
+        <text class="orbit__role" x="97.3" y="427" text-anchor="middle">Backend ứng dụng</text>
+      </g>
+      <g class="orbit__node orbit__node--v">
+        <circle class="orbit__halo" cx="132.6" cy="201.2" r="30"/>
+        <circle class="orbit__planet" cx="132.6" cy="201.2" r="21"/>
+        <text class="orbit__letter" x="132.6" y="207.2" text-anchor="middle">V</text>
+        <text class="orbit__name" x="132.6" y="146.2" text-anchor="middle">Vista</text>
+        <text class="orbit__role" x="132.6" y="165.2" text-anchor="middle">Giao diện</text>
+      </g>
+      <g class="orbit__node orbit__node--a">
+        <circle class="orbit__halo" cx="387.4" cy="262.8" r="30"/>
+        <circle class="orbit__planet" cx="387.4" cy="262.8" r="21"/>
+        <text class="orbit__letter" x="387.4" y="268.8" text-anchor="middle">A</text>
+        <text class="orbit__name" x="387.4" y="309.8" text-anchor="middle">Add-ons</text>
+        <text class="orbit__role" x="387.4" y="328.8" text-anchor="middle">Mở rộng AI</text>
+      </g>
+    </svg>
         </div>
       </div>
     </section>
-
-    <section class="section section-problem" id="van-de">
-      <div class="shell">
-        <div class="section-head reveal">
-          <p class="eyebrow">Nhu cầu của doanh nghiệp</p>
-          <h2>Hệ thống lõi cần tiến lên. Giá trị nghiệp vụ cần được giữ.</h2>
-          <p class="lead">Đổi mới hệ thống lõi bảo hiểm liên quan đến nghiệp vụ, dữ liệu và cách đội ngũ vận hành. Điểm bắt đầu là xác định phần cần thay đổi và những kết nối cần bảo toàn.</p>
-        </div>
-        <div class="pain-grid">
-          <article class="card pain-card reveal">
-            <span class="card-icon" aria-hidden="true">01</span>
-            <h3>Giá trị đã tích lũy</h3>
-            <p>Quy tắc nghiệp vụ, dữ liệu và kinh nghiệm vận hành cần tiếp tục phục vụ doanh nghiệp trong quá trình đổi mới.</p>
-          </article>
-          <article class="card pain-card reveal">
-            <span class="card-icon" aria-hidden="true">02</span>
-            <h3>Ứng dụng đang kết nối</h3>
-            <p>Một thay đổi trong lõi có thể kéo theo chỉnh sửa giao diện và nhiều hệ thống tích hợp. Phạm vi ảnh hưởng cần được làm rõ.</p>
-          </article>
-          <article class="card pain-card reveal">
-            <span class="card-icon" aria-hidden="true">03</span>
-            <h3>Trải nghiệm chưa thống nhất</h3>
-            <p>Menu, biểu mẫu và bảng dữ liệu khác nhau giữa các nghiệp vụ khiến người dùng phải học lại cách thao tác.</p>
-          </article>
-          <article class="card pain-card reveal">
-            <span class="card-icon" aria-hidden="true">04</span>
-            <h3>Chuyển đổi cần kiểm soát</h3>
-            <p>Mỗi thay đổi cần phạm vi, người phụ trách và tiêu chí nghiệm thu; giao dịch chưa rõ kết quả cần được nhìn thấy để đối soát.</p>
-          </article>
-        </div>
-        <p class="section-bridge reveal">NOVA được thiết kế cho hướng tiếp cận này: giữ giá trị cần giữ, bổ sung năng lực mới và kiểm chứng từng bước.</p>
+    <section class="sec" id="model">
+      <div class="wrap">
+      <header class="sec__head">
+        <p class="eyebrow">Mô hình NOVA</p>
+        <h2>Bốn chữ cái, bốn trách nhiệm.</h2>
+        <p class="lead">N, O, V, A là bốn nhóm của mô hình. Mỗi ứng dụng nghiệp vụ được xây từ cả bốn, và mỗi nhóm chỉ giữ một trách nhiệm.</p>
+      </header>
+      <ul class="fams">
+        <li class="famcard famcard--n">
+          <span class="fam fam--n" aria-hidden="true">N</span>
+          <h3><a href="/nova/#nexus">Nexus</a></h3>
+          <p class="famcard__role">Nền tảng</p>
+          <p>Phần lõi dùng chung cho mọi ứng dụng: mô tả dữ liệu và màn hình, điều phối luồng công việc, đăng nhập và phân quyền.</p>
+        </li>
+        <li class="famcard famcard--o">
+          <span class="fam fam--o" aria-hidden="true">O</span>
+          <h3><a href="/nova/#orbit">Orbit</a></h3>
+          <p class="famcard__role">Backend ứng dụng</p>
+          <p>Backend riêng của từng ứng dụng: phục vụ nghiệp vụ cho giao diện và kết nối với các hệ thống sẵn có.</p>
+        </li>
+        <li class="famcard famcard--v">
+          <span class="fam fam--v" aria-hidden="true">V</span>
+          <h3><a href="/nova/#vista">Vista</a></h3>
+          <p class="famcard__role">Giao diện độc lập</p>
+          <p>Một không gian làm việc cho mọi ứng dụng, với cùng cách dùng menu, tab, biểu mẫu và bảng dữ liệu.</p>
+        </li>
+        <li class="famcard famcard--a">
+          <span class="fam fam--a" aria-hidden="true">A</span>
+          <h3><a href="/nova/#addons">Add-ons</a></h3>
+          <p class="famcard__role">Mở rộng AI</p>
+          <p>AIRA đưa tác nhân AI vào làm việc như một thành viên của đội ngũ, trong phạm vi được giao.</p>
+        </li>
+      </ul>
+      <p class="sec__more"><a class="more" href="/nova/">Đọc về mô hình NOVA<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></p>
       </div>
     </section>
-
-    <section class="section section-benefits" id="loi-ich">
-      <div class="shell">
-        <div class="section-head reveal">
-          <p class="eyebrow">Giá trị hướng tới</p>
-          <h2>Đổi mới có trọng tâm. Kết quả có cơ sở.</h2>
-          <p class="lead">Giá trị của NOVA được đánh giá qua khả năng giữ kết nối, khai thác nghiệp vụ và cải thiện cách hệ thống phục vụ doanh nghiệp.</p>
-        </div>
-        <div class="benefit-grid">
-          <article class="card benefit-card reveal">
-            <span class="card-icon" aria-hidden="true">01</span>
-            <p class="benefit-answers">Đáp ứng: Giá trị đã tích lũy</p>
-            <h3>Giữ giá trị nghiệp vụ đã tích lũy</h3>
-            <p>Mở rộng khả năng tiếp cận nghiệp vụ hiện có, hạn chế thay đổi các chương trình lõi đã ổn định.</p>
-          </article>
-          <article class="card benefit-card reveal">
-            <span class="card-icon" aria-hidden="true">02</span>
-            <p class="benefit-answers">Đáp ứng: Ứng dụng đang kết nối</p>
-            <h3>Kết nối hiện đại, giữ cách làm việc</h3>
-            <p>Ứng dụng hiện tại và kênh mới có thể cùng dùng một lớp kết nối; mức tương thích được đánh giá theo từng hệ thống.</p>
-          </article>
-          <article class="card benefit-card reveal">
-            <span class="card-icon" aria-hidden="true">03</span>
-            <p class="benefit-answers">Đáp ứng: Chuyển đổi cần kiểm soát</p>
-            <h3>Kiểm soát giao dịch chưa rõ kết quả</h3>
-            <p>Khi kết quả một giao dịch chưa rõ, hệ thống báo để đội vận hành đối soát thay vì tự gửi lại.</p>
-          </article>
-          <article class="card benefit-card reveal">
-            <span class="card-icon" aria-hidden="true">04</span>
-            <p class="benefit-answers">Đáp ứng: Trải nghiệm chưa thống nhất</p>
-            <h3>Thống nhất trải nghiệm làm việc</h3>
-            <p>Menu, biểu mẫu, bảng dữ liệu và thao tác theo cùng một cách dùng trên nhiều nghiệp vụ.</p>
-          </article>
-        </div>
-        <p class="section-bridge reveal">Giá trị được đánh giá theo từng phạm vi. Chi phí, bảo mật, giấy phép và yêu cầu vận hành được thống nhất trước khi triển khai.</p>
+    <section class="sec sec--alt" id="principles">
+      <div class="wrap">
+      <header class="sec__head">
+        <p class="eyebrow">Nguyên tắc thiết kế</p>
+        <h2>Thiết kế để kiểm soát được.</h2>
+        <p class="lead">Ba nguyên tắc áp dụng cho mọi ứng dụng xây trên NOVA.</p>
+      </header>
+      <ul class="feats">
+        <li class="feat">
+          <span class="feat__icon"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></span>
+          <h3>Thay đổi từng lớp</h3>
+          <p>Giao diện, backend và nền tảng tách rời nhau, nên mỗi phần có thể thay đổi và kiểm thử riêng.</p>
+        </li>
+        <li class="feat">
+          <span class="feat__icon"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M6 8v4.5a6 6 0 0 0 6 6h3.5"/><path d="M13 5.5h3a2 2 0 0 1 2 2V11"/></svg></span>
+          <h3>Mỗi bước có kết quả rõ ràng</h3>
+          <p>Một luồng công việc đi qua từng bước với trạng thái được ghi lại. Khi một bước không đi tiếp được, việc được chuyển đến đúng người.</p>
+        </li>
+        <li class="feat">
+          <span class="feat__icon"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="m16 11 2 2 4-4"/></svg></span>
+          <h3>Con người quyết định</h3>
+          <p>Tác nhân AI làm việc trong phạm vi được giao. Duyệt kế hoạch, trả lời câu hỏi và quyết định khi có vướng mắc là việc của con người.</p>
+        </li>
+      </ul>
       </div>
     </section>
-
-    <section class="section section-ecosystem" id="kien-truc">
-      <div class="shell">
-        <div class="section-head reveal">
-          <p class="eyebrow">Bốn nhóm giải pháp</p>
-          <h2>Bốn nhóm giải pháp. Trọng tâm Orbit–Vista.</h2>
-          <p class="lead">Orbit kết nối và điều phối năng lực nghiệp vụ hiện có, mở cách sử dụng hiện đại với ít thay đổi sâu trong lõi. Vista mang đến không gian làm việc nhất quán. Hai nhóm này là trục trung tâm và trọng tâm triển khai đầu tiên; Nexus và Add-ons cùng thuộc mô hình.</p>
+    <section class="sec" id="applications">
+      <div class="wrap">
+      <header class="sec__head">
+        <p class="eyebrow">Ứng dụng trên NOVA</p>
+        <h2>Hai ứng dụng, một kiến trúc.</h2>
+        <p class="lead">Cả hai dùng chung nền tảng, chung không gian làm việc và chung cách kiểm soát.</p>
+      </header>
+      <div class="product">
+        <div class="product__intro">
+          <p class="tag tag--progress">Đang phát triển</p>
+          <h3>Quản lý công việc cho đội ngũ người và AI</h3>
+          <p>Một chủ đề công việc được chia thành các đơn vị nhỏ. Tác nhân AI thực hiện và review chéo; con người duyệt kế hoạch, trả lời câu hỏi và quyết định khi có vướng mắc.</p>
         </div>
-        <h3 class="agent-group-label reveal"><span>Trục trung tâm · trọng tâm triển khai đầu tiên</span><small>Orbit · Vista</small></h3>
-        <div class="agent-grid agent-grid-core">
-          <article class="card agent-card is-core reveal">
-            <header class="agent-head">
-              <span class="agent-key" aria-hidden="true">O</span>
-              <div>
-                <h3>Orbit</h3>
-                <p class="agent-role">Kết nối và điều phối năng lực nghiệp vụ</p>
-              </div>
-              <span class="status">Trọng tâm đầu tiên</span>
-            </header>
-            <p class="agent-desc">Orbit kết nối năng lực nghiệp vụ hiện có, điều phối luồng xử lý và mở cách sử dụng hiện đại với ít thay đổi sâu trong lõi. Phần mềm trình diễn Aster đi kèm nhóm Orbit giúp trải nghiệm luồng mà không cần dùng hệ thống đang vận hành.</p>
-            <ul class="feature-list">
-              <li>Kết nối năng lực từ hệ thống hiện hữu</li>
-              <li>Điều phối luồng nghiệp vụ nhiều bước</li>
-              <li>Báo rõ giao dịch chưa rõ kết quả để đối soát</li>
-            </ul>
-            <a class="agent-more" href="orbit/">Khám phá Orbit →</a>
-          </article>
-          <article class="card agent-card is-core reveal">
-            <header class="agent-head">
-              <span class="agent-key" aria-hidden="true">V</span>
-              <div>
-                <h3>Vista</h3>
-                <p class="agent-role">Không gian làm việc thống nhất</p>
-              </div>
-              <span class="status">Trọng tâm đầu tiên</span>
-            </header>
-            <p class="agent-desc">Vista đưa các năng lực nghiệp vụ đến người dùng trong một không gian làm việc nhất quán: menu, tab, biểu mẫu và bảng dữ liệu theo cùng một cách dùng.</p>
-            <ul class="feature-list">
-              <li>Menu, tab và bảng làm việc</li>
-              <li>Biểu mẫu và thao tác thống nhất</li>
-              <li>Định dạng số, tiền, ngày nhất quán</li>
-            </ul>
-            <a class="agent-more" href="nova/#families">Xem mô hình NOVA →</a>
-          </article>
-        </div>
-        <h3 class="agent-group-label is-supporting reveal"><span>Cùng thuộc mô hình NOVA</span><small>Nexus · Add-ons</small></h3>
-        <div class="agent-grid">
-          <article class="card agent-card reveal">
-            <header class="agent-head">
-              <span class="agent-key" aria-hidden="true">N</span>
-              <div>
-                <h3>Nexus</h3>
-                <p class="agent-role">Công cụ phát triển và vận hành</p>
-              </div>
-              <span class="status">Đang phát triển</span>
-            </header>
-            <p class="agent-desc">Nhóm công cụ cho đội phát triển và vận hành: build, môi trường, dữ liệu kiểm thử và quản trị dùng chung. Phạm vi định hướng mở rộng sang DevOps, tác vụ batch và vận hành hằng ngày.</p>
-            <ul class="feature-list">
-              <li>Build và quản trị dùng chung</li>
-              <li>Môi trường và dữ liệu kiểm thử</li>
-            </ul>
-            <a class="agent-more" href="nexus/">Khám phá Nexus →</a>
-          </article>
-          <article class="card agent-card reveal">
-            <header class="agent-head">
-              <span class="agent-key" aria-hidden="true">A</span>
-              <div>
-                <h3>Add-ons</h3>
-                <p class="agent-role">Năng lực bổ sung</p>
-              </div>
-              <span class="status">Định hướng dài hạn</span>
-            </header>
-            <p class="agent-desc">Các hướng bổ sung quanh trục Orbit–Vista, gồm AIRA và AIRAS.</p>
-            <ul class="feature-list">
-              <li>Các hướng bổ sung quanh trục Orbit–Vista</li>
-              <li>AIRA và AIRAS</li>
-            </ul>
-            <a class="agent-more" href="nova/#families">Xem mô hình NOVA →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-strategy" id="trien-khai">
-      <div class="shell">
-        <div class="strangler">
-          <div class="strangler-copy reveal">
-            <p class="eyebrow">Cách bắt đầu</p>
-            <h2>Đánh giá một nghiệp vụ bảo hiểm trước khi mở rộng.</h2>
-            <p class="lead">Thống nhất điều cần chứng minh, cách đo và điều kiện thực hiện. Kết quả đánh giá là cơ sở để lựa chọn phạm vi đầu tư tiếp theo.</p>
-          </div>
-          <ol class="strangler-steps">
-            <li class="reveal">
-              <span class="step-num">01</span>
-              <div>
-                <h3>Làm rõ hiện trạng</h3>
-                <p>Chọn nghiệp vụ bảo hiểm, hệ thống lõi và những ứng dụng đang kết nối; xác định vấn đề ưu tiên.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <span class="step-num">02</span>
-              <div>
-                <h3>Chốt phạm vi đánh giá</h3>
-                <p>Thống nhất mức tương thích cần giữ, dữ liệu kiểm thử, cách đo và tiêu chí nghiệm thu.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <span class="step-num">03</span>
-              <div>
-                <h3>Kiểm chứng kết quả</h3>
-                <p>Đối chiếu kết quả nghiệp vụ, hiệu năng và công sức vận hành với hiện trạng trên cùng phạm vi.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <span class="step-num">04</span>
-              <div>
-                <h3>Đề xuất bước tiếp theo</h3>
-                <p>Xác định phần có thể triển khai hoặc cần kiểm chứng thêm, cùng điều kiện và mức đầu tư dự kiến.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-        <figure class="diagram reveal">
-          <img
-            src="assets/images/strangler-fig-vi.svg"
-            alt="Lộ trình hợp tác từ nhu cầu doanh nghiệp đến kết quả: chia sẻ nhu cầu, chọn phạm vi, đánh giá và mở rộng."
-            width="1120"
-            height="420"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Lộ trình hợp tác: bắt đầu từ một nghiệp vụ bảo hiểm, mở rộng bằng giá trị đã đánh giá.</figcaption>
+        <figure class="shot shot--phone">
+          <a class="shot__frame" href="/assets/images/product/work-home-2160.webp">
+            <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><b>Bản thiết kế</b></span>
+            <picture>
+              <source media="(max-width: 640px)" srcset="/assets/images/product/work-phone-780.webp" width="390" height="844">
+              <img src="/assets/images/product/work-home-1080.webp" srcset="/assets/images/product/work-home-1080.webp 1080w, /assets/images/product/work-home-2160.webp 2160w" sizes="(min-width: 1200px) 1120px, 94vw" width="1440" height="900" alt="Bản thiết kế màn hình chính: danh sách việc đang chờ người dùng quyết định, phê duyệt và trả lời, các chủ đề đang chạy và các thành viên AI đang trực." loading="lazy" decoding="async">
+            </picture>
+          </a>
+          <figcaption><strong>Việc đang chờ bạn</strong><span>Ba loại việc cần con người: quyết định, phê duyệt và trả lời. Bên phải là các thành viên AI đang làm việc.</span></figcaption>
         </figure>
+        <div class="shots">
+        <figure class="shot">
+          <a class="shot__frame" href="/assets/images/product/work-flow-2160.webp">
+            <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><b>Bản thiết kế</b></span>
+            <img src="/assets/images/product/work-flow-1080.webp" srcset="/assets/images/product/work-flow-1080.webp 1080w, /assets/images/product/work-flow-2160.webp 2160w" sizes="(min-width: 1200px) 548px, (min-width: 800px) 46vw, 94vw" width="1440" height="1080" alt="Bản thiết kế màn hình luồng công việc: sơ đồ các đơn vị với trạng thái từng bước và bảng chi tiết của một bước." loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Luồng của một chủ đề</strong><span>Mỗi đơn vị đi qua các bước chuẩn bị, thực hiện, cổng kiểm tra và review độc lập. Thời gian và chi phí được ghi lại.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="shot__frame" href="/assets/images/product/work-thread-2160.webp">
+            <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><b>Bản thiết kế</b></span>
+            <img src="/assets/images/product/work-thread-1080.webp" srcset="/assets/images/product/work-thread-1080.webp 1080w, /assets/images/product/work-thread-2160.webp 2160w" sizes="(min-width: 1200px) 548px, (min-width: 800px) 46vw, 94vw" width="1440" height="1080" alt="Bản thiết kế màn hình trao đổi của một chủ đề: tin nhắn của các thành viên AI, kết luận review và biểu mẫu quyết định." loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Quyết định ngay trong luồng trao đổi</strong><span>Kết quả từng vòng làm việc và nhận xét của người review nằm trong cùng một luồng. Biểu mẫu quyết định nằm ngay cuối.</span></figcaption>
+        </figure>
+        </div>
+        <p class="product__note">Các hình trên là bản thiết kế giao diện với dữ liệu mẫu, chưa phải sản phẩm đã phát hành.</p>
+      </div>
+      <article class="appcard appcard--wide">
+        <div class="appcard__text">
+          <p class="tag tag--demo">Ứng dụng đầu tiên · Có bản trình diễn</p>
+          <h3>Hiện đại hóa hệ thống lõi bảo hiểm</h3>
+          <p>Giữ nghiệp vụ và dữ liệu đang vận hành, mở thêm cách kết nối và một không gian làm việc mới, rồi chuyển đổi từng nghiệp vụ khi đủ điều kiện.</p>
+        </div>
+        <a class="btn btn--ghost" href="/insurance/">Xem giải pháp<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </article>
       </div>
     </section>
-
-    <section class="section section-cta" id="lien-he">
-      <div class="shell">
-        <div class="cta-box reveal">
-          <h2>Chọn một nghiệp vụ bảo hiểm để bắt đầu cùng NOVA.</h2>
-          <p class="lead">Chia sẻ hệ thống lõi đang sử dụng, các ứng dụng cần giữ kết nối và mục tiêu cần đạt. Binean sẽ cùng bạn xây dựng phạm vi đánh giá phù hợp.</p>
-          <p class="assessment-label">Ba nội dung cần làm rõ khi xác định phạm vi</p>
-          <ol class="assessment-outcomes">
-            <li><h3>Phạm vi nghiệp vụ</h3><p>Hệ thống lõi, ứng dụng và những kết nối cần giữ.</p></li>
-            <li><h3>Tiêu chí kiểm chứng</h3><p>Kết quả nghiệp vụ, hiệu năng và vận hành.</p></li>
-            <li><h3>Bước tiếp theo</h3><p>Điều kiện triển khai và phạm vi đầu tư dự kiến.</p></li>
-          </ol>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="mailto:binean.enova@gmail.com?subject=NOVA%20-%20%C4%90%C3%A1nh%20gi%C3%A1%20m%E1%BB%99t%20nghi%E1%BB%87p%20v%E1%BB%A5%20b%E1%BA%A3o%20hi%E1%BB%83m&amp;body=Nghi%E1%BB%87p%20v%E1%BB%A5%20b%E1%BA%A3o%20hi%E1%BB%83m%20c%E1%BA%A7n%20%C4%91%C3%A1nh%20gi%C3%A1%3A%0AH%E1%BB%87%20th%E1%BB%91ng%20l%C3%B5i%20hi%E1%BB%87n%20c%C3%B3%3A%0A%E1%BB%A8ng%20d%E1%BB%A5ng%20ho%E1%BA%B7c%20k%C3%AAnh%20c%E1%BA%A7n%20gi%E1%BB%AF%20k%E1%BA%BFt%20n%E1%BB%91i%3A%0AM%E1%BB%A5c%20ti%C3%AAu%20c%E1%BA%A3i%20thi%E1%BB%87n%3A%0ATh%C3%B4ng%20tin%20li%C3%AAn%20h%E1%BB%87%3A">Đề xuất đánh giá một nghiệp vụ bảo hiểm</a>
-            <a class="btn btn-ghost btn-lg" href="nova/">Xem mô hình NOVA</a>
+    <section class="sec sec--alt" id="status">
+      <div class="wrap">
+      <header class="sec__head">
+        <p class="eyebrow">Hiện trạng</p>
+        <h2>Đang ở đâu, nói rõ.</h2>
+        <p class="lead">NOVA đang được phát triển. Bảng dưới đây ghi trạng thái của từng phần ở lần cập nhật gần nhất.</p>
+      </header>
+      <ul class="status">
+        <li>
+          <div class="status__text">
+            <h3>Bốn nhóm của NOVA</h3>
+            <p>Nền tảng, backend ứng dụng, giao diện và phần mở rộng AI. Nền tảng là trọng tâm hiện nay.</p>
           </div>
-          <p class="hero-note">Trao đổi ban đầu qua email. Phạm vi, mức sẵn sàng và điều kiện đánh giá sẽ được xác nhận trước khi thực hiện.</p>
-          <p class="cta-contact">
-            <a href="mailto:binean.enova@gmail.com?subject=BENOVA%20-%20Yeu%20cau%20tu%20van">binean.enova@gmail.com</a>
-          </p>
+          <p class="tag tag--progress">Đang phát triển</p>
+        </li>
+        <li>
+          <div class="status__text">
+            <h3>Quản lý công việc cho đội ngũ người và AI</h3>
+            <p>Đang xây trên NOVA. Các hình trên trang là bản thiết kế mục tiêu.</p>
+          </div>
+          <p class="tag tag--progress">Đang phát triển</p>
+        </li>
+        <li>
+          <div class="status__text">
+            <h3>Hiện đại hóa hệ thống lõi bảo hiểm</h3>
+            <p>Có bản trình diễn chạy với phần mềm mẫu. Mức sẵn sàng với từng hệ thống cụ thể được xác nhận qua đánh giá.</p>
+          </div>
+          <p class="tag tag--demo">Có bản trình diễn</p>
+        </li>
+      </ul>
+      <p class="sec__note">Chưa có sản phẩm nào phát hành thương mại. Cập nhật tháng 12/2026.</p>
+      </div>
+    </section>
+    <section class="sec cta" id="contact">
+      <div class="wrap">
+        <div class="cta__card">
+          <div class="cta__text">
+            <h2>Trao đổi với Binean.</h2>
+            <p class="lead">Bạn muốn hiểu thêm về mô hình NOVA, xem bản trình diễn hoặc có một bài toán cụ thể? Hãy gửi email cho chúng tôi.</p>
+          </div>
+          <div class="cta__actions">
+            <a class="btn btn--primary" href="mailto:binean.enova@gmail.com?subject=Binean%20-%20Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20NOVA&amp;body=T%C3%B4i%20quan%20t%C3%A2m%20%C4%91%E1%BA%BFn%3A%0AT%E1%BB%95%20ch%E1%BB%A9c%20v%C3%A0%20vai%20tr%C3%B2%20c%E1%BB%A7a%20t%C3%B4i%3A%0AB%C3%A0i%20to%C3%A1n%20ho%E1%BA%B7c%20c%C3%A2u%20h%E1%BB%8Fi%3A%0A"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 6 9-6"/></svg>Gửi email cho Binean</a>
+            <p class="cta__note">Trao đổi ban đầu qua email.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div class="footer-brand">
-        <span class="brand-name">BENOVA</span>
-        <p>Hiện đại hóa hệ thống lõi bảo hiểm từng bước, giữ giá trị nghiệp vụ. Mở rộng theo ưu tiên và kết quả đánh giá.</p>
-        <p class="footer-company">
-          <span>Một sản phẩm của</span>
-          <img class="logo-dark" src="assets/images/binean-full-dark.svg" alt="Binean" width="169" height="65" loading="lazy" />
-          <img class="logo-light" src="assets/images/binean-full.svg" alt="Binean" width="169" height="65" loading="lazy" />
-        </p>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__top">
+        <div class="ftr__brand">
+          <a class="brand" href="/" aria-label="Binean, về trang chủ"><svg class="mark" width="30" height="30" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="30" fill="#0d9488"/><path fill="#fff" transform="translate(10.3 49.6) scale(.6)" d="M42.87-49.32Q42.87-55.03 40.41-57.57Q37.94-60.11 32.28-60.11L25.49-60.11L25.49-37.30L32.67-37.30Q37.89-37.30 40.38-40.04Q42.87-42.77 42.87-49.32M47.80-19.09Q47.80-25.59 44.56-28.76Q41.31-31.93 33.94-31.93L25.49-31.93L25.49-5.37Q32.52-5.08 36.57-5.08Q42.29-5.08 45.04-8.54Q47.80-12.01 47.80-19.09M14.45 0L1.66 0L1.66-3.56L10.11-4.88L10.11-60.64L1.66-61.91L1.66-65.48L33.45-65.48Q46.48-65.48 52.69-61.99Q58.89-58.50 58.89-50.68Q58.89-44.82 55.22-40.58Q51.56-36.33 45.41-35.01Q54.54-34.08 59.23-30.05Q63.92-26.03 63.92-19.09Q63.92-9.57 56.88-4.64Q49.85 0.29 36.72 0.29"/></svg><span class="brand__name">Binean</span></a>
+          <p>Binean phát triển NOVA, mô hình kiến trúc cho phần mềm nghiệp vụ.</p>
+        </div>
+        <nav class="ftr__nav" aria-label="Liên kết cuối trang">
+          <div>
+            <p class="ftr__title">Mô hình NOVA</p>
+            <ul>
+              <li><a href="/nova/">Tổng quan</a></li>
+              <li><a href="/nova/#nexus">Nexus</a></li>
+              <li><a href="/nova/#orbit">Orbit</a></li>
+              <li><a href="/nova/#vista">Vista</a></li>
+              <li><a href="/nova/#addons">Add-ons</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="ftr__title">Ứng dụng</p>
+            <ul>
+              <li><a href="#applications">Quản lý công việc</a></li>
+              <li><a href="/insurance/">Lõi bảo hiểm</a></li>
+              <li><a href="#status">Hiện trạng</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="ftr__title">Liên hệ</p>
+            <ul>
+              <li><a href="mailto:binean.enova@gmail.com">binean.enova@gmail.com</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <nav class="footer-col" aria-label="Sản phẩm">
-        <h2>Sản phẩm</h2>
-        <ul>
-          <li><a href="nova/">NOVA</a></li>
-          <li><a href="nexus/">Nexus</a></li>
-          <li><a href="orbit/">Orbit</a></li>
-          <li><a href="nova/#families">Vista</a></li>
-          <li><a href="nova/#families">Add-ons</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Tìm hiểu">
-        <h2>Tìm hiểu</h2>
-        <ul>
-          <li><a href="#van-de">Nhu cầu</a></li>
-          <li><a href="#trien-khai">Bắt đầu</a></li>
-          <li><a href="#loi-ich">Lợi ích</a></li>
-          <li><a href="#lien-he">Liên hệ</a></li>
-        </ul>
-      </nav>
-      <div class="footer-col">
-        <h2>Liên hệ</h2>
-        <ul>
-          <li><a href="mailto:binean.enova@gmail.com?subject=BENOVA%20-%20Lien%20he">binean.enova@gmail.com</a></li>
-        </ul>
-        <p class="footer-contact-note">Kết nối với Binean qua email.</p>
+      <div class="ftr__bottom">
+        <p>© 2026 Binean.</p>
+        <p>Trang không dùng cookie quảng cáo hay công cụ phân tích. Lựa chọn giao diện được lưu trên trình duyệt của bạn.</p>
       </div>
-    </div>
-    <div class="shell footer-bottom">
-      <p>© 2026 BENOVA. All rights reserved.</p>
-
     </div>
   </footer>
-
-  <script src="assets/js/main.js?v=1d8d527da61e" defer></script>
+  <script src="/assets/js/main.js?v=4a7ad274d9e9" defer></script>
 </body>
 </html>

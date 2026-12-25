@@ -1,40 +1,44 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 — BENOVA</title>
-  <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0A192F" />
-  <link rel="icon" href="/assets/images/favicon.ico" sizes="any" />
-  <link rel="stylesheet" href="/assets/css/fonts.css?v=39eccc4f5cac" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=facdf7d3e29e" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Binean</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/assets/images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/images/binean.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=39eccc4f5cac">
+  <link rel="stylesheet" href="/assets/css/style.css?v=e549131ebbd1">
   <script>
     (function () {
-      var theme = null;
+      var root = document.documentElement;
+      root.classList.add('js');
       try {
-        theme = localStorage.getItem('benova-theme');
+        var theme = localStorage.getItem('binean-theme');
+        if (theme !== 'light' && theme !== 'dark') return;
+        root.setAttribute('data-theme', theme);
+        var color = theme === 'light' ? '#ffffff' : '#0a121e';
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
       } catch (e) {}
-      if (!theme && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
-      if (theme) document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
 </head>
-<body>
-  <main class="not-found">
-    <div class="shell nf-inner">
-      <p class="nf-code" aria-hidden="true">404</p>
-      <section class="nf-block" lang="vi">
-        <h1>Không tìm thấy trang</h1>
-        <p>Đường dẫn bạn mở không tồn tại, hoặc đã thay đổi.</p>
-        <a class="btn btn-primary" href="/">Về trang chủ</a>
-      </section>
-      <section class="nf-block" lang="en">
-        <h2>Page not found</h2>
-        <p>The address you opened does not exist or has changed.</p>
-        <a class="btn btn-ghost" href="/en/">Back to home</a>
-      </section>
-    </div>
+<body class="lost">
+  <main class="lost__in">
+    <a class="brand" href="/" aria-label="Binean"><svg class="mark" width="40" height="40" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="30" fill="#0d9488"/><path fill="#fff" transform="translate(10.3 49.6) scale(.6)" d="M42.87-49.32Q42.87-55.03 40.41-57.57Q37.94-60.11 32.28-60.11L25.49-60.11L25.49-37.30L32.67-37.30Q37.89-37.30 40.38-40.04Q42.87-42.77 42.87-49.32M47.80-19.09Q47.80-25.59 44.56-28.76Q41.31-31.93 33.94-31.93L25.49-31.93L25.49-5.37Q32.52-5.08 36.57-5.08Q42.29-5.08 45.04-8.54Q47.80-12.01 47.80-19.09M14.45 0L1.66 0L1.66-3.56L10.11-4.88L10.11-60.64L1.66-61.91L1.66-65.48L33.45-65.48Q46.48-65.48 52.69-61.99Q58.89-58.50 58.89-50.68Q58.89-44.82 55.22-40.58Q51.56-36.33 45.41-35.01Q54.54-34.08 59.23-30.05Q63.92-26.03 63.92-19.09Q63.92-9.57 56.88-4.64Q49.85 0.29 36.72 0.29"/></svg><span class="brand__name">Binean</span></a>
+    <p class="lost__code">404</p>
+    <section lang="vi">
+      <h1>Không tìm thấy trang</h1>
+      <p>Đường dẫn bạn mở không tồn tại hoặc đã thay đổi.</p>
+      <a class="btn btn--primary" href="/">Về trang chủ</a>
+    </section>
+    <section lang="en">
+      <h2>Page not found</h2>
+      <p>The address you opened does not exist or has changed.</p>
+      <a class="btn btn--ghost" href="/en/">Go to the home page</a>
+    </section>
   </main>
 </body>
 </html>

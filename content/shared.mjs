@@ -1,20 +1,38 @@
 /**
- * Những gì không đổi theo ngôn ngữ: thương hiệu, địa chỉ liên hệ, URL và màu
- * sắc của các hành tinh. Để chung một chỗ để hai bản ngôn ngữ không trôi dạt
- * khỏi nhau.
+ * Những gì không đổi theo ngôn ngữ: thương hiệu, địa chỉ liên hệ, đường dẫn,
+ * bốn nhóm của mô hình và ảnh sản phẩm. Để chung một chỗ để hai bản ngôn ngữ
+ * không trôi dạt khỏi nhau.
  */
-export const emails = ['binean.enova@gmail.com'];
-export const mail = `mailto:${emails[0]}`;
+export const site = {
+  name: 'Binean',
+  url: 'https://binean.com/',
+  email: 'binean.enova@gmail.com',
+  /** Ngày nội dung được rà soát lần cuối; dùng cho sitemap. */
+  updated: '2026-12-25',
+};
 
-export const brandName = 'BENOVA';
-export const siteUrl = 'https://binean.com/';
-export const themeColor = '#0A192F';
+/** Đường dẫn của từng trang, tính từ gốc của mỗi ngôn ngữ. */
+export const routes = {
+  home: '',
+  nova: 'nova/',
+  insurance: 'insurance/',
+};
 
-/** Màu và vành của từng hành tinh — thuộc về hình ảnh, không phải ngôn ngữ.
-    Bốn hành tinh N/O/V/A tương ứng bốn nhóm giải pháp của mô hình NOVA. */
-export const planetVisuals = {
-  N: { color: '#fbbf24' },
-  O: { color: '#a78bfa', ring: true },
-  V: { color: 'var(--vista)' },
-  A: { color: '#2dd4bf' },
+/** Bốn nhóm N, O, V, A. `anchor` là id của mục tương ứng trên trang NOVA. */
+export const families = {
+  N: { name: 'Nexus', anchor: 'nexus' },
+  O: { name: 'Orbit', anchor: 'orbit' },
+  V: { name: 'Vista', anchor: 'vista' },
+  A: { name: 'Add-ons', anchor: 'addons' },
+};
+
+/**
+ * Ảnh bản thiết kế giao diện trong `assets/images/product/`. Mỗi ảnh có bản
+ * 1080 và 2160 điểm ảnh; `phone` là bản dựng riêng cho màn hình hẹp.
+ */
+export const shots = {
+  home: { file: 'work-home', width: 1440, height: 900, phone: { file: 'work-phone', width: 390, height: 844 } },
+  flow: { file: 'work-flow', width: 1440, height: 1080 },
+  thread: { file: 'work-thread', width: 1440, height: 1080 },
+  signin: { file: 'sign-in', width: 1440, height: 900 },
 };

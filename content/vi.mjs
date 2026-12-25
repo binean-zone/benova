@@ -1,194 +1,434 @@
-import { brandName, emails, mail, planetVisuals, siteUrl, themeColor } from './shared.mjs';
-import modelPage from './nova-vi.mjs';
-import echelonPage from './echelon-vi.mjs';
-import evaPage from './eva-vi.mjs';
-import nexusPage from './nexus-vi.mjs';
-import orbitPage from './orbit-vi.mjs';
-
+/**
+ * NGUỒN NỘI DUNG tiếng Việt cho cả ba trang: trang chủ, NOVA và lõi bảo hiểm.
+ *
+ * Mỗi trang là một danh sách khối (`blocks`); `scripts/build.mjs` dựng từng
+ * khối theo `type`. Liên kết viết bằng `to`: tên trang (`nova`), trang kèm
+ * mục (`home#status`) hoặc mục trong trang hiện tại (`#contact`).
+ * Sửa file này thì sửa cả `en.mjs`: build sẽ dừng nếu hai bản lệch cấu trúc.
+ */
 export default {
-  modelPage, echelonPage, evaPage, nexusPage, orbitPage,
-  locale: { code: 'vi', label: 'Tiếng Việt', short: 'VI', path: '' },
-  brand: { name: brandName, tagline: 'Hiện đại hóa từng bước. Giữ giá trị nghiệp vụ.', emails },
+  locale: { code: 'vi', path: '', label: 'Tiếng Việt', short: 'VI', og: 'vi_VN' },
+
   ui: {
-    skipToContent: 'Bỏ qua điều hướng',
+    skip: 'Bỏ qua điều hướng',
     mainNav: 'Điều hướng chính',
-    toggleTheme: 'Đổi giao diện sáng/tối',
-    headerCta: 'Đánh giá cùng NOVA',
+    footerNav: 'Liên kết cuối trang',
     openMenu: 'Mở menu',
     closeMenu: 'Đóng menu',
-    answersPrefix: 'Đáp ứng',
-    contactTitle: 'Liên hệ',
-    contactNote: 'Kết nối với Binean qua email.',
-    companyLine: 'Một sản phẩm của',
-    languageNav: 'Chọn ngôn ngữ',
+    theme: 'Đổi giao diện sáng/tối',
+    language: 'Chọn ngôn ngữ',
+    homeLink: 'Binean, về trang chủ',
+    contact: 'Liên hệ',
+    preview: 'Bản thiết kế',
+    scroll: 'Vuốt ngang để xem hết màn hình.',
+    people: 'Con người',
+    applications: 'Ứng dụng',
   },
-  notice: {
-    text: 'NOVA đang hoàn thiện trọng tâm tích hợp Orbit–Vista. Trao đổi cùng Binean để xác định phạm vi đánh giá phù hợp.',
-    linkLabel: 'Trao đổi phạm vi',
-  },
-  seo: {
-    title: 'BENOVA — NOVA: Hiện đại hóa hệ thống lõi bảo hiểm',
-    description: 'NOVA gồm bốn nhóm giải pháp Nexus, Orbit, Vista và Add-ons. Bắt đầu từ một nghiệp vụ bảo hiểm, đánh giá trong phạm vi đã thống nhất rồi quyết định bước tiếp theo.',
-    keywords: 'BENOVA, NOVA, hiện đại hóa hệ thống lõi bảo hiểm, Nexus, Orbit, Vista, Add-ons, Aster, Binean',
-    url: siteUrl,
-    themeColor,
-  },
+
   nav: [
-    { label: 'Bài toán', href: '#van-de' },
-    { label: 'Giá trị', href: '#loi-ich' },
-    { label: 'Mô hình', href: '#kien-truc' },
-    { label: 'Cách bắt đầu', href: '#trien-khai' },
-    { label: 'Mô hình NOVA', href: 'nova/' },
-    { label: 'Liên hệ', href: '#lien-he' },
+    { label: 'Mô hình NOVA', to: 'nova' },
+    { label: 'Ứng dụng', to: 'home#applications' },
+    { label: 'Lõi bảo hiểm', to: 'insurance' },
+    { label: 'Hiện trạng', to: 'home#status' },
   ],
-  hero: {
-    eyebrow: 'NOVA · Hiện đại hóa hệ thống lõi bảo hiểm',
-    headline: ['Hiện đại hóa hệ thống lõi bảo hiểm.', 'Từng bước, có kiểm soát.'],
-    sub: 'NOVA kết hợp bốn nhóm giải pháp — Nexus, Orbit, Vista và Add-ons — để doanh nghiệp bắt đầu từ một nghiệp vụ bảo hiểm cụ thể, đánh giá trong phạm vi đã thống nhất rồi quyết định bước tiếp theo.',
-    primaryCta: { label: 'Đánh giá một nghiệp vụ bảo hiểm', href: '#lien-he' },
-    secondaryCta: { label: 'Khám phá mô hình', href: '#kien-truc' },
-    note: 'Trọng tâm đầu tiên là tích hợp Orbit–Vista. Mức sẵn sàng được xác nhận theo từng năng lực và môi trường triển khai.',
-    principles: [
-      { title: 'Giữ giá trị đã tích lũy', desc: 'Khai thác nghiệp vụ và dữ liệu đang vận hành thay vì thay thế toàn bộ.' },
-      { title: 'Kết nối theo cách hiện có', desc: 'Bổ sung cách kết nối hiện đại, hạn chế thay đổi sâu trong lõi.' },
-      { title: 'Kiểm soát giao dịch rõ ràng', desc: 'Giao dịch chưa rõ kết quả được báo để đối soát thay vì tự gửi lại.' },
-    ],
-    core: { key: 'B' },
-    satellites: [
-      { key: 'N', name: 'Nexus', desc: 'Công cụ phát triển và vận hành', ...planetVisuals.N },
-      { key: 'O', name: 'Orbit', desc: 'Kết nối và điều phối năng lực hiện có', ...planetVisuals.O },
-      { key: 'V', name: 'Vista', desc: 'Không gian làm việc thống nhất', ...planetVisuals.V },
-      { key: 'A', name: 'Add-ons', desc: 'Năng lực bổ sung và định hướng', ...planetVisuals.A },
-    ],
-  },
-  problem: {
-    id: 'van-de',
-    eyebrow: 'Nhu cầu của doanh nghiệp',
-    title: 'Hệ thống lõi cần tiến lên. Giá trị nghiệp vụ cần được giữ.',
-    lead: 'Đổi mới hệ thống lõi bảo hiểm liên quan đến nghiệp vụ, dữ liệu và cách đội ngũ vận hành. Điểm bắt đầu là xác định phần cần thay đổi và những kết nối cần bảo toàn.',
-    pains: [
-      { icon: '💸', title: 'Giá trị đã tích lũy', desc: 'Quy tắc nghiệp vụ, dữ liệu và kinh nghiệm vận hành cần tiếp tục phục vụ doanh nghiệp trong quá trình đổi mới.' },
-      { icon: '👤', title: 'Ứng dụng đang kết nối', desc: 'Một thay đổi trong lõi có thể kéo theo chỉnh sửa giao diện và nhiều hệ thống tích hợp. Phạm vi ảnh hưởng cần được làm rõ.' },
-      { icon: '🖥️', title: 'Trải nghiệm chưa thống nhất', desc: 'Menu, biểu mẫu và bảng dữ liệu khác nhau giữa các nghiệp vụ khiến người dùng phải học lại cách thao tác.' },
-      { icon: '⚠️', title: 'Chuyển đổi cần kiểm soát', desc: 'Mỗi thay đổi cần phạm vi, người phụ trách và tiêu chí nghiệm thu; giao dịch chưa rõ kết quả cần được nhìn thấy để đối soát.' },
-    ],
-    bridge: 'NOVA được thiết kế cho hướng tiếp cận này: giữ giá trị cần giữ, bổ sung năng lực mới và kiểm chứng từng bước.',
-  },
-  ecosystem: {
-    id: 'kien-truc',
-    eyebrow: 'Bốn nhóm giải pháp',
-    title: 'Bốn nhóm giải pháp. Trọng tâm Orbit–Vista.',
-    lead: 'Orbit kết nối và điều phối năng lực nghiệp vụ hiện có, mở cách sử dụng hiện đại với ít thay đổi sâu trong lõi. Vista mang đến không gian làm việc nhất quán. Hai nhóm này là trục trung tâm và trọng tâm triển khai đầu tiên; Nexus và Add-ons cùng thuộc mô hình.',
-    coreLabel: 'Trục trung tâm · trọng tâm triển khai đầu tiên',
-    coreNote: 'Orbit · Vista',
-    supportLabel: 'Cùng thuộc mô hình NOVA',
-    supportNote: 'Nexus · Add-ons',
-    core: [
+
+  footer: {
+    blurb: 'Binean phát triển NOVA, mô hình kiến trúc cho phần mềm nghiệp vụ.',
+    columns: [
       {
-        key: 'O', name: 'Orbit', role: 'Kết nối và điều phối năng lực nghiệp vụ',
-        status: 'Trọng tâm đầu tiên', icon: '🛰️', emphasis: true,
-        desc: 'Orbit kết nối năng lực nghiệp vụ hiện có, điều phối luồng xử lý và mở cách sử dụng hiện đại với ít thay đổi sâu trong lõi. Phần mềm trình diễn Aster đi kèm nhóm Orbit giúp trải nghiệm luồng mà không cần dùng hệ thống đang vận hành.',
-        features: ['Kết nối năng lực từ hệ thống hiện hữu', 'Điều phối luồng nghiệp vụ nhiều bước', 'Báo rõ giao dịch chưa rõ kết quả để đối soát'],
-        link: { label: 'Khám phá Orbit', href: 'orbit/' },
+        title: 'Mô hình NOVA',
+        links: [
+          { label: 'Tổng quan', to: 'nova' },
+          { label: 'Nexus', to: 'nova#nexus' },
+          { label: 'Orbit', to: 'nova#orbit' },
+          { label: 'Vista', to: 'nova#vista' },
+          { label: 'Add-ons', to: 'nova#addons' },
+        ],
       },
       {
-        key: 'V', name: 'Vista', role: 'Không gian làm việc thống nhất',
-        status: 'Trọng tâm đầu tiên', icon: '🖥️', emphasis: true,
-        desc: 'Vista đưa các năng lực nghiệp vụ đến người dùng trong một không gian làm việc nhất quán: menu, tab, biểu mẫu và bảng dữ liệu theo cùng một cách dùng.',
-        features: ['Menu, tab và bảng làm việc', 'Biểu mẫu và thao tác thống nhất', 'Định dạng số, tiền, ngày nhất quán'],
-        link: { label: 'Xem mô hình NOVA', href: 'nova/#families' },
+        title: 'Ứng dụng',
+        links: [
+          { label: 'Quản lý công việc', to: 'home#applications' },
+          { label: 'Lõi bảo hiểm', to: 'insurance' },
+          { label: 'Hiện trạng', to: 'home#status' },
+        ],
       },
     ],
-    supporting: [
-      {
-        key: 'N', name: 'Nexus', role: 'Công cụ phát triển và vận hành',
-        status: 'Đang phát triển', icon: '🛠️', emphasis: false,
-        desc: 'Nhóm công cụ cho đội phát triển và vận hành: build, môi trường, dữ liệu kiểm thử và quản trị dùng chung. Phạm vi định hướng mở rộng sang DevOps, tác vụ batch và vận hành hằng ngày.',
-        features: ['Build và quản trị dùng chung', 'Môi trường và dữ liệu kiểm thử'],
-        link: { label: 'Khám phá Nexus', href: 'nexus/' },
-      },
-      {
-        key: 'A', name: 'Add-ons', role: 'Năng lực bổ sung',
-        status: 'Định hướng dài hạn', icon: '✨', emphasis: false,
-        desc: 'Các hướng bổ sung quanh trục Orbit–Vista, gồm AIRA và AIRAS.',
-        features: ['Các hướng bổ sung quanh trục Orbit–Vista', 'AIRA và AIRAS'],
-        link: { label: 'Xem mô hình NOVA', href: 'nova/#families' },
-      },
-    ],
+    contactTitle: 'Liên hệ',
+    copyright: '© 2026 Binean.',
+    privacy: 'Trang không dùng cookie quảng cáo hay công cụ phân tích. Lựa chọn giao diện được lưu trên trình duyệt của bạn.',
   },
-  strategy: {
-    id: 'trien-khai',
-    eyebrow: 'Cách bắt đầu',
-    title: 'Đánh giá một nghiệp vụ bảo hiểm trước khi mở rộng.',
-    lead: 'Thống nhất điều cần chứng minh, cách đo và điều kiện thực hiện. Kết quả đánh giá là cơ sở để lựa chọn phạm vi đầu tư tiếp theo.',
-    steps: [
-      { num: '01', title: 'Làm rõ hiện trạng', desc: 'Chọn nghiệp vụ bảo hiểm, hệ thống lõi và những ứng dụng đang kết nối; xác định vấn đề ưu tiên.' },
-      { num: '02', title: 'Chốt phạm vi đánh giá', desc: 'Thống nhất mức tương thích cần giữ, dữ liệu kiểm thử, cách đo và tiêu chí nghiệm thu.' },
-      { num: '03', title: 'Kiểm chứng kết quả', desc: 'Đối chiếu kết quả nghiệp vụ, hiệu năng và công sức vận hành với hiện trạng trên cùng phạm vi.' },
-      { num: '04', title: 'Đề xuất bước tiếp theo', desc: 'Xác định phần có thể triển khai hoặc cần kiểm chứng thêm, cùng điều kiện và mức đầu tư dự kiến.' },
-    ],
-    caption: 'Lộ trình hợp tác: bắt đầu từ một nghiệp vụ bảo hiểm, mở rộng bằng giá trị đã đánh giá.',
-    diagram: {
-      alt: 'Lộ trình hợp tác từ nhu cầu doanh nghiệp đến kết quả: chia sẻ nhu cầu, chọn phạm vi, đánh giá và mở rộng.',
-      banner: 'Giá trị tăng dần theo ưu tiên doanh nghiệp',
-      channels: ['Nhu cầu', 'khách hàng · đội ngũ'],
-      facade: ['BENOVA', 'Đồng hành', 'cùng doanh nghiệp'],
-      legacy: ['Giá trị hiện có', 'nghiệp vụ và dữ liệu đã tích lũy'],
-      modern: ['Khả năng mới', 'kết nối · trải nghiệm · vận hành'],
-      target: ['GIÁ TRỊ', 'dài hạn'],
-      phases: ['01 Hiện trạng', '02 Phạm vi', '03 Kiểm chứng', '04 Lộ trình'],
-    },
-  },
-  benefits: {
-    id: 'loi-ich',
-    eyebrow: 'Giá trị hướng tới',
-    title: 'Đổi mới có trọng tâm. Kết quả có cơ sở.',
-    lead: 'Giá trị của NOVA được đánh giá qua khả năng giữ kết nối, khai thác nghiệp vụ và cải thiện cách hệ thống phục vụ doanh nghiệp.',
-    items: [
-      { icon: '💸', title: 'Giữ giá trị nghiệp vụ đã tích lũy', answers: 'Giá trị đã tích lũy', desc: 'Mở rộng khả năng tiếp cận nghiệp vụ hiện có, hạn chế thay đổi các chương trình lõi đã ổn định.' },
-      { icon: '👤', title: 'Kết nối hiện đại, giữ cách làm việc', answers: 'Ứng dụng đang kết nối', desc: 'Ứng dụng hiện tại và kênh mới có thể cùng dùng một lớp kết nối; mức tương thích được đánh giá theo từng hệ thống.' },
-      { icon: '🛡️', title: 'Kiểm soát giao dịch chưa rõ kết quả', answers: 'Chuyển đổi cần kiểm soát', desc: 'Khi kết quả một giao dịch chưa rõ, hệ thống báo để đội vận hành đối soát thay vì tự gửi lại.' },
-      { icon: '🖥️', title: 'Thống nhất trải nghiệm làm việc', answers: 'Trải nghiệm chưa thống nhất', desc: 'Menu, biểu mẫu, bảng dữ liệu và thao tác theo cùng một cách dùng trên nhiều nghiệp vụ.' },
-    ],
-    note: 'Giá trị được đánh giá theo từng phạm vi. Chi phí, bảo mật, giấy phép và yêu cầu vận hành được thống nhất trước khi triển khai.',
-  },
-  cta: {
-    id: 'lien-he',
-    title: 'Chọn một nghiệp vụ bảo hiểm để bắt đầu cùng NOVA.',
-    lead: 'Chia sẻ hệ thống lõi đang sử dụng, các ứng dụng cần giữ kết nối và mục tiêu cần đạt. Binean sẽ cùng bạn xây dựng phạm vi đánh giá phù hợp.',
-    deliverablesLabel: 'Ba nội dung cần làm rõ khi xác định phạm vi',
-    deliverables: [
-      { title: 'Phạm vi nghiệp vụ', desc: 'Hệ thống lõi, ứng dụng và những kết nối cần giữ.' },
-      { title: 'Tiêu chí kiểm chứng', desc: 'Kết quả nghiệp vụ, hiệu năng và vận hành.' },
-      { title: 'Bước tiếp theo', desc: 'Điều kiện triển khai và phạm vi đầu tư dự kiến.' },
-    ],
-    primary: { label: 'Đề xuất đánh giá một nghiệp vụ bảo hiểm', href: `${mail}?subject=${encodeURIComponent('NOVA - Đánh giá một nghiệp vụ bảo hiểm')}&body=${encodeURIComponent('Nghiệp vụ bảo hiểm cần đánh giá:\nHệ thống lõi hiện có:\nỨng dụng hoặc kênh cần giữ kết nối:\nMục tiêu cải thiện:\nThông tin liên hệ:')}` },
-    secondary: { label: 'Xem mô hình NOVA', href: 'nova/' },
-    note: 'Trao đổi ban đầu qua email. Phạm vi, mức sẵn sàng và điều kiện đánh giá sẽ được xác nhận trước khi thực hiện.',
-  },
+
   notFound: {
     title: 'Không tìm thấy trang',
-    desc: 'Đường dẫn bạn mở không tồn tại, hoặc đã thay đổi.',
+    desc: 'Đường dẫn bạn mở không tồn tại hoặc đã thay đổi.',
     home: 'Về trang chủ',
   },
-  footer: {
-    blurb: 'Hiện đại hóa hệ thống lõi bảo hiểm từng bước, giữ giá trị nghiệp vụ. Mở rộng theo ưu tiên và kết quả đánh giá.',
-    columns: [
-      { title: 'Sản phẩm', links: [
-        { label: 'NOVA', href: 'nova/' },
-        { label: 'Nexus', href: 'nexus/' },
-        { label: 'Orbit', href: 'orbit/' },
-        { label: 'Vista', href: 'nova/#families' },
-        { label: 'Add-ons', href: 'nova/#families' },
-      ] },
-      { title: 'Tìm hiểu', links: [
-        { label: 'Nhu cầu', href: '#van-de' },
-        { label: 'Bắt đầu', href: '#trien-khai' },
-        { label: 'Lợi ích', href: '#loi-ich' },
-        { label: 'Liên hệ', href: '#lien-he' },
-      ] },
-    ],
-    legal: [],
-    copyright: '© 2026 BENOVA. All rights reserved.',
+
+  pages: {
+    /* ------------------------------------------------------------ home -- */
+    home: {
+      seo: {
+        title: 'Binean — NOVA, kiến trúc cho phần mềm nghiệp vụ',
+        description: 'Binean phát triển NOVA, mô hình kiến trúc tách phần mềm nghiệp vụ thành bốn nhóm độc lập: nền tảng, backend ứng dụng, giao diện và phần mở rộng AI.',
+        social: 'Bốn nhóm độc lập: nền tảng, backend ứng dụng, giao diện và phần mở rộng AI.',
+      },
+      blocks: [
+        {
+          type: 'hero',
+          eyebrow: 'Binean · Mô hình kiến trúc NOVA',
+          title: 'Kiến trúc cho phần\u00a0mềm nghiệp\u00a0vụ.',
+          accent: 'Rõ từng lớp. Kiểm\u00a0soát từng\u00a0bước.',
+          lead: 'NOVA tách phần mềm nghiệp vụ thành bốn nhóm độc lập: nền tảng, backend ứng dụng, giao diện và phần mở rộng AI. Mỗi nhóm được thiết kế để thay đổi theo nhịp riêng, không kéo theo cả hệ thống.',
+          actions: [
+            { label: 'Xem mô hình NOVA', to: 'nova' },
+            { label: 'Xem ứng dụng đang xây', to: '#applications' },
+          ],
+          note: 'NOVA đang được phát triển. Hiện trạng từng phần được ghi rõ ở cuối trang.',
+          figure: {
+            kind: 'orbit',
+            label: 'Sơ đồ NOVA: Binean ở giữa, bốn nhóm Nexus, Orbit, Vista và Add-ons quay quanh.',
+            nodes: [
+              { key: 'N', role: 'Nền tảng' },
+              { key: 'O', role: 'Backend ứng dụng' },
+              { key: 'V', role: 'Giao diện' },
+              { key: 'A', role: 'Mở rộng AI' },
+            ],
+          },
+        },
+        {
+          type: 'families',
+          id: 'model',
+          eyebrow: 'Mô hình NOVA',
+          title: 'Bốn chữ cái, bốn trách nhiệm.',
+          lead: 'N, O, V, A là bốn nhóm của mô hình. Mỗi ứng dụng nghiệp vụ được xây từ cả bốn, và mỗi nhóm chỉ giữ một trách nhiệm.',
+          items: [
+            { key: 'N', role: 'Nền tảng', desc: 'Phần lõi dùng chung cho mọi ứng dụng: mô tả dữ liệu và màn hình, điều phối luồng công việc, đăng nhập và phân quyền.' },
+            { key: 'O', role: 'Backend ứng dụng', desc: 'Backend riêng của từng ứng dụng: phục vụ nghiệp vụ cho giao diện và kết nối với các hệ thống sẵn có.' },
+            { key: 'V', role: 'Giao diện độc lập', desc: 'Một không gian làm việc cho mọi ứng dụng, với cùng cách dùng menu, tab, biểu mẫu và bảng dữ liệu.' },
+            { key: 'A', role: 'Mở rộng AI', desc: 'AIRA đưa tác nhân AI vào làm việc như một thành viên của đội ngũ, trong phạm vi được giao.' },
+          ],
+          more: { label: 'Đọc về mô hình NOVA', to: 'nova' },
+        },
+        {
+          type: 'features',
+          id: 'principles',
+          tone: 'alt',
+          eyebrow: 'Nguyên tắc thiết kế',
+          title: 'Thiết kế để kiểm soát được.',
+          lead: 'Ba nguyên tắc áp dụng cho mọi ứng dụng xây trên NOVA.',
+          items: [
+            { icon: 'layers', title: 'Thay đổi từng lớp', desc: 'Giao diện, backend và nền tảng tách rời nhau, nên mỗi phần có thể thay đổi và kiểm thử riêng.' },
+            { icon: 'flow', title: 'Mỗi bước có kết quả rõ ràng', desc: 'Một luồng công việc đi qua từng bước với trạng thái được ghi lại. Khi một bước không đi tiếp được, việc được chuyển đến đúng người.' },
+            { icon: 'decide', title: 'Con người quyết định', desc: 'Tác nhân AI làm việc trong phạm vi được giao. Duyệt kế hoạch, trả lời câu hỏi và quyết định khi có vướng mắc là việc của con người.' },
+          ],
+        },
+        {
+          type: 'showcase',
+          id: 'applications',
+          eyebrow: 'Ứng dụng trên NOVA',
+          title: 'Hai ứng dụng, một kiến trúc.',
+          lead: 'Cả hai dùng chung nền tảng, chung không gian làm việc và chung cách kiểm soát.',
+          product: {
+            tag: 'Đang phát triển',
+            name: 'Quản lý công việc cho đội ngũ người và AI',
+            desc: 'Một chủ đề công việc được chia thành các đơn vị nhỏ. Tác nhân AI thực hiện và review chéo; con người duyệt kế hoạch, trả lời câu hỏi và quyết định khi có vướng mắc.',
+          },
+          shots: [
+            {
+              shot: 'home',
+              title: 'Việc đang chờ bạn',
+              caption: 'Ba loại việc cần con người: quyết định, phê duyệt và trả lời. Bên phải là các thành viên AI đang làm việc.',
+              alt: 'Bản thiết kế màn hình chính: danh sách việc đang chờ người dùng quyết định, phê duyệt và trả lời, các chủ đề đang chạy và các thành viên AI đang trực.',
+            },
+            {
+              shot: 'flow',
+              title: 'Luồng của một chủ đề',
+              caption: 'Mỗi đơn vị đi qua các bước chuẩn bị, thực hiện, cổng kiểm tra và review độc lập. Thời gian và chi phí được ghi lại.',
+              alt: 'Bản thiết kế màn hình luồng công việc: sơ đồ các đơn vị với trạng thái từng bước và bảng chi tiết của một bước.',
+            },
+            {
+              shot: 'thread',
+              title: 'Quyết định ngay trong luồng trao đổi',
+              caption: 'Kết quả từng vòng làm việc và nhận xét của người review nằm trong cùng một luồng. Biểu mẫu quyết định nằm ngay cuối.',
+              alt: 'Bản thiết kế màn hình trao đổi của một chủ đề: tin nhắn của các thành viên AI, kết luận review và biểu mẫu quyết định.',
+            },
+          ],
+          disclaimer: 'Các hình trên là bản thiết kế giao diện với dữ liệu mẫu, chưa phải sản phẩm đã phát hành.',
+          second: {
+            tag: 'Ứng dụng đầu tiên · Có bản trình diễn',
+            name: 'Hiện đại hóa hệ thống lõi bảo hiểm',
+            desc: 'Giữ nghiệp vụ và dữ liệu đang vận hành, mở thêm cách kết nối và một không gian làm việc mới, rồi chuyển đổi từng nghiệp vụ khi đủ điều kiện.',
+            link: { label: 'Xem giải pháp', to: 'insurance' },
+          },
+        },
+        {
+          type: 'status',
+          id: 'status',
+          tone: 'alt',
+          eyebrow: 'Hiện trạng',
+          title: 'Đang ở đâu, nói rõ.',
+          lead: 'NOVA đang được phát triển. Bảng dưới đây ghi trạng thái của từng phần ở lần cập nhật gần nhất.',
+          rows: [
+            { name: 'Bốn nhóm của NOVA', desc: 'Nền tảng, backend ứng dụng, giao diện và phần mở rộng AI. Nền tảng là trọng tâm hiện nay.', state: 'Đang phát triển', tone: 'progress' },
+            { name: 'Quản lý công việc cho đội ngũ người và AI', desc: 'Đang xây trên NOVA. Các hình trên trang là bản thiết kế mục tiêu.', state: 'Đang phát triển', tone: 'progress' },
+            { name: 'Hiện đại hóa hệ thống lõi bảo hiểm', desc: 'Có bản trình diễn chạy với phần mềm mẫu. Mức sẵn sàng với từng hệ thống cụ thể được xác nhận qua đánh giá.', state: 'Có bản trình diễn', tone: 'demo' },
+          ],
+          note: 'Chưa có sản phẩm nào phát hành thương mại. Cập nhật tháng 12/2026.',
+        },
+        {
+          type: 'cta',
+          id: 'contact',
+          title: 'Trao đổi với Binean.',
+          lead: 'Bạn muốn hiểu thêm về mô hình NOVA, xem bản trình diễn hoặc có một bài toán cụ thể? Hãy gửi email cho chúng tôi.',
+          action: { label: 'Gửi email cho Binean', subject: 'Binean - Trao đổi về NOVA', body: 'Tôi quan tâm đến:\nTổ chức và vai trò của tôi:\nBài toán hoặc câu hỏi:\n' },
+          note: 'Trao đổi ban đầu qua email.',
+        },
+      ],
+    },
+
+    /* ------------------------------------------------------------ nova -- */
+    nova: {
+      seo: {
+        title: 'NOVA — mô hình kiến trúc của Binean',
+        description: 'NOVA gồm bốn nhóm: Nexus là nền tảng, Orbit là backend ứng dụng, Vista là giao diện độc lập và Add-ons đưa tác nhân AI vào công việc.',
+        social: 'Nexus, Orbit, Vista và Add-ons: bốn nhóm của một mô hình.',
+      },
+      blocks: [
+        {
+          type: 'hero',
+          eyebrow: 'Mô hình NOVA',
+          title: 'Bốn nhóm, một\u00a0mô\u00a0hình.',
+          accent: 'Mỗi nhóm một trách\u00a0nhiệm.',
+          lead: 'NOVA là mô hình kiến trúc của Binean. Nó quy định phần nào thuộc nền tảng, phần nào thuộc ứng dụng, phần nào thuộc giao diện, và tác nhân AI tham gia ở đâu.',
+          actions: [
+            { label: 'Xem bốn nhóm', to: '#nexus' },
+            { label: 'Câu hỏi thường gặp', to: '#faq' },
+          ],
+          figure: {
+            kind: 'layers',
+            label: 'Sơ đồ các lớp của NOVA: con người làm việc trong Vista, bên dưới là backend ứng dụng Orbit và nền tảng Nexus; Add-ons đưa tác nhân AI vào cùng luồng công việc.',
+            people: 'Con người',
+            agents: 'Tác nhân AI',
+            rows: [
+              { key: 'V', role: 'Giao diện độc lập', chips: ['Một không gian làm việc'] },
+              { key: 'O', role: 'Backend ứng dụng', chips: ['Quản lý công việc', 'Lõi bảo hiểm'] },
+              { key: 'N', role: 'Nền tảng', chips: ['Dữ liệu và màn hình', 'Luồng công việc', 'Đăng nhập'] },
+            ],
+            side: { key: 'A', role: 'Mở rộng AI', chips: ['AIRA'] },
+          },
+        },
+        {
+          type: 'family',
+          id: 'nexus',
+          key: 'N',
+          role: 'Nền tảng',
+          title: 'Phần lõi mà mọi ứng dụng dùng chung.',
+          lead: 'Nexus giữ những thứ ứng dụng nào cũng cần, để mỗi ứng dụng không phải tự xây lại.',
+          points: [
+            { title: 'Một cách mô tả dữ liệu và màn hình', desc: 'Kiểu dữ liệu, biểu mẫu và bảng được mô tả một lần và hiểu giống nhau ở backend lẫn giao diện.' },
+            { title: 'Luồng công việc nhiều bước', desc: 'Việc đi qua từng bước với trạng thái rõ ràng. Bước nào cần con người thì dừng lại chờ đúng người.' },
+            { title: 'Một lần đăng nhập', desc: 'Binean ID cấp quyền cho mọi ứng dụng. Mật khẩu chỉ đi tới Binean ID, không tới ứng dụng.' },
+          ],
+          state: 'Đang phát triển · trọng tâm hiện nay',
+          shot: {
+            shot: 'signin',
+            caption: 'Bản thiết kế trang đăng nhập Binean ID.',
+            alt: 'Bản thiết kế trang đăng nhập Binean ID với ô tên đăng nhập và mật khẩu.',
+          },
+        },
+        {
+          type: 'family',
+          id: 'orbit',
+          key: 'O',
+          tone: 'alt',
+          role: 'Backend ứng dụng',
+          title: 'Mỗi ứng dụng một backend, trên nền tảng chung.',
+          lead: 'Orbit phục vụ nghiệp vụ cho giao diện và làm việc với các hệ thống sẵn có của doanh nghiệp.',
+          points: [
+            { title: 'Kết nối với hệ thống sẵn có', desc: 'Ứng dụng mới dùng được chương trình và dữ liệu đang vận hành. Mức tương thích được đánh giá theo từng hệ thống.' },
+            { title: 'Trả về dữ liệu, kết quả và mô tả màn hình', desc: 'Backend nói rõ cần hiển thị gì. Giao diện chỉ việc dựng lại theo cùng một cách.' },
+            { title: 'Ranh giới rõ với nghiệp vụ gốc', desc: 'Quyền và quy tắc nghiệp vụ vẫn thuộc về hệ thống chịu trách nhiệm về chúng.' },
+          ],
+          state: 'Đang phát triển · đã phục vụ bản trình diễn bảo hiểm',
+        },
+        {
+          type: 'family',
+          id: 'vista',
+          key: 'V',
+          role: 'Giao diện độc lập',
+          title: 'Một không gian làm việc cho mọi ứng dụng.',
+          lead: 'Vista không gắn với một ứng dụng nào. Người dùng học cách dùng một lần và gặp lại nó ở mọi nghiệp vụ.',
+          points: [
+            { title: 'Cùng một khung làm việc', desc: 'Thanh điều hướng, các ngăn và tab giống nhau ở mọi ứng dụng.' },
+            { title: 'Màn hình dựng từ mô tả', desc: 'Biểu mẫu và bảng dữ liệu được dựng từ mô tả do backend gửi tới, bằng cùng một bộ thành phần.' },
+            { title: 'Định dạng nhất quán', desc: 'Số, tiền và ngày hiển thị theo cùng một quy ước ở mọi màn hình.' },
+          ],
+          state: 'Đang phát triển · dùng chung cho cả hai ứng dụng',
+          shot: {
+            shot: 'thread',
+            caption: 'Bản thiết kế khung làm việc của Vista: điều hướng bên trái, nội dung ở giữa, chi tiết bên phải.',
+            alt: 'Bản thiết kế khung làm việc ba ngăn của Vista với danh sách chủ đề, luồng trao đổi và bảng chi tiết.',
+          },
+        },
+        {
+          type: 'family',
+          id: 'addons',
+          key: 'A',
+          tone: 'alt',
+          role: 'Mở rộng AI',
+          title: 'Tác nhân AI là thành viên của đội ngũ.',
+          lead: 'AIRA là phần mở rộng đầu tiên của NOVA. Nó đưa tác nhân AI vào cùng luồng công việc với con người, với vị trí và phạm vi được giao rõ ràng.',
+          points: [
+            { title: 'Làm việc trong phạm vi được giao', desc: 'Mỗi thành viên AI nhận việc theo vị trí của mình trong tổ chức.' },
+            { title: 'Chạy trong hạ tầng của tổ chức', desc: 'AIRA được thiết kế để chạy gần mã nguồn và dữ liệu của tổ chức.' },
+            { title: 'Con người giữ quyền quyết định', desc: 'Duyệt kế hoạch, trả lời câu hỏi và quyết định khi có vướng mắc là việc của con người.' },
+          ],
+          state: 'Đang phát triển',
+        },
+        {
+          type: 'steps',
+          id: 'together',
+          eyebrow: 'Phối hợp',
+          title: 'Một việc đi qua NOVA như thế nào.',
+          lead: 'Bốn nhóm tách rời nhưng cùng phục vụ một luồng.',
+          items: [
+            { title: 'Người dùng thao tác trong Vista', desc: 'Mọi nghiệp vụ mở ra trong cùng một không gian làm việc.' },
+            { title: 'Backend ứng dụng xử lý', desc: 'Orbit thực hiện nghiệp vụ và gọi tới hệ thống sẵn có khi cần.' },
+            { title: 'Nền tảng điều phối', desc: 'Nexus đưa việc qua từng bước và ghi lại kết quả.' },
+            { title: 'Việc trở lại đúng người', desc: 'Bước cần quyết định được giao cho một người hoặc một tác nhân AI trong phạm vi của họ.' },
+          ],
+        },
+        {
+          type: 'apps',
+          id: 'apps',
+          tone: 'alt',
+          eyebrow: 'Ứng dụng trên NOVA',
+          title: 'Mô hình được kiểm chứng bằng ứng dụng.',
+          items: [
+            { tag: 'Đang phát triển', name: 'Quản lý công việc cho đội ngũ người và AI', desc: 'Con người và tác nhân AI cùng hoàn thành công việc theo một quy trình có kiểm soát.', link: { label: 'Xem bản thiết kế', to: 'home#applications' } },
+            { tag: 'Có bản trình diễn', name: 'Hiện đại hóa hệ thống lõi bảo hiểm', desc: 'Mở rộng trên hệ thống lõi hiện có, chuyển đổi từng nghiệp vụ khi đủ điều kiện.', link: { label: 'Xem giải pháp', to: 'insurance' } },
+          ],
+        },
+        {
+          type: 'faq',
+          id: 'faq',
+          eyebrow: 'Hỏi đáp',
+          title: 'Câu hỏi thường gặp.',
+          items: [
+            { q: 'NOVA là sản phẩm hay kiến trúc?', a: 'NOVA là mô hình kiến trúc. Sản phẩm là các ứng dụng xây trên mô hình đó; hai ứng dụng đầu tiên được giới thiệu ở trang chủ.' },
+            { q: 'NOVA có chỉ dành cho bảo hiểm không?', a: 'Không. Bảo hiểm là ứng dụng đầu tiên. Mô hình không gắn với một ngành nào.' },
+            { q: 'Có phải dùng cả bốn nhóm cùng lúc không?', a: 'Bốn nhóm được thiết kế tách rời. Phạm vi áp dụng được xác định theo từng bài toán cụ thể.' },
+            { q: 'Tác nhân AI được tự quyết định những gì?', a: 'Tác nhân AI làm việc trong phạm vi được giao. Duyệt kế hoạch, trả lời câu hỏi và quyết định khi có vướng mắc do con người thực hiện.' },
+            { q: 'Hiện đã dùng được chưa?', a: 'NOVA đang được phát triển và chưa có sản phẩm phát hành thương mại. Hiện trạng từng phần được ghi ở trang chủ.' },
+          ],
+        },
+        {
+          type: 'cta',
+          id: 'contact',
+          title: 'Trao đổi về mô hình NOVA.',
+          lead: 'Chia sẻ bài toán của bạn. Chúng tôi sẽ cùng xem mô hình phù hợp ở đâu và chưa phù hợp ở đâu.',
+          action: { label: 'Gửi email cho Binean', subject: 'Binean - Trao đổi về mô hình NOVA', body: 'Tôi quan tâm đến:\nTổ chức và vai trò của tôi:\nBài toán hoặc câu hỏi:\n' },
+          note: 'Trao đổi ban đầu qua email.',
+        },
+      ],
+    },
+
+    /* ------------------------------------------------------- insurance -- */
+    insurance: {
+      seo: {
+        title: 'Hiện đại hóa hệ thống lõi bảo hiểm — Binean',
+        description: 'Giữ nghiệp vụ và dữ liệu đang vận hành, mở thêm cách kết nối và một không gian làm việc mới, rồi chuyển đổi từng nghiệp vụ bảo hiểm khi đủ điều kiện.',
+        social: 'Giữ nghiệp vụ đang vận hành. Chuyển đổi từng nghiệp vụ khi đủ điều kiện.',
+      },
+      blocks: [
+        {
+          type: 'hero',
+          eyebrow: 'Ứng dụng trên NOVA · Bảo hiểm',
+          title: 'Hiện\u00a0đại\u00a0hóa hệ\u00a0thống lõi\u00a0bảo\u00a0hiểm.',
+          accent: 'Từng bước, có\u00a0kiểm\u00a0soát.',
+          lead: 'Giữ nghiệp vụ và dữ liệu đang vận hành. Mở thêm cách kết nối và một không gian làm việc mới. Chuyển đổi từng nghiệp vụ khi đủ điều kiện.',
+          actions: [
+            { label: 'Đề xuất đánh giá một nghiệp vụ', to: '#contact' },
+            { label: 'Xem cách tiếp cận', to: '#approach' },
+          ],
+          note: 'Có bản trình diễn chạy với phần mềm mẫu. Mức sẵn sàng với từng hệ thống cụ thể được xác nhận qua đánh giá.',
+          figure: {
+            kind: 'bridge',
+            label: 'Sơ đồ cách tiếp cận: hệ thống lõi hiện có được giữ nguyên, Orbit kết nối với nó, Vista đưa nghiệp vụ tới người dùng; ứng dụng đang dùng giữ cách tích hợp quen thuộc.',
+            core: { title: 'Hệ thống lõi hiện có', chips: ['Nghiệp vụ', 'Dữ liệu'], note: 'Giữ nguyên' },
+            link: { key: 'O', role: 'Kết nối và điều phối' },
+            top: { key: 'V', role: 'Không gian làm việc mới' },
+            existing: { title: 'Ứng dụng đang dùng', note: 'Giữ cách tích hợp quen thuộc' },
+          },
+        },
+        {
+          type: 'features',
+          id: 'problem',
+          eyebrow: 'Bài toán',
+          title: 'Hệ thống lõi cần tiến lên. Giá\u00a0trị nghiệp\u00a0vụ cần\u00a0được\u00a0giữ.',
+          lead: 'Đổi mới hệ thống lõi bảo hiểm chạm tới nghiệp vụ, dữ liệu và cách đội ngũ vận hành.',
+          items: [
+            { icon: 'vault', title: 'Giá trị đã tích lũy', desc: 'Quy tắc nghiệp vụ, dữ liệu và kinh nghiệm vận hành nhiều năm không thể viết lại trong một lần.' },
+            { icon: 'plug', title: 'Những kết nối đang chạy', desc: 'Một thay đổi trong lõi kéo theo giao diện và các hệ thống tích hợp. Phạm vi ảnh hưởng cần được biết trước.' },
+            { icon: 'layout', title: 'Trải nghiệm chưa thống nhất', desc: 'Mỗi nghiệp vụ một kiểu menu, biểu mẫu và bảng dữ liệu, nên người dùng phải học lại nhiều lần.' },
+          ],
+        },
+        {
+          type: 'features',
+          id: 'approach',
+          tone: 'alt',
+          eyebrow: 'Cách tiếp cận',
+          title: 'Mở rộng trước, chuyển đổi sau.',
+          lead: 'Hệ thống lõi tiếp tục chịu trách nhiệm về quyền và quy tắc nghiệp vụ. Phần mới được thêm vào bên cạnh, từng lớp một.',
+          items: [
+            { key: 'O', title: 'Kết nối với lõi hiện có', desc: 'Orbit làm việc với chương trình và dữ liệu hiện hữu và điều phối các bước của một nghiệp vụ. Ứng dụng đang dùng giữ cách tích hợp quen thuộc.' },
+            { key: 'V', title: 'Một không gian làm việc', desc: 'Vista đưa các nghiệp vụ về cùng một cách dùng: menu, tab, biểu mẫu và bảng dữ liệu. Có thể chạy song song với giao diện hiện tại.' },
+            { icon: 'tool', title: 'Công cụ cho đội phát triển và vận hành', desc: 'Build chương trình, làm mới môi trường và chuẩn bị dữ liệu kiểm thử bằng cùng một bộ công cụ.' },
+          ],
+        },
+        {
+          type: 'statement',
+          eyebrow: 'Nguyên tắc vận hành',
+          title: 'Giao dịch chưa rõ kết quả không bị gửi lại âm thầm.',
+          text: 'Khi kết quả của một giao dịch chưa rõ, hệ thống dừng và báo để đội vận hành đối soát. Hết thời gian chờ không có nghĩa là giao dịch đã hoàn tác.',
+        },
+        {
+          type: 'steps',
+          id: 'start',
+          tone: 'alt',
+          eyebrow: 'Cách bắt đầu',
+          title: 'Bắt đầu từ một nghiệp vụ.',
+          lead: 'Thống nhất điều cần chứng minh và cách đo trước khi mở rộng.',
+          items: [
+            { title: 'Làm rõ hiện trạng', desc: 'Chọn một nghiệp vụ bảo hiểm, hệ thống lõi và các ứng dụng đang kết nối; xác định vấn đề ưu tiên.' },
+            { title: 'Chốt phạm vi đánh giá', desc: 'Thống nhất mức tương thích cần giữ, dữ liệu kiểm thử, cách đo và tiêu chí nghiệm thu.' },
+            { title: 'Kiểm chứng kết quả', desc: 'Đối chiếu kết quả nghiệp vụ, hiệu năng và công sức vận hành với hiện trạng trên cùng phạm vi.' },
+            { title: 'Quyết định bước tiếp theo', desc: 'Xác định phần có thể triển khai hoặc cần kiểm chứng thêm, cùng điều kiện và mức đầu tư dự kiến.' },
+          ],
+        },
+        {
+          type: 'faq',
+          id: 'faq',
+          eyebrow: 'Hỏi đáp',
+          title: 'Những điều cần rõ trước khi bắt đầu.',
+          items: [
+            { q: 'Có phải thay toàn bộ hệ thống lõi ngay từ đầu không?', a: 'Không. Có thể bắt đầu bằng việc để Orbit làm việc với chương trình và dữ liệu hiện có, sau khi kiểm tra tương thích. Mỗi nghiệp vụ được chuyển đổi khi đủ điều kiện, với phạm vi và kiểm thử riêng.' },
+            { q: 'Vista có thay giao diện hiện tại ngay không?', a: 'Không bắt buộc. Có thể bắt đầu với một nhóm chức năng và chạy song song với giao diện hiện tại.' },
+            { q: 'Bản trình diễn chạy trên gì?', a: 'Trên Aster, phần mềm mẫu đi kèm, nên có thể xem trọn một luồng mà không dùng tới hệ thống đang vận hành. Đánh giá trên hệ thống thật vẫn cần rà soát tương thích và thống nhất phạm vi kiểm thử.' },
+            { q: 'Bắt đầu từ một nghiệp vụ nghĩa là thế nào?', a: 'Chọn một chức năng cụ thể, thống nhất hiện trạng, tiêu chí nghiệm thu và những kết nối cần giữ. Kết quả đánh giá là cơ sở để quyết định mở rộng hay kiểm chứng thêm.' },
+            { q: 'Cần chuẩn bị gì cho một lần đánh giá?', a: 'Một nghiệp vụ cần đánh giá, thông tin về hệ thống lõi và các ứng dụng đang kết nối, mục tiêu cần đạt và dữ liệu kiểm thử được phép dùng. Chi phí, bảo mật và điều kiện vận hành được thống nhất trước khi bắt đầu.' },
+          ],
+        },
+        {
+          type: 'cta',
+          id: 'contact',
+          title: 'Chọn một nghiệp vụ bảo hiểm để bắt đầu.',
+          lead: 'Chia sẻ hệ thống lõi đang dùng, các ứng dụng cần giữ kết nối và mục tiêu cần đạt. Binean sẽ cùng bạn xác định phạm vi đánh giá.',
+          action: { label: 'Đề xuất đánh giá một nghiệp vụ', subject: 'Binean - Đánh giá một nghiệp vụ bảo hiểm', body: 'Nghiệp vụ bảo hiểm cần đánh giá:\nHệ thống lõi hiện có:\nỨng dụng hoặc kênh cần giữ kết nối:\nMục tiêu cải thiện:\nThông tin liên hệ:\n' },
+          note: 'Trao đổi ban đầu qua email. Phạm vi và điều kiện đánh giá được xác nhận trước khi thực hiện.',
+        },
+      ],
+    },
   },
 };

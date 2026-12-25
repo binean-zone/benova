@@ -1,73 +1,77 @@
 /**
- * BENOVA — hành vi phía client.
+ * binean.com — hành vi phía trình duyệt.
  *
- * Không phụ thuộc thư viện ngoài: theme sáng/tối, menu mobile, hiệu ứng
- * reveal khi cuộn và highlight mục điều hướng đang xem.
+ * Không dùng thư viện ngoài: nút đổi theme, menu trên màn hình hẹp, viền
+ * header khi cuộn và hiệu ứng hiện dần. Trang vẫn đủ nội dung nếu file này
+ * không chạy.
  */
 (function () {
   'use strict';
 
-  var doc = document.documentElement;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  var THEME_KEY = 'binean-theme';
+  var THEME_COLORS = { light: '#ffffff', dark: '#0a121e' };
 
   /* ------------------------------------------------------------ theme -- */
 
-  var THEME_KEY = 'benova-theme';
-  var toggle = document.getElementById('theme-toggle');
+  var themeToggle = document.getElementById('theme-toggle');
+  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function currentTheme() {
+    var chosen = root.getAttribute('data-theme');
+    if (chosen === 'light' || chosen === 'dark') return chosen;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
 
   function applyTheme(theme) {
-    doc.setAttribute('data-theme', theme);
+    root.setAttribute('data-theme', theme);
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch (e) {
-      /* chế độ riêng tư: bỏ qua, theme vẫn đổi trong phiên hiện tại */
+      /* Chế độ riêng tư: theme vẫn đổi trong lần xem này. */
     }
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f9fc' : '#0a192f');
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', THEME_COLORS[theme]);
   }
 
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      applyTheme(doc.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
     });
   }
 
-  /* ------------------------------------------------------ menu mobile -- */
+  /* ------------------------------------------------------------- menu -- */
 
   var navToggle = document.getElementById('nav-toggle');
   var nav = document.getElementById('site-nav');
 
-  function closeNav() {
-    if (!nav || !navToggle) return;
-    nav.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', navToggle.dataset.labelOpen || '');
+  function setNav(open) {
+    nav.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? navToggle.dataset.labelClose : navToggle.dataset.labelOpen);
   }
 
   if (navToggle && nav) {
     navToggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.setAttribute(
-        'aria-label',
-        (open ? navToggle.dataset.labelClose : navToggle.dataset.labelOpen) || ''
-      );
+      setNav(navToggle.getAttribute('aria-expanded') !== 'true');
     });
 
     nav.addEventListener('click', function (event) {
-      if (event.target.closest('a')) closeNav();
+      if (event.target.closest('a')) setNav(false);
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeNav();
+      if (event.key !== 'Escape' || navToggle.getAttribute('aria-expanded') !== 'true') return;
+      setNav(false);
+      navToggle.focus();
     });
 
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 860) closeNav();
+    window.matchMedia('(min-width: 62.01rem)').addEventListener('change', function (event) {
+      if (event.matches) setNav(false);
     });
   }
 
-  /* ------------------------------------------------- header khi cuộn --- */
+  /* ----------------------------------------------------------- header -- */
 
   var header = document.getElementById('site-header');
 
@@ -78,65 +82,34 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* --------------------------------------------------- reveal on scroll */
+  /* -------------------------------------------------------- hiện dần -- */
 
-  var revealables = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealables.forEach(function (el) {
-      el.classList.add('is-visible');
-    });
-  } else {
-    // Stagger theo vị trí trong cùng một nhóm cha để card hiện lần lượt.
-    revealables.forEach(function (el) {
-      var siblings = Array.prototype.filter.call(el.parentNode.children, function (child) {
-        return child.classList.contains('reveal');
-      });
-      var index = siblings.indexOf(el);
-      if (index > 0) el.style.setProperty('--delay', Math.min(index, 5) * 80 + 'ms');
-    });
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var targets = document.querySelectorAll(
+      '.sec__head, .fams > li, .feats > li, .product__intro, .shot, .appcard, .status, .family__text, .points > li, .steps > li, .faq, .cta__card'
+    );
 
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
+          entry.target.classList.add('is-in');
           observer.unobserve(entry.target);
         });
       },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
     );
 
-    revealables.forEach(function (el) {
+    Array.prototype.forEach.call(targets, function (el) {
+      /* Phần đã nằm trong màn hình lúc tải thì để yên, không ẩn rồi hiện lại. */
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      var siblings = el.parentNode ? el.parentNode.children : [];
+      var index = Array.prototype.indexOf.call(siblings, el);
+      if (el.matches('li') && index > 0) el.style.setProperty('--delay', Math.min(index, 4) * 70 + 'ms');
+      el.classList.add('js-reveal');
       observer.observe(el);
     });
   }
-
-  /* ---------------------------------------------------------- scrollspy */
-
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
-  var sections = navLinks
-    .map(function (link) {
-      return document.querySelector(link.getAttribute('href'));
-    })
-    .filter(Boolean);
-
-  if (sections.length && 'IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach(function (link) {
-            link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id);
-          });
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' }
-    );
-
-    sections.forEach(function (section) {
-      spy.observe(section);
-    });
-  }
-
 })();

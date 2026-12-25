@@ -2,58 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://binean.com/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/" />
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/"/>
   </url>
   <url>
     <loc>https://binean.com/en/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/"/>
   </url>
   <url>
     <loc>https://binean.com/nova/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/nova/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/nova/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/nova/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/nova/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/nova/"/>
   </url>
   <url>
     <loc>https://binean.com/en/nova/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/nova/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/nova/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/nova/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/nova/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/nova/"/>
   </url>
   <url>
-    <loc>https://binean.com/nexus/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/nexus/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/nexus/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://binean.com/insurance/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/insurance/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/insurance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/insurance/"/>
   </url>
   <url>
-    <loc>https://binean.com/en/nexus/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/nexus/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/nexus/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://binean.com/orbit/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/orbit/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/orbit/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://binean.com/en/orbit/</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/orbit/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/orbit/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://binean.com/en/insurance/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://binean.com/insurance/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://binean.com/en/insurance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://binean.com/insurance/"/>
   </url>
 </urlset>
