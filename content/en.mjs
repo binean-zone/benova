@@ -205,7 +205,7 @@ export default {
             agents: 'AI agents',
             rows: [
               { key: 'V', role: 'Independent frontend', chips: ['One workspace'] },
-              { key: 'O', role: 'Application backend', chips: ['Business functions', 'Existing systems'] },
+              { key: 'O', role: 'Application backend', chips: ['ORDO', 'LUNA'] },
               { key: 'N', role: 'Platform', chips: ['Data and screens', 'Workflows', 'Sign-in'] },
             ],
             side: { key: 'A', role: 'AI extensions', chips: ['Agents'] },
@@ -237,7 +237,7 @@ export default {
           tone: 'alt',
           role: 'Application backend',
           title: 'One backend per application, on a shared platform.',
-          lead: 'Orbit serves business functions to the interface and works with the organization’s existing systems.',
+          lead: 'Orbit is the position of the application backend: it serves business functions to the interface and works with the organization’s existing systems. Every project has its own backend in this position; for ORDO, that backend is ORDO itself.',
           points: [
             { title: 'Connects to existing systems', desc: 'A new application can use the programs and data already in service. Compatibility is assessed for each system.' },
             { title: 'Returns data, results and screen definitions', desc: 'The backend states what needs to be shown. The interface renders it the same way every time.' },
@@ -406,9 +406,10 @@ export default {
           id: 'on-nova',
           tone: 'alt',
           eyebrow: 'On NOVA',
-          title: 'ORDO is built on the NOVA families.',
-          lead: 'ORDO does not rebuild a platform of its own. It uses the parts that every project on NOVA shares.',
+          title: 'ORDO in the NOVA model.',
+          lead: 'Among the four NOVA families, ORDO sits in the Orbit position: it is the application backend. The other three are the parts that every project on NOVA shares.',
           items: [
+            { key: 'O', title: 'ORDO is the application backend', desc: 'ORDO keeps the topics, plans, units and positions, and decides which work is waiting for whom.' },
             { key: 'V', title: 'The workspace', desc: 'The topic list, the workflow and the conversation thread open in the Vista working frame.' },
             { key: 'N', title: 'Workflows and sign-in', desc: 'Nexus moves each unit through its steps, records the results and grants sign-in through Binean ID.' },
             { key: 'A', title: 'AI members', desc: 'AIRA brings AI agents into the work by position and assigned scope.' },
@@ -423,7 +424,7 @@ export default {
             { q: 'Can ORDO be used today?', a: 'Not yet. ORDO is in development and has not been released. The images on this page are design previews of the target, with sample data.' },
             { q: 'What can AI agents decide on their own?', a: 'AI agents work within their assigned scope. Approving plans, answering questions and deciding when a unit runs out of rounds stay with people.' },
             { q: 'Is ORDO only for software development?', a: 'The examples on this page are software work because that is the kind of work ORDO is being built to serve first. The model of topics, units and positions is not tied to any kind of work.' },
-            { q: 'How does ORDO relate to NOVA?', a: 'ORDO is a project built on NOVA. It uses the Vista workspace, the Nexus platform and the AI members of AIRA.' },
+            { q: 'How does ORDO relate to NOVA?', a: 'ORDO is a project built on NOVA. In this model ORDO is the application backend, in the Orbit position; it uses the Vista workspace, the Nexus platform and the AI members of AIRA.' },
           ],
         },
         {

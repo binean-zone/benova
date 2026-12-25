@@ -354,7 +354,7 @@ ${list(b.items, (item) => {
     section(
       b,
       `${sectionHead(b)}
-      <ul class="feats">
+      <ul class="feats${b.items.length === 4 ? ' feats--pairs' : ''}">
 ${list(b.items, (item) => `        <li class="feat">
           ${item.key ? `<p class="feat__fam">${fam(item.key)}<span>${esc(families[item.key].name)}</span></p>` : `<span class="feat__icon">${icon(item.icon, 22)}</span>`}
           <h3>${esc(item.title)}</h3>

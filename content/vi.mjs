@@ -203,7 +203,7 @@ export default {
             agents: 'Tác nhân AI',
             rows: [
               { key: 'V', role: 'Giao diện độc lập', chips: ['Một không gian làm việc'] },
-              { key: 'O', role: 'Backend ứng dụng', chips: ['Nghiệp vụ', 'Hệ thống sẵn có'] },
+              { key: 'O', role: 'Backend ứng dụng', chips: ['ORDO', 'LUNA'] },
               { key: 'N', role: 'Nền tảng', chips: ['Dữ liệu và màn hình', 'Luồng công việc', 'Đăng nhập'] },
             ],
             side: { key: 'A', role: 'Mở rộng AI', chips: ['Tác nhân'] },
@@ -235,7 +235,7 @@ export default {
           tone: 'alt',
           role: 'Backend ứng dụng',
           title: 'Mỗi ứng dụng một backend, trên nền tảng chung.',
-          lead: 'Orbit phục vụ nghiệp vụ cho giao diện và làm việc với các hệ thống sẵn có của doanh nghiệp.',
+          lead: 'Orbit là vị trí của backend ứng dụng: phục vụ nghiệp vụ cho giao diện và làm việc với các hệ thống sẵn có của doanh nghiệp. Mỗi dự án có backend của mình ở vị trí này; với ORDO, đó chính là ORDO.',
           points: [
             { title: 'Kết nối với hệ thống sẵn có', desc: 'Ứng dụng mới dùng được chương trình và dữ liệu đang vận hành. Mức tương thích được đánh giá theo từng hệ thống.' },
             { title: 'Trả về dữ liệu, kết quả và mô tả màn hình', desc: 'Backend nói rõ cần hiển thị gì. Giao diện chỉ việc dựng lại theo cùng một cách.' },
@@ -404,9 +404,10 @@ export default {
           id: 'on-nova',
           tone: 'alt',
           eyebrow: 'Trên NOVA',
-          title: 'ORDO được xây trên các nhóm của NOVA.',
-          lead: 'ORDO không tự xây lại nền tảng. Nó dùng những phần mà mọi dự án trên NOVA dùng chung.',
+          title: 'ORDO trong mô hình NOVA.',
+          lead: 'Trong bốn nhóm của NOVA, ORDO đứng ở vị trí Orbit: nó là backend ứng dụng. Ba nhóm còn lại là những phần mọi dự án trên NOVA dùng chung.',
           items: [
+            { key: 'O', title: 'ORDO là backend ứng dụng', desc: 'ORDO giữ chủ đề, kế hoạch, đơn vị và vị trí, và quyết định việc nào đang chờ ai.' },
             { key: 'V', title: 'Không gian làm việc', desc: 'Danh sách chủ đề, luồng công việc và luồng trao đổi mở ra trong khung làm việc của Vista.' },
             { key: 'N', title: 'Luồng công việc và đăng nhập', desc: 'Nexus đưa từng đơn vị qua các bước, ghi lại kết quả và cấp quyền đăng nhập qua Binean ID.' },
             { key: 'A', title: 'Thành viên AI', desc: 'AIRA đưa tác nhân AI vào làm việc theo vị trí và phạm vi được giao.' },
@@ -421,7 +422,7 @@ export default {
             { q: 'ORDO đã dùng được chưa?', a: 'Chưa. ORDO đang được phát triển và chưa phát hành. Các hình trên trang là bản thiết kế mục tiêu với dữ liệu mẫu.' },
             { q: 'Tác nhân AI được tự quyết định những gì?', a: 'Tác nhân AI làm việc trong phạm vi được giao. Duyệt kế hoạch, trả lời câu hỏi và quyết định khi một đơn vị hết số vòng làm lại là việc của con người.' },
             { q: 'ORDO chỉ dành cho việc phát triển phần mềm?', a: 'Các ví dụ trên trang là công việc phần mềm vì đó là loại việc ORDO được xây để phục vụ trước tiên. Mô hình chủ đề, đơn vị và vị trí không gắn với một loại công việc nào.' },
-            { q: 'ORDO liên quan gì tới NOVA?', a: 'ORDO là một dự án xây trên NOVA. Nó dùng không gian làm việc Vista, nền tảng Nexus và các thành viên AI của AIRA.' },
+            { q: 'ORDO liên quan gì tới NOVA?', a: 'ORDO là một dự án xây trên NOVA. Trong mô hình này ORDO là backend ứng dụng, ở vị trí của Orbit; nó dùng không gian làm việc Vista, nền tảng Nexus và các thành viên AI của AIRA.' },
           ],
         },
         {
