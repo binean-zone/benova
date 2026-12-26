@@ -1,8 +1,10 @@
 /**
- * NGUỒN NỘI DUNG tiếng Việt cho cả bốn trang: trang chủ, NOVA, ORDO và LUNA.
+ * NGUỒN NỘI DUNG tiếng Việt cho trang chủ, ORDO và LUNA. Trang NOVA đang ẩn:
+ * nội dung vẫn ở đây nhưng không được sinh ra (xem `hiddenRoutes` trong
+ * `shared.mjs`).
  *
  * Mỗi trang là một danh sách khối (`blocks`); `scripts/build.mjs` dựng từng
- * khối theo `type`. Liên kết viết bằng `to`: tên trang (`nova`), trang kèm
+ * khối theo `type`. Liên kết viết bằng `to`: tên trang (`ordo`), trang kèm
  * mục (`home#status`) hoặc mục trong trang hiện tại (`#contact`).
  * Sửa file này thì sửa cả `en.mjs`: build sẽ dừng nếu hai bản lệch cấu trúc.
  */
@@ -29,29 +31,28 @@ export default {
   nav: [
     { label: 'ORDO', to: 'ordo' },
     { label: 'LUNA', to: 'luna' },
-    { label: 'NOVA', to: 'nova' },
     { label: 'Hiện trạng', to: 'home#status' },
   ],
 
   footer: {
-    blurb: 'Binean xây ORDO và LUNA trên NOVA, thiết kế chung cho phần mềm nghiệp vụ.',
+    blurb: 'Binean xây ORDO và LUNA: phần mềm nghiệp vụ mà bạn kiểm soát được, từng bước một.',
     columns: [
       {
-        title: 'Mô hình NOVA',
+        title: 'ORDO',
         links: [
-          { label: 'Tổng quan', to: 'nova' },
-          { label: 'Nexus', to: 'nova#nexus' },
-          { label: 'Orbit', to: 'nova#orbit' },
-          { label: 'Vista', to: 'nova#vista' },
-          { label: 'AIRA', to: 'nova#aira' },
+          { label: 'Tổng quan', to: 'ordo' },
+          { label: 'Cách làm việc', to: 'ordo#how' },
+          { label: 'Hiện trạng', to: 'ordo#status' },
+          { label: 'Hỏi đáp', to: 'ordo#faq' },
         ],
       },
       {
-        title: 'Sản phẩm',
+        title: 'LUNA',
         links: [
-          { label: 'ORDO', to: 'ordo' },
-          { label: 'LUNA', to: 'luna' },
-          { label: 'Hiện trạng', to: 'home#status' },
+          { label: 'Tổng quan', to: 'luna' },
+          { label: 'Năng lực', to: 'luna#demo' },
+          { label: 'Cách bắt đầu', to: 'luna#start' },
+          { label: 'Hỏi đáp', to: 'luna#faq' },
         ],
       },
     ],
@@ -153,7 +154,7 @@ export default {
           lead: 'Đây là những gì bạn có thể kỳ vọng ở mọi thứ Binean xây.',
           items: [
             { title: 'Thay đổi từng phần', desc: 'ORDO chạy kế hoạch từng việc một. LUNA cải thiện từng dịch vụ một. Không có lần nào phải đổi tất cả cùng lúc.' },
-            { title: 'Bước nào cũng để lại bằng chứng', desc: 'Kết quả kiểm tra, nhận xét của bên xem lại và nhật ký yêu cầu được lưu cùng công việc, không nằm trong một phiên làm việc đã đóng.' },
+            { title: 'Bước nào cũng để lại bằng chứng', desc: 'Kết quả kiểm tra, nhận xét của bên xem lại và nhật ký yêu cầu được lưu cùng công việc, để về sau ai cũng xem lại được.' },
             { title: 'Phần quyết định có người chịu trách nhiệm', desc: 'Máy và AI làm phần của mình. Duyệt kế hoạch, và quyết định khi một việc bị kẹt hay một giao dịch chưa rõ kết quả, là việc của con người.' },
           ],
         },
@@ -162,8 +163,7 @@ export default {
           id: 'model',
           eyebrow: 'Thiết kế chung',
           title: 'Phía sau cả hai là NOVA.',
-          text: 'NOVA là cách Binean thiết kế phần mềm nghiệp vụ: nền tảng, backend, giao diện và tác nhân AI là bốn nhóm tách rời. Nhờ vậy mỗi sản phẩm chỉ phải xây phần backend của riêng mình.',
-          more: { label: 'Đọc về NOVA', to: 'nova' },
+          text: 'NOVA là cách Binean thiết kế phần mềm nghiệp vụ: nền tảng, backend, giao diện và tác nhân AI là bốn nhóm tách rời, tức bốn hành tinh N, O, V, A trong hình ở đầu trang. Nhờ vậy hai sản phẩm dùng chung một giao diện và một cách đăng nhập, và mỗi sản phẩm chỉ phải xây phần backend của riêng mình.',
         },
         {
           type: 'status',
@@ -183,7 +183,7 @@ export default {
           id: 'contact',
           title: 'Trao đổi với Binean.',
           lead: 'Bạn đang tự tay điều phối công việc giữa người và AI, hay đang cân nhắc cách hiện đại hóa một hệ thống lõi? Hãy kể cho chúng tôi bài toán của bạn.',
-          action: { label: 'Gửi email cho Binean', subject: 'Binean - Trao đổi', body: 'Tôi quan tâm đến (ORDO, LUNA hoặc NOVA):\nTổ chức và vai trò của tôi:\nBài toán hoặc câu hỏi:\n' },
+          action: { label: 'Gửi email cho Binean', subject: 'Binean - Trao đổi', body: 'Tôi quan tâm đến (ORDO hoặc LUNA):\nTổ chức và vai trò của tôi:\nBài toán hoặc câu hỏi:\n' },
           note: 'Trao đổi ban đầu qua email.',
         },
       ],
@@ -514,10 +514,9 @@ export default {
           title: 'Câu hỏi thường gặp về ORDO.',
           items: [
             { q: 'ORDO đã dùng được chưa?', a: 'Chưa. ORDO đang được phát triển; chưa có bản phát hành và chưa có giá. Mục Hiện trạng ở trên ghi rõ phần nào đã chạy và phần nào còn là thiết kế.' },
-            { q: 'ORDO khác gì một công cụ quản lý công việc thông thường?', a: 'Công cụ quản lý công việc ghi lại rằng việc đã chuyển trạng thái. ORDO làm cho việc chạy: giao từng bước cho đúng thành viên, chạy các bước kiểm tra, dừng lại khi cần người quyết định, và giữ bằng chứng của từng việc.' },
+            { q: 'ORDO khác gì một công cụ quản lý công việc thông thường?', a: 'Trong một công cụ quản lý công việc, người dùng tự cập nhật thẻ và tự giao bước kế tiếp. Trong ORDO, kế hoạch làm phần đó: bước này xong thì bước sau bắt đầu ở đúng thành viên, bước kiểm tra được chạy thật, và việc chỉ dừng khi cần một người quyết định.' },
             { q: 'Không có AI thì ORDO có chạy được không?', a: 'ORDO được thiết kế để chạy được. AI là một loại thành viên, không phải điều kiện: một kế hoạch chỉ có người và máy vẫn chạy theo cùng một cách.' },
             { q: 'Vì sao có “máy” bên cạnh AI?', a: 'Bước nào lần nào cũng cho cùng một kết quả thì không cần AI. Để máy làm vừa rẻ hơn vừa chắc hơn; AI dành cho phần cần suy luận, con người dành cho phần quyết định. Hướng đi của ORDO là khi một bước do AI làm đã ổn định thì viết nó thành chương trình và chuyển sang cho máy; số tác nhân máy sẽ tăng dần.' },
-            { q: 'Nếu một bước làm sai thì sao?', a: 'Kế hoạch có bước kiểm tra và bước xem lại. Chưa đạt thì làm lại trong số lượt cho phép; hết lượt, việc dừng lại và chờ người quyết định.' },
             { q: 'ORDO chỉ dành cho việc phát triển phần mềm?', a: 'Đội phát triển phần mềm là nhóm đầu tiên ORDO phục vụ, nên ví dụ trên trang là một thay đổi phần mềm. Kế hoạch, vai trò và ba loại thành viên không gắn với một loại công việc nào.' },
           ],
         },
@@ -606,7 +605,7 @@ export default {
           id: 'start',
           eyebrow: 'Cách bắt đầu',
           title: 'Bắt đầu từ một dịch vụ tra cứu.',
-          lead: 'Ở mọi bước, hệ thống lõi vẫn là nơi áp dụng quy tắc, giữ dữ liệu và quyết định kết quả.',
+          lead: 'Mỗi bước là một phạm vi nhỏ: kiểm chứng xong bước này rồi mới sang bước sau.',
           items: [
             { title: 'So sánh một tra cứu', desc: 'Chạy cùng một tra cứu trên màn hình hiện tại và qua Vista với LUNA. Màn hình hiện tại giữ nguyên.' },
             { title: 'Thử nghiệm trên hệ thống của bạn', desc: 'Kiểm tra cấu trúc bản ghi, kết nối, danh tính và quyền, độ phủ màn hình, giao dịch chưa rõ kết quả và hiệu năng.' },

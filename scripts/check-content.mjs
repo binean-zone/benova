@@ -12,13 +12,15 @@
  */
 import vi from '../content/vi.mjs';
 import en from '../content/en.mjs';
-import { crops, families, routes, shots } from '../content/shared.mjs';
+import { crops, families, hiddenRoutes, routes, shots } from '../content/shared.mjs';
 
 /** Trường kỹ thuật: hai ngôn ngữ phải giống hệt nhau. */
 const IDENTICAL = new Set(['type', 'id', 'key', 'icon', 'shot', 'crop', 'kind', 'tone', 'actor', 'to']);
 /** Giới hạn độ dài để công cụ tìm kiếm không cắt cụt. */
 const LIMITS = { title: 60, description: 155 };
 
+/** Mọi trang phải có nội dung, kể cả trang đang ẩn. */
+const knownPages = { ...routes, ...hiddenRoutes };
 const problems = [];
 
 const kindOf = (value) => (Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value);
@@ -81,7 +83,7 @@ for (const [code, content] of [
     Object.entries(content.pages).map(([name, page]) => [name, new Set(collect(page.blocks, 'id'))])
   );
 
-  for (const page of Object.keys(routes)) {
+  for (const page of Object.keys(knownPages)) {
     if (!content.pages[page]) problems.push(`${code}: thiếu trang "${page}"`);
   }
   for (const family of Object.values(families)) {
@@ -92,8 +94,10 @@ for (const [code, content] of [
     const [target, hash] = to.startsWith('#') ? [currentPage, to.slice(1)] : to.split('#');
     if (!target) {
       problems.push(`${code}/${where}: "${to}" chỉ dùng được bên trong một trang`);
-    } else if (!(target in routes)) {
+    } else if (!(target in knownPages)) {
       problems.push(`${code}/${where}: "${to}" trỏ tới trang không có`);
+    } else if (target in hiddenRoutes && target !== currentPage) {
+      problems.push(`${code}/${where}: "${to}" trỏ tới trang đang ẩn`);
     } else if (hash && !idsOf[target]?.has(hash)) {
       problems.push(`${code}/${where}: "${to}" trỏ tới mục #${hash} không tồn tại`);
     }

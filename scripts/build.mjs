@@ -11,14 +11,14 @@
  * Mỗi trang là một danh sách khối; mỗi khối có một hàm dựng trong `BLOCKS`.
  * Thêm một kiểu khối mới thì thêm hàm ở đây và style trong `style.css`.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import vi from '../content/vi.mjs';
 import en from '../content/en.mjs';
-import { crops, families, routes, shots, site } from '../content/shared.mjs';
+import { crops, families, hiddenRoutes, routes, shots, site } from '../content/shared.mjs';
 import { icon, mark, orbitStage } from './figures.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,6 +60,7 @@ const pageUrl = (L, page) => new URL(pagePath(L, page).slice(1), site.url).href;
 const resolve = (ctx, to) => {
   if (to.startsWith('#')) return to;
   const [page, hash] = to.split('#');
+  if (page in hiddenRoutes) throw new Error(`Liên kết tới trang đang ẩn: "${to}"`);
   if (!(page in routes)) throw new Error(`Liên kết tới trang không có: "${to}"`);
   if (page === ctx.page && hash) return `#${hash}`;
   return pagePath(ctx.L, page) + (hash ? `#${hash}` : '');
@@ -714,6 +715,10 @@ const write = (path, text) => {
 
 const written = [];
 for (const L of locales) {
+  /* Xoá bản đã sinh trước đây của trang ẩn để nó không còn sót trong cây file. */
+  for (const name of Object.keys(hiddenRoutes)) {
+    rmSync(join(root, `${L.locale.path}${hiddenRoutes[name]}`), { recursive: true, force: true });
+  }
   for (const name of pageNames) {
     written.push(write(`${L.locale.path}${routes[name]}index.html`, page({ L, page: name })));
   }

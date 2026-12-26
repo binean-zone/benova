@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import en from '../content/en.mjs';
-import { site } from '../content/shared.mjs';
+import { hiddenRoutes, site } from '../content/shared.mjs';
 import vi from '../content/vi.mjs';
 import { scanDirectoryForBlockedTerms } from './check-public-safety.mjs';
 import { stagePublic } from './stage-public.mjs';
@@ -16,9 +16,9 @@ const temporary = mkdtempSync(join(tmpdir(), 'benova-site-'));
 const guardTemporary = mkdtempSync(join(tmpdir(), 'benova-guard-'));
 const guardScript = fileURLToPath(new URL('./check-public-safety.mjs', import.meta.url));
 const output = join(temporary, 'public');
-const routes = ['', 'nova/', 'ordo/', 'luna/']
+const routes = ['', 'ordo/', 'luna/']
   .flatMap((slug) => [slug, `en/${slug}`]);
-const retiredRoutes = ['nexus/', 'orbit/', 'insurance/', 'eva/', 'echelon/']
+const retiredRoutes = ['nexus/', 'orbit/', 'insurance/', 'eva/', 'echelon/', 'nova/']
   .flatMap((slug) => [slug, `en/${slug}`]);
 const origin = 'https://binean.com/';
 const html = new Map();
@@ -47,7 +47,7 @@ after(() => {
   rmSync(guardTemporary, { recursive: true, force: true });
 });
 
-test('the deploy artifact contains all 8 complete pages with matching language metadata', () => {
+test('the deploy artifact contains all 6 complete pages with matching language metadata', () => {
   for (const [route, text] of html) {
     const language = languageOf(route);
     assert.match(text, new RegExp(`<html lang="${language}"`), route);
@@ -78,7 +78,6 @@ test('the deploy artifact contains all 8 complete pages with matching language m
 test('each page has its sections and no duplicate IDs', () => {
   const sections = {
     '': ['projects', 'principles', 'model', 'status', 'contact'],
-    'nova/': ['nexus', 'orbit', 'vista', 'aira', 'together', 'apps', 'faq', 'contact'],
     'ordo/': ['why', 'members', 'how', 'example', 'status', 'stack', 'faq', 'contact'],
     'luna/': ['problem', 'demo', 'start', 'stack', 'faq', 'contact'],
   };
@@ -120,7 +119,7 @@ test('every local link, asset and fragment resolves inside the staged artifact',
   }
 });
 
-test('all sitemap URLs exist in the artifact and the sitemap lists exactly the 8 pages', () => {
+test('all sitemap URLs exist in the artifact and the sitemap lists exactly the 6 pages', () => {
   const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
   for (const location of locations) {
     assert.ok(existsSync(join(fileFor(new URL(location).pathname), 'index.html')), location);
@@ -158,6 +157,13 @@ test('retired routes are absent from the artifact, the sitemap and all links', (
       const path = `${url.pathname.slice(1).replace(/\/$/, '')}/`;
       assert.ok(!retiredRoutes.some((route) => path.startsWith(route)), `${page || '/'} -> ${href}`);
     }
+  }
+});
+
+test('the hidden NOVA page keeps its content in both languages so it can be restored', () => {
+  assert.ok(Object.hasOwn(hiddenRoutes, 'nova'));
+  for (const [code, content] of [['vi', vi], ['en', en]]) {
+    assert.ok(content.pages.nova?.blocks.length > 0, `${code}: missing pages.nova`);
   }
 });
 

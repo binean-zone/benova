@@ -1,7 +1,7 @@
 # Binean — Landing page
 
-Repository `benova` chứa trang công khai của **Binean**: mô hình kiến trúc **NOVA** — bốn nhóm Nexus,
-Orbit, Vista và AIRA — và hai dự án xây trên mô hình đó: ORDO và LUNA. Trang hoàn toàn tĩnh, không framework
+Repository `benova` chứa trang công khai của **Binean** và hai dự án của Binean: ORDO và LUNA, xây trên
+mô hình kiến trúc **NOVA** (bốn nhóm Nexus, Orbit, Vista và AIRA). Trang hoàn toàn tĩnh, không framework
 phía trình duyệt, triển khai trên GitHub Pages tại [binean.com](https://binean.com).
 
 Tài liệu nội bộ được lưu riêng ngoài repository công khai.
@@ -9,9 +9,11 @@ Tài liệu nội bộ được lưu riêng ngoài repository công khai.
 **Kiến trúc:** `content/vi.mjs` + `content/en.mjs` + `content/shared.mjs` →
 `scripts/build.mjs` (generator) → HTML tĩnh đã commit + `assets/`.
 
-Có bốn trang: trang chủ `/`, `/nova/`, `/ordo/` và `/luna/`, cùng `404.html` và `sitemap.xml`. Trang có
-hai ngôn ngữ: tiếng Việt ở gốc, tiếng Anh ở `/en/`. Nút VI/EN nằm trên header. Các trang cũ `/nexus/`,
-`/orbit/` và `/insurance/` đã bỏ; nội dung của chúng nay nằm trong `/nova/` và `/luna/`.
+Mỗi ngôn ngữ có ba trang: trang chủ `/`, `/ordo/` và `/luna/`, cùng `404.html` và `sitemap.xml`. Trang có
+hai ngôn ngữ: tiếng Việt ở gốc, tiếng Anh ở `/en/`. Nút VI/EN nằm trên header. Trang NOVA (`/nova/`) đang
+ẩn từ 2026-12-26 qua `hiddenRoutes`; nội dung vẫn còn trong source (xem [Ẩn hoặc đăng lại một
+trang](#ẩn-hoặc-đăng-lại-một-trang)). Các trang cũ `/nexus/`, `/orbit/` và `/insurance/` đã bỏ; nội dung
+của chúng đã chuyển vào trang NOVA và trang LUNA.
 
 HTML được sinh sẵn lúc build chứ không dựng ở trình duyệt, nên crawler đọc được toàn bộ
 nội dung, trang tải nhanh và vẫn hiển thị đầy đủ khi tắt JavaScript.
@@ -51,8 +53,8 @@ python3 -m http.server 4173     # rồi mở http://localhost:4173
 
 ### Mô hình nội dung
 
-`content/vi.mjs` và `content/en.mjs` giữ toàn bộ chữ của cả bốn trang. Mỗi trang gồm khối `seo` và một
-danh sách `blocks`. `scripts/build.mjs` dựng từng khối theo `type`:
+`content/vi.mjs` và `content/en.mjs` giữ toàn bộ chữ của ba trang đang đăng và trang NOVA đang ẩn. Mỗi
+trang gồm khối `seo` và một danh sách `blocks`. `scripts/build.mjs` dựng từng khối theo `type`:
 
 | `type` | Khối được dựng |
 | --- | --- |
@@ -71,19 +73,22 @@ danh sách `blocks`. `scripts/build.mjs` dựng từng khối theo `type`:
 | `statement` | Một ý được nêu riêng trên nền tối, có thể kèm liên kết đọc thêm |
 | `cta` | Khối liên hệ, mở email soạn sẵn |
 
-Liên kết viết bằng `to`: tên trang (`nova`), trang kèm mục (`home#status`) hoặc mục trong trang hiện
-tại (`#contact`). Menu và footer nằm trong `nav` và `footer` của từng ngôn ngữ.
+Liên kết viết bằng `to`: tên trang (`ordo`), trang kèm mục (`home#status`) hoặc mục trong trang hiện
+tại (`#contact`). Menu và footer nằm trong `nav` và `footer` của từng ngôn ngữ; footer có một cột ORDO
+và một cột LUNA.
 
 Những gì không đổi theo ngôn ngữ nằm trong **`content/shared.mjs`**: tên, URL, email, ngày rà soát
-(`site.updated`, dùng cho sitemap), đường dẫn các trang (`routes`), bốn nhóm (`families`) và danh sách
-ảnh sản phẩm (`shots`).
+(`site.updated`, dùng cho sitemap), đường dẫn các trang đang đăng (`routes`) và trang đang ẩn
+(`hiddenRoutes`), bốn nhóm (`families`) và danh sách ảnh sản phẩm (`shots`).
 
 `scripts/check-content.mjs` dừng build khi:
 
 - hai ngôn ngữ lệch cấu trúc: khác tập khoá, độ dài mảng, kiểu dữ liệu hoặc trường kỹ thuật
   (`type`, `id`, `key`, `icon`, `shot`, `kind`, `tone`, `to`);
 - một liên kết không có đích, hoặc một ảnh không có trong `shots`;
-- một trang thiếu khối `#contact`, hoặc trang NOVA thiếu mục của một trong bốn nhóm;
+- một trang đang đăng, `nav` hoặc `footer` liên kết tới trang đang ẩn;
+- một trang thiếu khối `#contact`, hoặc trang NOVA thiếu mục của một trong bốn nhóm (trang đang ẩn vẫn
+  được kiểm);
 - `seo.title` hoặc `seo.description` để trống hay quá dài.
 
 Các file `content/eva-*.mjs` và `content/echelon-*.mjs` đang để riêng: không được import, không được
@@ -167,7 +172,8 @@ Danh sách mẫu trong script đã mã hoá; không thêm tên thật vào scrip
 - Hai dự án trên NOVA, mỗi dự án một trang: ORDO là quản lý công việc cho đội ngũ người và AI, LUNA
   là hiện đại hóa hệ thống lõi bảo hiểm. Bản trình diễn của LUNA chạy trên Aster, phần mềm mẫu đi
   kèm. ORDO đang phát triển; trang ORDO chỉ có bản thiết kế và nói rõ điều đó.
-- Trang chính giới thiệu Binean và hai sản phẩm; mô hình NOVA chỉ được trình bày ở trang NOVA.
+- Trang chính giới thiệu Binean và hai sản phẩm; về mô hình NOVA chỉ giữ một đoạn ngắn và hình hệ mặt
+  trời quay. Trang NOVA trình bày chi tiết đang ẩn.
 - Trang ORDO nói về sản phẩm ở mức chung (kế hoạch chạy được, ba loại thành viên, bằng chứng); quy
   trình giao phần mềm chỉ là một ví dụ ngắn.
 - Trang dự án chỉ giới thiệu sản phẩm, không nhắc lại mô hình NOVA. Mục thành phần ở cuối trang liệt
@@ -210,8 +216,29 @@ Khi cần thêm:
   ngôn ngữ.
 - **Mục menu:** thêm vào `nav`.
 - **Kiểu khối mới:** thêm hàm vào `BLOCKS` trong `scripts/build.mjs` và style trong `style.css`.
-- **Trang mới:** thêm vào `routes`, thêm `pages` ở cả hai ngôn ngữ, cập nhật danh sách trong
-  `scripts/stage-public.mjs` và các route trong `scripts/site.test.mjs`.
+- **Trang mới:** thêm vào `routes`, thêm `pages` ở cả hai ngôn ngữ và thêm route trong
+  `scripts/site.test.mjs`. Gói deploy tự lấy thư mục trang từ `routes`.
+
+### Ẩn hoặc đăng lại một trang
+
+Trang ẩn nằm trong `hiddenRoutes` thay vì `routes` (`content/shared.mjs`). Nội dung vẫn ở `pages` của cả
+hai ngôn ngữ và vẫn được kiểm cấu trúc, nhưng trang không được sinh ra, không vào sitemap hay gói deploy;
+build xoá bản HTML đã sinh trước đó.
+
+Để ẩn một trang:
+
+1. Chuyển mục của trang từ `routes` sang `hiddenRoutes`.
+2. Bỏ mọi liên kết tới trang đó trong `nav`, `footer` và các trang đang đăng, ở cả hai file nội dung.
+3. Trong `scripts/site.test.mjs`: bỏ route và danh sách mục của trang, thêm route vào `retiredRoutes`.
+4. Chạy `npm run test:site`.
+
+Để đăng lại (ví dụ trang NOVA):
+
+1. Chuyển mục từ `hiddenRoutes` về `routes`.
+2. Khôi phục liên kết trong `nav` và `footer` ở cả `content/vi.mjs` và `content/en.mjs`.
+3. Trong `scripts/site.test.mjs`: thêm lại route và danh sách mục của trang, bỏ route khỏi
+   `retiredRoutes`, sửa hoặc bỏ test giữ nội dung trang ẩn.
+4. Chạy `npm run test:site`.
 
 ---
 
@@ -220,16 +247,15 @@ Khi cần thêm:
 ```text
 /
 ├── index.html              # trang chủ tiếng Việt (sinh ra, đừng sửa tay)
-├── nova/index.html         # trang NOVA, tiếng Việt (sinh ra)
 ├── ordo/index.html         # trang ORDO, tiếng Việt (sinh ra)
 ├── luna/index.html         # trang LUNA, tiếng Việt (sinh ra)
-├── en/                     # bốn trang tiếng Anh tương ứng (sinh ra)
+├── en/                     # ba trang tiếng Anh tương ứng (sinh ra)
 ├── 404.html                # trang lỗi song ngữ (sinh ra)
 ├── sitemap.xml             # sinh cùng lúc, có hreflang cho cả hai bản
 ├── content/
 │   ├── shared.mjs          # thương hiệu, email, URL, đường dẫn, bốn nhóm, ảnh sản phẩm
-│   ├── vi.mjs              # NGUỒN NỘI DUNG cả bốn trang, tiếng Việt
-│   ├── en.mjs              # NGUỒN NỘI DUNG cả bốn trang, tiếng Anh
+│   ├── vi.mjs              # NGUỒN NỘI DUNG ba trang và trang NOVA đang ẩn, tiếng Việt
+│   ├── en.mjs              # NGUỒN NỘI DUNG ba trang và trang NOVA đang ẩn, tiếng Anh
 │   ├── eva-*.mjs           # để riêng, không dựng
 │   └── echelon-*.mjs       # để riêng, không dựng
 ├── .githooks/              # pre-commit, commit-msg, pre-push (bật bằng npm run hooks)
@@ -276,13 +302,13 @@ Các bước: kiểm tra publish safety theo range của push/PR (`--range ... -
 `node --test scripts/site.test.mjs` → `node scripts/stage-public.mjs` → deploy bằng
 `actions/deploy-pages`.
 Script staging đóng gói trang chủ, trang 404, sitemap, robots, CNAME, `.nojekyll`,
-`assets/`, `nova/`, `ordo/`, `luna/` và các bản tiếng Anh vào `_site/`. Cây `en/` được copy theo từng
-trang cho phép, không copy toàn bộ để tránh lọt trang chưa phát hành còn sót. Thư mục đích phải rỗng
+`assets/`, các thư mục trang trong `routes` (`ordo/`, `luna/`) và các bản tiếng Anh vào `_site/`. Cây
+`en/` được copy theo từng trang cho phép, không copy toàn bộ để tránh lọt trang chưa phát hành còn sót. Thư mục đích phải rỗng
 để tránh lẫn file từ lần chạy trước. `content/`, `scripts/` và `docs/` **không** được publish.
 
 Test dựng artifact bằng chính hàm staging dùng khi deploy, nên lỗi sinh trang nhưng quên copy thư
-mục sẽ làm CI thất bại trước khi deploy. Khi thêm hoặc bỏ trang, cập nhật generator, danh sách
-staging và các route trong test.
+mục sẽ làm CI thất bại trước khi deploy. Khi thêm, bỏ hoặc ẩn trang, cập nhật
+`routes`/`hiddenRoutes` và các route trong test; generator và staging tự theo đó.
 
 Cần bật một lần trong repo:
 

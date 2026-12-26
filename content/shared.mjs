@@ -8,16 +8,22 @@ export const site = {
   url: 'https://binean.com/',
   email: 'binean.enova@gmail.com',
   /** Ngày nội dung được rà soát lần cuối; dùng cho sitemap. */
-  updated: '2026-12-25',
+  updated: '2026-12-26',
 };
 
-/** Đường dẫn của từng trang, tính từ gốc của mỗi ngôn ngữ. */
+/** Đường dẫn của từng trang đang đăng, tính từ gốc của mỗi ngôn ngữ. */
 export const routes = {
   home: '',
-  nova: 'nova/',
   ordo: 'ordo/',
   luna: 'luna/',
 };
+
+/**
+ * Trang đang ẩn: nội dung vẫn nằm trong `vi.mjs`/`en.mjs` và vẫn được kiểm cấu
+ * trúc, nhưng không được sinh ra, không vào sitemap và không trang đang đăng nào
+ * được liên kết tới. Muốn đăng lại thì chuyển mục về `routes`.
+ */
+export const hiddenRoutes = { nova: 'nova/' };
 
 /** Bốn nhóm N, O, V, A. `anchor` là id của mục tương ứng trên trang NOVA. */
 export const families = {

@@ -1,8 +1,10 @@
 /**
- * English CONTENT SOURCE for all four pages: home, NOVA, ORDO and LUNA.
+ * English CONTENT SOURCE for the home, ORDO and LUNA pages. The NOVA page is
+ * hidden: its content stays here but is not rendered (see `hiddenRoutes` in
+ * `shared.mjs`).
  *
  * Each page is a list of blocks (`blocks`); `scripts/build.mjs` renders each
- * block by its `type`. Links are written with `to`: a page name (`nova`), a
+ * block by its `type`. Links are written with `to`: a page name (`ordo`), a
  * page with a section (`home#status`) or a section on the current page
  * (`#contact`).
  * When you edit this file, edit `vi.mjs` too: the build stops if the two
@@ -31,29 +33,28 @@ export default {
   nav: [
     { label: 'ORDO', to: 'ordo' },
     { label: 'LUNA', to: 'luna' },
-    { label: 'NOVA', to: 'nova' },
     { label: 'Status', to: 'home#status' },
   ],
 
   footer: {
-    blurb: 'Binean builds ORDO and LUNA on NOVA, a shared design for business software.',
+    blurb: 'Binean builds ORDO and LUNA: business software you stay in control of, one step at a time.',
     columns: [
       {
-        title: 'NOVA model',
+        title: 'ORDO',
         links: [
-          { label: 'Overview', to: 'nova' },
-          { label: 'Nexus', to: 'nova#nexus' },
-          { label: 'Orbit', to: 'nova#orbit' },
-          { label: 'Vista', to: 'nova#vista' },
-          { label: 'AIRA', to: 'nova#aira' },
+          { label: 'Overview', to: 'ordo' },
+          { label: 'How it works', to: 'ordo#how' },
+          { label: 'Status', to: 'ordo#status' },
+          { label: 'Questions', to: 'ordo#faq' },
         ],
       },
       {
-        title: 'Products',
+        title: 'LUNA',
         links: [
-          { label: 'ORDO', to: 'ordo' },
-          { label: 'LUNA', to: 'luna' },
-          { label: 'Status', to: 'home#status' },
+          { label: 'Overview', to: 'luna' },
+          { label: 'Capabilities', to: 'luna#demo' },
+          { label: 'How to start', to: 'luna#start' },
+          { label: 'Questions', to: 'luna#faq' },
         ],
       },
     ],
@@ -155,7 +156,7 @@ export default {
           lead: 'This is what you can expect from everything Binean builds.',
           items: [
             { title: 'Change one part at a time', desc: 'ORDO runs a plan one task at a time. LUNA improves one service at a time. Nothing has to change all at once.' },
-            { title: 'Every step leaves evidence', desc: 'Check results, reviewers’ comments and request logs are kept with the work, not inside a working session that has been closed.' },
+            { title: 'Every step leaves evidence', desc: 'Check results, reviewers’ comments and request logs are kept with the work, so anyone can read them again later.' },
             { title: 'A person is accountable for the decision', desc: 'Machines and AI do their part. Approving the plan, and deciding when a task is stuck or a transaction’s outcome is unclear, is a person’s job.' },
           ],
         },
@@ -164,8 +165,7 @@ export default {
           id: 'model',
           eyebrow: 'Shared design',
           title: 'Behind both is NOVA.',
-          text: 'NOVA is how Binean designs business software: the platform, the backend, the interface and the AI agents are four separate groups. That way each product only has to build its own backend.',
-          more: { label: 'Read about NOVA', to: 'nova' },
+          text: 'NOVA is how Binean designs business software: the platform, the backend, the interface and the AI agents are four separate groups, the four planets N, O, V and A in the figure at the top of this page. That way the two products share one interface and one sign-in, and each product only has to build its own backend.',
         },
         {
           type: 'status',
@@ -185,7 +185,7 @@ export default {
           id: 'contact',
           title: 'Talk to Binean.',
           lead: 'Are you coordinating work between people and AI by hand, or weighing how to modernize a core system? Tell us about your problem.',
-          action: { label: 'Email Binean', subject: 'Binean - A conversation', body: 'I am interested in (ORDO, LUNA or NOVA):\nMy organization and role:\nMy problem or question:\n' },
+          action: { label: 'Email Binean', subject: 'Binean - A conversation', body: 'I am interested in (ORDO or LUNA):\nMy organization and role:\nMy problem or question:\n' },
           note: 'First conversations take place by email.',
         },
       ],
@@ -516,10 +516,9 @@ export default {
           title: 'Frequently asked questions about ORDO.',
           items: [
             { q: 'Can ORDO be used today?', a: 'Not yet. ORDO is in development; there is no release and no pricing yet. The Status section above states which parts already run and which are still design.' },
-            { q: 'How is ORDO different from an ordinary work management tool?', a: 'A work management tool records that a task changed status. ORDO moves the work: it gives each step to the right member, runs the check steps, stops when a person needs to decide, and keeps the evidence for every task.' },
+            { q: 'How is ORDO different from an ordinary work management tool?', a: 'In a work management tool, people update the cards and hand over the next step themselves. In ORDO the plan does that: when one step is done the next starts with the right member, the check steps are actually run, and work stops only when a person needs to decide.' },
             { q: 'Does ORDO work without AI?', a: 'It is designed to. AI is one kind of member, not a requirement: a plan with only people and machines runs the same way.' },
             { q: 'Why “machines” next to AI?', a: 'A step that gives the same result every time does not need AI. A machine does it at lower cost and more reliably; AI is kept for the parts that need reasoning, and people for the decisions. ORDO’s direction is to turn a step that AI does into a program once it is stable and hand it to a machine, so the number of machine agents will grow.' },
-            { q: 'What if a step goes wrong?', a: 'A plan has check steps and review steps. Work that does not pass is redone within the allowed rounds; when the rounds run out, the task stops and waits for a person to decide.' },
             { q: 'Is ORDO only for software development?', a: 'Software delivery teams are the first group ORDO serves, so the example on this page is a software change. Plans, roles and the three kinds of members are not tied to any kind of work.' },
           ],
         },
@@ -608,7 +607,7 @@ export default {
           id: 'start',
           eyebrow: 'How to start',
           title: 'Start with one inquiry service.',
-          lead: 'At every step, the core system remains the place that applies the rules, holds the data and decides the outcome.',
+          lead: 'Each step has a small scope: the next one starts only after this one has been verified.',
           items: [
             { title: 'Compare one inquiry', desc: 'Run the same inquiry on the current screen and through Vista with LUNA. The current screen stays as it is.' },
             { title: 'Trial on your system', desc: 'Check record layouts, connections, identity and permissions, screen coverage, transactions with unclear outcomes and performance.' },
